@@ -1,0 +1,49 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "salad": 0.1243,
+  "soup": 0.1232,
+  "carbohydrate": 0.1652,
+  "main": 0.2963,
+  "drink": 0.149,
+  "dessert": 0.142
+ },
+ "issues": {
+  "salad": {
+   "green": 0.34,
+   "potato": 1.0,
+   "caesar": 0.6,
+   "sea": 0.07
+  },
+  "soup": {
+   "corn(ice)": 0.5,
+   "corn(hot)": 1.0,
+   "onion": 0.53,
+   "miso": 0.34
+  },
+  "carbohydrate": {
+   "rice": 0.6,
+   "bread(roll)": 1.0,
+   "bread(rye)": 0.45,
+   "bread(french)": 0.02
+  },
+  "main": {
+   "beef": 1.0,
+   "pork": 0.33,
+   "chicken": 0.89,
+   "fish": 0.08
+  },
+  "drink": {
+   "coke": 1.0,
+   "tea": 0.65,
+   "green tea": 0.23,
+   "apple": 0.6,
+   "orange": 0.55
+  },
+  "dessert": {
+   "cake": 0.6,
+   "sherbet": 1.0,
+   "ice cream": 0.35
+  }
+ }
+}

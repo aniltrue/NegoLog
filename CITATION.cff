@@ -3,9 +3,7 @@ message: >-
   If you use NegoLog in your research, please cite the IJCAI 2024 paper
   listed in preferred-citation and record the code revision used.
 type: software
-title: NegoLog V2
-version: 2.1.0
-date-released: "2026-09-09"
+title: NegoLog
 authors:
   - family-names: Doğru
     given-names: Anıl
@@ -15,7 +13,9 @@ authors:
     given-names: Reyhan
 repository-code: https://github.com/aniltrue/NegoLog
 url: https://github.com/aniltrue/NegoLog
-license: GPL-3.0
+license: GPL-3.0-only
+version: 2.0.0
+date-released: 2026-12-07
 abstract: >-
   A Python framework for bilateral automated negotiation and
   opponent-model assessment, with configurable tournaments,

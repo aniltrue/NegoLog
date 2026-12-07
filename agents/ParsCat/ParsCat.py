@@ -6,7 +6,12 @@ from agents.NiceTitForTat.helpers.BidHistory import BidDetails, BidHistory
 
 class ParsCatAgent(nenv.AbstractAgent):
     """
-        ANAC 2016 individual utility category runner-up. [Aydogan2021]_
+        **ParsCat**:
+            ParsCat offers random bids around a piecewise time-dependent target utility between about 0.74 and 1. If the
+            best received bid is better, it offers that bid instead. It accepts an offer above a piecewise
+            time-dependent threshold, or an offer equal to its own bid. [Aydogan2021]_
+
+        ANAC 2016 individual utility category runner-up.
 
         .. [Aydogan2021] Reyhan Aydoğan, Katsuhide Fujita, Tim Baarslag, Catholijn M. Jonker, and Takayuki Ito. ANAC 2017: Repeated multilateral negotiation league. In Advances in Auto- mated Negotiations, pages 101–115, Singapore, 2021. Springer Singapore.
 
@@ -45,7 +50,7 @@ class ParsCatAgent(nenv.AbstractAgent):
         self.t = t
         self.t1 = t
 
-        if self.otherAgentsBidHistory.history[-1].bid == myBid:
+        if self.can_accept() and self.otherAgentsBidHistory.history[-1].bid == myBid:
             return self.accept_action
 
         otherAgentBid = self.otherAgentsBidHistory.history[-1].bid

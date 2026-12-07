@@ -1,4 +1,5 @@
 from typing import Dict, Optional
+import numpy as np
 import nenv
 from agents.Caduceus2015.UtilFunctions import *
 from agents.Caduceus2015.CounterOfferGenerator import CounterOfferGenerator
@@ -9,8 +10,10 @@ from agents.Caduceus2015.SaneUtilitySpace import SaneUtilitySpace
 
 class Caduceus2015(nenv.AbstractAgent):
     """
-        **Caduceus agent by Taha Güneş**:
-            This agent is developed as a sub-agent for Caduceus agent. [Gunes2017]_
+        **Caduceus2015 by Taha Güneş**:
+            Caduceus2015 is developed as a sub-agent (expert) for Caduceus agent. It offers its best bid until 0.83 of
+            the time; then, it generates counter offers around the estimated Nash bid, using the estimated opponent
+            preferences. [Gunes2017]_
 
         .. [Gunes2017] Güneş, T.D., Arditi, E., Aydoğan, R. (2017). Collective Voice of Experts in Multilateral Negotiation. In: An, B., Bazzan, A., Leite, J., Villata, S., van der Torre, L. (eds) PRIMA 2017: Principles and Practice of Multi-Agent Systems. PRIMA 2017. Lecture Notes in Computer Science(), vol 10621. Springer, Cham. <https://doi.org/10.1007/978-3-319-69131-2_27>
     """
@@ -22,6 +25,7 @@ class Caduceus2015(nenv.AbstractAgent):
     opponentProfiles: Dict[str, Opponent]
     previousBid: nenv.Bid
     takeConcessionStep: bool
+    bidSpaceVectors: Optional[np.ndarray]     #: Vectorized bid space for CounterOfferGenerator (calculated once)
 
     opponentMap: Dict[str, Opponent]
 
@@ -34,6 +38,7 @@ class Caduceus2015(nenv.AbstractAgent):
         self.opponentMap = {}
         self.mySaneUtilitySpace = None
         self.takeConcessionStep = True
+        self.bidSpaceVectors = None
 
     @property
     def name(self) -> str:

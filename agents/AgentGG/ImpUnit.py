@@ -11,7 +11,8 @@ class ImpUnit:
     def __init__(self, value: str):
         """
             Constructor
-        :param value: Value name
+
+            :param value: Value name
         """
         self.valueOfIssue = value
         self.weightSum = 0
@@ -21,31 +22,35 @@ class ImpUnit:
     def __ge__(self, other):
         """
             Comparison is done by comparing the meanWeightSum value
-        :param other: Other ImpUnit object
-        :return: self >= other
+
+            :param other: Other ImpUnit object
+            :return: self >= other
         """
         return self.meanWeightSum >= other.meanWeightSum
 
     def __gt__(self, other):
         """
             Comparison is done by comparing the meanWeightSum value
-        :param other: Other ImpUnit object
-        :return: self > other
+
+            :param other: Other ImpUnit object
+            :return: self > other
         """
         return self.meanWeightSum > other.meanWeightSum
 
     def __le__(self, other):
         """
             Comparison is done by comparing the meanWeightSum value
-        :param other: Other ImpUnit object
-        :return: self <= other
+
+            :param other: Other ImpUnit object
+            :return: self <= other
         """
         return self.meanWeightSum <= other.meanWeightSum
 
     def __lt__(self, other):
         """
             Comparison is done by comparing the meanWeightSum value
-        :param other: Other ImpUnit object
-        :return: self < other
+
+            :param other: Other ImpUnit object
+            :return: self < other
         """
         return self.meanWeightSum < other.meanWeightSum

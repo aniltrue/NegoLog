@@ -1,0 +1,43 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "salary": 0.24,
+  "fte": 0.32,
+  "work from home": 0.18,
+  "lease car": 0.06,
+  "permanent contract": 0.16,
+  "career development opportunities": 0.04
+ },
+ "issues": {
+  "salary": {
+   "2000": 0.0,
+   "2500": 0.25,
+   "3000": 0.5,
+   "3500": 0.75,
+   "4000": 1.0
+  },
+  "fte": {
+   "0.6": 0.3333,
+   "0.8": 0.6667,
+   "1.0": 1.0
+  },
+  "work from home": {
+   "0": 0.5,
+   "1": 0.75,
+   "2": 1.0
+  },
+  "lease car": {
+   "yes": 1.0,
+   "no": 0.0
+  },
+  "permanent contract": {
+   "yes": 1.0,
+   "no": 0.0
+  },
+  "career development opportunities": {
+   "low": 0.0,
+   "medium": 0.5,
+   "high": 1.0
+  }
+ }
+}

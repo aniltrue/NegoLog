@@ -1,0 +1,793 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Results and Logs" href="results.html"><link rel="prev" title="Core Concepts" href="../getting_started/concepts.html">
+        <link rel="prefetch" href="../_static/negolog-light.svg" as="image">
+        <link rel="prefetch" href="../_static/negolog-dark.svg" as="image">
+
+    <link rel="shortcut icon" href="../_static/favicon.svg"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>Tournament Configuration - NegoLog 2.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=50264194" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f0f0f0;
+  --color-code-foreground: black;
+  --color-brand-primary: #125b80;
+  --color-brand-content: #125b80;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  --color-brand-primary: #6cb8e0;
+  --color-brand-content: #6cb8e0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  --color-brand-primary: #6cb8e0;
+  --color-brand-content: #6cb8e0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">NegoLog 2.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/negolog-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/negolog-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">NegoLog 2.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/concepts.html">Core Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul class="current">
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Tournament Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="results.html">Results and Logs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="components.html">Built-in Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="domains.html">Negotiation Domains</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web_ui.html">Web UI</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/first_agent.html">Your First Agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/agent_with_opponent_model.html">Using an Opponent Model in an Agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/learning_agent.html">Learning Across Sessions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/opponent_model.html">Your First Opponent Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/logger.html">Your First Logger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/pairing_scheme.html">Custom Pairing Schemes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/log_analysis.html">Analyzing the Logs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/domain_generation.html">Generating Domains</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/python_api.html">Running NegoLog from Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../api/index.html">API Reference</a><input aria-label="Toggle navigation of API Reference" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/core.html">Core (nenv)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/opponent_models.html">Opponent Models (opponent_models)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/loggers.html">Loggers (nenv.logger)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/pairing_schemes.html">Pairing Schemes (nenv.PairingScheme)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/utils.html">Utilities (nenv.utils)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/agents.html">Agents (agents)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/domain_generator.html">Domain Generator (domain_generator)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/aniltrue/NegoLog/blob/master/user_guide/configuration.rst?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/aniltrue/NegoLog/edit/master/user_guide/configuration.rst" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="tournament-configuration">
+<h1>Tournament Configuration<a class="headerlink" href="#tournament-configuration" title="Link to this heading">¶</a></h1>
+<p>A tournament is configured by a <a class="reference external" href="https://yaml.org/">YAML</a> file and run with <code class="docutils literal notranslate"><span class="pre">run.py</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python run.py tournament_configurations/my_tournament.yaml</span>
+</pre></div>
+</div>
+<p>The same configuration can be created and run in the <a class="reference internal" href="web_ui.html"><span class="doc">Web UI</span></a>. The YAML files, the command-line arguments and
+the Web UI are validated in the same way: an unknown field, an invalid class name or an invalid value stops the
+tournament with a message before any result is written.</p>
+<section id="a-complete-example">
+<h2>A complete example<a class="headerlink" href="#a-complete-example" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">tournament_configurations/tournament_example.yaml</span></code> explains each field with comments:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># An example tournament which compares baseline and ANAC agents, and evaluates opponent models.</span>
+<span class="c1"># Run from the repository root:</span>
+<span class="c1">#   python run.py tournament_configurations/tournament_example.yaml</span>
+<span class="c1"># Each field is also a command-line argument which overrides this file, e.g., --n-worker -1 or --repeat 3.</span>
+
+<span class="c1">## Deadline</span>
+<span class="c1"># Round-based deadline as an integer. Otherwise, set 'null'.</span>
+<span class="nt">deadline_round</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">500</span>
+<span class="c1"># Time-based deadline (sec) as a number. Otherwise, set 'null'.</span>
+<span class="c1"># Note that you can also combine both deadlines; the session ends when either is reached.</span>
+<span class="nt">deadline_time</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+
+<span class="c1">## Agents</span>
+<span class="c1"># Class names in 'agents' module, or full paths to your own classes (e.g., my_agent.MyAgent).</span>
+<span class="c1"># The classes must be subclasses of 'AbstractAgent'.</span>
+<span class="nt">agents</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BoulwareAgent</span><span class="w">      </span><span class="c1"># Time-based baseline: concedes late</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ConcederAgent</span><span class="w">      </span><span class="c1"># Time-based baseline: concedes early</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MICROAgent</span><span class="w">         </span><span class="c1"># Concedes only when the opponent concedes</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HardHeaded</span><span class="w">         </span><span class="c1"># ANAC 2011 winner</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NiceTitForTat</span><span class="w">      </span><span class="c1"># Tit-for-tat aiming for the Nash point</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CUHKAgent</span><span class="w">          </span><span class="c1"># ANAC 2012 winner</span>
+
+<span class="c1">## Domains</span>
+<span class="c1"># Domain names in 'domains' directory (e.g., "S_OppLow_BalLow_1" for domains/Small/domainS_OppLow_BalLow_1). Quote the</span>
+<span class="c1"># names. See the Description column of domains/catalog.xlsx for the domain properties.</span>
+<span class="c1"># Low (864 bids), medium (1152 bids) and high (9600 bids) opposition domains:</span>
+<span class="nt">domains</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"S_OppLow_BalLow_1"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"S_OppMed_BalMed_1"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"M_OppHigh_BalLow_1"</span><span class="p p-Indicator">]</span>
+<span class="c1"># Instead of the domains (not both), a domain bundle can generate new domains when the tournament starts,</span>
+<span class="c1"># given as a mapping or a path to a bundle (YAML) file. 'continue' and 'replay' use the domains of the previous run.</span>
+<span class="c1"># See domain_generator/bundle_example.yaml for its fields. Without a namespace, the domains are placed into the</span>
+<span class="c1"># namespace of the tournament name (the last folder of result_dir, i.e., domains/tournament_example/).</span>
+<span class="c1"># bundle:</span>
+<span class="c1">#   prefix: Example</span>
+<span class="c1">#   size_ranges: [[0, 1000], [1000, 10000]]</span>
+<span class="c1">#   opposition_ranges: [[0.0, 0.1], [0.1, 0.2]]</span>
+<span class="c1">#   seed: 42</span>
+
+<span class="c1">## Opponent Models</span>
+<span class="c1"># Class names in 'opponent_models' module, or full paths to your own classes.</span>
+<span class="c1"># They observe the received offers of each agent and are evaluated by the estimator loggers. They do not change the</span>
+<span class="c1"># decisions of the agents.</span>
+<span class="nt">estimators</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ClassicFrequencyOpponentModel</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BayesianOpponentModel</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ConflictBasedOpponentModel</span>
+
+<span class="c1">## Loggers</span>
+<span class="c1"># Class names in 'nenv.logger' module, or full paths to your own classes.</span>
+<span class="c1"># The required loggers must also be listed (e.g., TournamentSummaryLogger and FinalGraphsLogger require BidSpaceLogger).</span>
+<span class="nt">loggers</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BidSpaceLogger</span><span class="w">                  </span><span class="c1"># Nash &amp; Kalai distances</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TournamentSummaryLogger</span><span class="w">         </span><span class="c1"># summary.xlsx: per-agent statistics</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FinalGraphsLogger</span><span class="w">               </span><span class="c1"># tournament_graphs/: agent vs. agent heatmaps</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MoveAnalyzeLogger</span><span class="w">               </span><span class="c1"># Move analysis of the agents</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EstimatorOnlyFinalMetricLogger</span><span class="w">  </span><span class="c1"># opponent model/: final RMSE, Spearman, Kendall-Tau and Pearson</span>
+
+<span class="c1">## Pairing Scheme</span>
+<span class="c1"># Class name in 'nenv.PairingScheme' module, or full path to your own class.</span>
+<span class="c1">#   RoundRobin: Each agent negotiates with each other agent, for both sides. Classical ANAC-style tournament.</span>
+<span class="c1">#   OneVsAll: Only the first agent negotiates with each other agent, for both sides. Generally preferred for</span>
+<span class="c1">#             Reinforcement Learning or collecting data from the perspective of a single agent.</span>
+<span class="nt">pairing_scheme</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RoundRobin</span>
+<span class="c1"># Whether an agent also negotiates with itself.</span>
+<span class="nt">self_negotiation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="c1"># Number of times each negotiation is repeated.</span>
+<span class="nt">repeat</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="c1"># Whether the agents can learn across the sessions (i.e., repeated negotiation). If true, each agent gets the opponent</span>
+<span class="c1"># name in 'initiate' and 'terminate', and its own directory (agent_storage/&lt;tournament name&gt;/&lt;agent name&gt;/) to keep its</span>
+<span class="c1"># data between the sessions. The storage is deleted when the tournament starts, except 'continue' and 'replay'.</span>
+<span class="nt">learning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+
+<span class="c1">## Results</span>
+<span class="c1"># Directory of the results.</span>
+<span class="nt">result_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">results/tournament_example</span>
+<span class="c1"># Whether the result directory is deleted before the tournament starts (never for 'continue' and 'replay').</span>
+<span class="c1"># If false and the directory is not empty, you are asked to confirm (Y/N) via the console; not recommended for the Web UI.</span>
+<span class="nt">clean_result_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="c1"># File format of the session and tournament logs: CSV (default, separated by ','), CSV-Semicolon (separated by ';'),</span>
+<span class="c1"># Parquet (fastest and smallest) or Excel (a sheet for each namespace).</span>
+<span class="nt">log_format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CSV</span>
+<span class="c1"># Format of the graphs: matplotlib-PNG, matplotlib-SVG or plotly (interactive HTML).</span>
+<span class="nt">drawing_format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">matplotlib-PNG</span>
+
+<span class="c1">## Others</span>
+<span class="c1"># Random seed for Python random and NumPy. Each session has its own seed generated from it. 'null' for no seed.</span>
+<span class="nt">seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1234</span>
+<span class="c1"># Whether the order of the sessions is shuffled.</span>
+<span class="nt">shuffle</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="c1"># Number of worker processes to run the sessions in parallel. 1 runs the sessions one by one; -1 uses all threads</span>
+<span class="c1"># except one. Note that busy threads may affect the sessions with a time-based deadline.</span>
+<span class="nt">n_worker</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+</pre></div>
+</div>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="#fields" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">agents</span></code></p></td>
+<td><p><em>required</em></p></td>
+<td><p>Class names of the agents (see <a class="reference internal" href="components.html"><span class="doc">Built-in Components</span></a>), or full import paths of your own classes (e.g.,
+<code class="docutils literal notranslate"><span class="pre">my_agents.MyAgent</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">domains</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>Domain names in the <code class="docutils literal notranslate"><span class="pre">domains/</span></code> directory, e.g., <code class="docutils literal notranslate"><span class="pre">[&quot;S_OppLow_BalLow_1&quot;]</span></code> for
+<code class="docutils literal notranslate"><span class="pre">domains/Small/domainS_OppLow_BalLow_1</span></code>. Quote the names so that YAML does not read them as numbers. A
+namespace (e.g., <code class="docutils literal notranslate"><span class="pre">&quot;Bundles/Small&quot;</span></code>) adds all its domains, including its sub-namespaces (see
+<a class="reference internal" href="../tutorials/domain_generation.html#namespaces"><span class="std std-ref">Namespaces</span></a>). Either <code class="docutils literal notranslate"><span class="pre">domains</span></code> or <code class="docutils literal notranslate"><span class="pre">bundle</span></code> must be given.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bundle</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
+<td><p>Domain bundle generated when the tournament starts (see <a class="reference internal" href="#generate-domains-for-a-tournament"><span class="std std-ref">Generate domains for a tournament</span></a>), given as a
+mapping or a path to a bundle (YAML) file, instead of <code class="docutils literal notranslate"><span class="pre">domains</span></code>. Without a <code class="docutils literal notranslate"><span class="pre">namespace</span></code>, the domains are
+placed into the namespace of the tournament name (the last folder of <code class="docutils literal notranslate"><span class="pre">result_dir</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">deadline_round</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
+<td><p>Round-based deadline (positive integer).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">deadline_time</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
+<td><p>Time-based deadline in seconds. At least one deadline is required; with both, the session ends when either
+is reached.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">estimators</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>Class names or import paths of the opponent models to evaluate.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">loggers</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>Class names or import paths of the loggers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pairing_scheme</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RoundRobin</span></code></p></td>
+<td><p>Which agents negotiate with each other: <code class="docutils literal notranslate"><span class="pre">RoundRobin</span></code>, <code class="docutils literal notranslate"><span class="pre">OneVsAll</span></code> or the import path of your own scheme.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">self_negotiation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Whether an agent also negotiates with itself.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">repeat</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Number of times each negotiation is repeated.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">learning</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Whether the agents can learn across the sessions (i.e., repeated negotiation). Each agent gets the opponent
+name and its own storage directory. See <a class="reference internal" href="#learning-across-sessions"><span class="std std-ref">Learning across sessions</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">result_dir</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">results/</span></code></p></td>
+<td><p>Directory of the results.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clean_result_dir</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Whether <code class="docutils literal notranslate"><span class="pre">result_dir</span></code> is deleted before the tournament. If <code class="docutils literal notranslate"><span class="pre">false</span></code> and the directory is not empty, you are
+asked to confirm in the console, so <code class="docutils literal notranslate"><span class="pre">false</span></code> is not recommended for the Web UI.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">seed</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
+<td><p>Random seed for Python <code class="docutils literal notranslate"><span class="pre">random</span></code> and NumPy. Each session has its own seed generated from it, so the results
+do not depend on the order of the sessions.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">shuffle</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Whether the order of the sessions is shuffled.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">drawing_format</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">matplotlib-PNG</span></code></p></td>
+<td><p>Format of the graphs: <code class="docutils literal notranslate"><span class="pre">matplotlib-PNG</span></code>, <code class="docutils literal notranslate"><span class="pre">matplotlib-SVG</span></code> or <code class="docutils literal notranslate"><span class="pre">plotly</span></code> (interactive HTML).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">log_format</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CSV</span></code></p></td>
+<td><p>Format of the logs: <code class="docutils literal notranslate"><span class="pre">CSV</span></code> (default), <code class="docutils literal notranslate"><span class="pre">CSV-Semicolon</span></code>, <code class="docutils literal notranslate"><span class="pre">Parquet</span></code> (fastest) or <code class="docutils literal notranslate"><span class="pre">Excel</span></code>. See
+<a class="reference internal" href="results.html"><span class="doc">Results and Logs</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_worker</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Number of worker processes to run the sessions in parallel. Negative values count from all threads: <code class="docutils literal notranslate"><span class="pre">-1</span></code>
+uses all threads, <code class="docutils literal notranslate"><span class="pre">-2</span></code> leaves one idle, <code class="docutils literal notranslate"><span class="pre">-3</span></code> two (recommended: <code class="docutils literal notranslate"><span class="pre">-3</span></code> or <code class="docutils literal notranslate"><span class="pre">-4</span></code>). See
+<a class="reference internal" href="#parallel-sessions">Parallel sessions</a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">continue</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Continue an interrupted tournament (usually given as <code class="docutils literal notranslate"><span class="pre">--continue</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">replay</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Replay a finished tournament from its session logs (usually given as <code class="docutils literal notranslate"><span class="pre">--replay</span></code>).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The duplicated agents, domains, opponent models and loggers are ignored by keeping the given order.</p>
+</section>
+<section id="how-many-sessions">
+<h2>How many sessions?<a class="headerlink" href="#how-many-sessions" title="Link to this heading">¶</a></h2>
+<p>The <strong>pairing scheme</strong> decides which negotiations are run. Both built-in schemes run each pair on both sides (i.e.,
+each agent once as AgentA and once as AgentB):</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 45.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Pairing scheme</p></th>
+<th class="head"><p>Negotiations</p></th>
+<th class="head"><p>Number of sessions</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RoundRobin</span></code></p></td>
+<td><p>Each agent negotiates with each other agent. The classical ANAC-style tournament.</p></td>
+<td><p><span class="math notranslate nohighlight">\(n (n - 1) \cdot d \cdot r\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OneVsAll</span></code></p></td>
+<td><p>Only the first agent in <code class="docutils literal notranslate"><span class="pre">agents</span></code> negotiates with each other agent, e.g., to train or evaluate a single agent
+(Reinforcement Learning, data collection).</p></td>
+<td><p><span class="math notranslate nohighlight">\(2 (n - 1) \cdot d \cdot r\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Here, <span class="math notranslate nohighlight">\(n\)</span> is the number of agents, <span class="math notranslate nohighlight">\(d\)</span> the number of domains and <span class="math notranslate nohighlight">\(r\)</span> the number of repetitions.
+With <code class="docutils literal notranslate"><span class="pre">self_negotiation:</span> <span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">RoundRobin</span></code> runs <span class="math notranslate nohighlight">\(n^2 \cdot d \cdot r\)</span> sessions and <code class="docutils literal notranslate"><span class="pre">OneVsAll</span></code> adds one
+self-negotiation per domain and repetition. You can also write your own scheme
+(<a class="reference internal" href="../tutorials/pairing_scheme.html"><span class="doc">Custom Pairing Schemes</span></a>).</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Start small. The cost of a tournament grows with the number of sessions, the size of the domains (the bid space
+is enumerated), and the loggers (e.g., <code class="docutils literal notranslate"><span class="pre">EstimatorMetricLogger</span></code> evaluates every opponent model at every offer).</p>
+</div>
+</section>
+<section id="command-line-arguments">
+<h2>Command-line arguments<a class="headerlink" href="#command-line-arguments" title="Link to this heading">¶</a></h2>
+<p>Each field is also an argument of <code class="docutils literal notranslate"><span class="pre">run.py</span></code>: the underscores become hyphens (<code class="docutils literal notranslate"><span class="pre">deadline_round</span></code> →
+<code class="docutils literal notranslate"><span class="pre">--deadline-round</span></code>), the lists take space-separated values, the booleans use <code class="docutils literal notranslate"><span class="pre">--shuffle</span></code> / <code class="docutils literal notranslate"><span class="pre">--no-shuffle</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">null</span></code> removes a value. The arguments override the YAML file, so you can try a change without editing the file:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>Change<span class="w"> </span>a<span class="w"> </span>few<span class="w"> </span>settings<span class="w"> </span>of<span class="w"> </span>an<span class="w"> </span>existing<span class="w"> </span>configuration
+<span class="go">python run.py tournament_configurations/quickstart.yaml --repeat 3 --result-dir results/quickstart-r3</span>
+
+<span class="gp"># </span>Use<span class="w"> </span>a<span class="w"> </span>time-based<span class="w"> </span>deadline<span class="w"> </span>instead<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>round-based<span class="w"> </span>one
+<span class="go">python run.py tournament_configurations/quickstart.yaml --deadline-round null --deadline-time 30</span>
+</pre></div>
+</div>
+<p>The YAML file is optional. Without it, at least <code class="docutils literal notranslate"><span class="pre">agents</span></code>, <code class="docutils literal notranslate"><span class="pre">domains</span></code> (or <code class="docutils literal notranslate"><span class="pre">bundle</span></code>) and a deadline are required:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python run.py --agents BoulwareAgent ConcederAgent HardHeaded --domains S_OppLow_BalZero_1 S_OppMed_BalLow_1 \</span>
+<span class="go">    --deadline-round 100 --estimators ClassicFrequencyOpponentModel \</span>
+<span class="go">    --loggers BidSpaceLogger TournamentSummaryLogger</span>
+</pre></div>
+</div>
+<p>Run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">run.py</span> <span class="pre">--help</span></code> to list all arguments with their descriptions.</p>
+</section>
+<section id="generate-domains-for-a-tournament">
+<span id="id1"></span><h2>Generate domains for a tournament<a class="headerlink" href="#generate-domains-for-a-tournament" title="Link to this heading">¶</a></h2>
+<p>Instead of <code class="docutils literal notranslate"><span class="pre">domains</span></code>, a <code class="docutils literal notranslate"><span class="pre">bundle</span></code> generates new domains when the tournament starts. Its fields are the fields of a
+domain bundle (see <a class="reference internal" href="../tutorials/domain_generation.html"><span class="doc">Generating Domains</span></a>), and the generated domains are added to the catalog like
+<code class="docutils literal notranslate"><span class="pre">generate_domains.py</span></code> does:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">agents</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">BoulwareAgent</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">ConcederAgent</span><span class="p p-Indicator">]</span>
+<span class="nt">deadline_round</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">500</span>
+<span class="nt">bundle</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">prefix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Small</span>
+<span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Bundles/Small</span>
+<span class="w">  </span><span class="nt">size_ranges</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[[</span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1000</span><span class="p p-Indicator">],</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1000</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">10000</span><span class="p p-Indicator">]]</span>
+<span class="w">  </span><span class="nt">opposition_ranges</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[[</span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.1</span><span class="p p-Indicator">],</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.2</span><span class="p p-Indicator">]]</span>
+<span class="w">  </span><span class="nt">seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">42</span>
+</pre></div>
+</div>
+<p>The bundle can also be a path to a bundle (YAML) file, also via the command line:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python run.py --agents BoulwareAgent ConcederAgent --deadline-round 100 \</span>
+<span class="go">    --bundle domain_generator/bundle_example.yaml</span>
+<span class="go">python run.py --agents BoulwareAgent ConcederAgent --deadline-round 100 --bundle "{size_ranges: [[0, 100]], seed: 1}"</span>
+</pre></div>
+</div>
+<p>Without a <code class="docutils literal notranslate"><span class="pre">namespace</span></code>, the domains are placed into the namespace of the tournament name, i.e., the last folder of
+<code class="docutils literal notranslate"><span class="pre">result_dir</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">domains/my_tournament/</span></code> for <code class="docutils literal notranslate"><span class="pre">results/my_tournament</span></code>); <code class="docutils literal notranslate"><span class="pre">namespace:</span> <span class="pre">null</span></code> places them
+directly into <code class="docutils literal notranslate"><span class="pre">domains/</span></code>. Each new run generates new domains, numbered after the existing domains of the prefix
+(e.g., <code class="docutils literal notranslate"><span class="pre">Small5</span></code> after <code class="docutils literal notranslate"><span class="pre">Small4</span></code>). A domain which cannot be generated is skipped with a warning. <code class="docutils literal notranslate"><span class="pre">--continue</span></code> and
+<code class="docutils literal notranslate"><span class="pre">--replay</span></code> do not generate again; they use the domains of the previous run (<code class="docutils literal notranslate"><span class="pre">domains.xlsx</span></code> in the result
+directory).</p>
+<p>In the Web UI, click <strong>Domain Bundle</strong> in the <em>Domains</em> step of <strong>Tournament &gt; Create</strong> while no domain is selected.
+The bundle page is the same as <strong>Domains &gt; Generate bundle</strong>, but <strong>Next</strong> adds the bundle to the configuration
+instead of generating it, and an empty namespace means the namespace of the tournament name. <strong>Cancel</strong> returns to
+the domains without any change; the <em>Domains</em> step shows the bundle, which can be edited or removed to select domains
+again.</p>
+</section>
+<section id="continue-an-interrupted-tournament">
+<h2>Continue an interrupted tournament<a class="headerlink" href="#continue-an-interrupted-tournament" title="Link to this heading">¶</a></h2>
+<p>The tournament log (<code class="docutils literal notranslate"><span class="pre">results.csv</span></code> in the default format) is saved after every session. If a tournament stops
+(e.g., a crash or <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code>), run the same command with <code class="docutils literal notranslate"><span class="pre">--continue</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python run.py tournament_configurations/my_tournament.yaml --continue</span>
+</pre></div>
+</div>
+<p>The result directory is kept, the completed negotiations are read from the tournament log, and only the missing ones
+are run before the analysis. Keep the configuration (including <code class="docutils literal notranslate"><span class="pre">log_format</span></code>) unchanged. Without a tournament log,
+a new tournament starts.</p>
+</section>
+<section id="replay-a-finished-tournament">
+<h2>Replay a finished tournament<a class="headerlink" href="#replay-a-finished-tournament" title="Link to this heading">¶</a></h2>
+<p>To evaluate a new opponent model or logger on a finished tournament, you do not need to negotiate again. Change
+<code class="docutils literal notranslate"><span class="pre">estimators</span></code> or <code class="docutils literal notranslate"><span class="pre">loggers</span></code>, and use <code class="docutils literal notranslate"><span class="pre">--replay</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python run.py tournament_configurations/quickstart.yaml --replay \</span>
+<span class="go">    --estimators BayesianOpponentModel StepwiseCOMBOpponentModel</span>
+</pre></div>
+</div>
+<p>The agents are not run: the offers are read from the session logs in <code class="docutils literal notranslate"><span class="pre">sessions/</span></code>, and the opponent models receive
+each offer at the same negotiation time as in the original session. Then, the session logs and the tournament log are
+regenerated with the configured opponent models and loggers. The outcomes that a session log cannot show (<code class="docutils literal notranslate"><span class="pre">Error</span></code>
+and <code class="docutils literal notranslate"><span class="pre">TimedOut</span></code>) are taken from the previous tournament log. A session without a log is run normally with a warning.</p>
+<p>Keep <code class="docutils literal notranslate"><span class="pre">agents</span></code>, <code class="docutils literal notranslate"><span class="pre">domains</span></code>, <code class="docutils literal notranslate"><span class="pre">repeat</span></code>, the deadlines and <code class="docutils literal notranslate"><span class="pre">log_format</span></code> unchanged. <code class="docutils literal notranslate"><span class="pre">--continue</span></code> and
+<code class="docutils literal notranslate"><span class="pre">--replay</span></code> cannot be used together. Since the logs are regenerated, copy the result directory first if you want to
+keep the previous logs.</p>
+</section>
+<section id="parallel-sessions">
+<h2>Parallel sessions<a class="headerlink" href="#parallel-sessions" title="Link to this heading">¶</a></h2>
+<p>Set <code class="docutils literal notranslate"><span class="pre">n_worker</span></code> to run the sessions in parallel worker processes:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python run.py tournament_configurations/tournament_example.yaml --n-worker -3</span>
+</pre></div>
+</div>
+<p>A positive <code class="docutils literal notranslate"><span class="pre">n_worker</span></code> is the number of workers. A negative one counts from all threads of the machine: <code class="docutils literal notranslate"><span class="pre">-1</span></code> uses
+all threads, <code class="docutils literal notranslate"><span class="pre">-2</span></code> leaves one thread idle, <code class="docutils literal notranslate"><span class="pre">-3</span></code> leaves two threads idle, and so on. With <em>N</em> threads, at most
+<em>N</em> - 1 threads can be left idle (<code class="docutils literal notranslate"><span class="pre">-N</span></code>, i.e., one worker); a lower value warns and uses one worker. The tournament
+prints the number of workers and threads (e.g., <code class="docutils literal notranslate"><span class="pre">Number</span> <span class="pre">of</span> <span class="pre">Worker</span> <span class="pre">=</span> <span class="pre">18</span> <span class="pre">/</span> <span class="pre">20</span></code>).</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>We recommend <code class="docutils literal notranslate"><span class="pre">-3</span></code> or <code class="docutils literal notranslate"><span class="pre">-4</span></code>: the idle threads are left to the operating system and the main process, which
+collects the results. <code class="docutils literal notranslate"><span class="pre">-1</span></code> is possible, but more workers do not guarantee a speed-up, since the agents and the
+libraries they use (e.g., NumPy, SciPy, scikit-learn, pandas) may run several threads themselves. Thus, one worker
+or a few workers (e.g., 4-8) may be as fast as many.</p>
+</div>
+<p>Each worker has its own agents, opponent models and loggers, so the sessions cannot affect each other. The tournament
+log is written by the main process in the completion order of the sessions. Since each session has its own seed, the
+results do not depend on this order.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Busy threads may affect the sessions with a time-based deadline (<code class="docutils literal notranslate"><span class="pre">deadline_time</span></code>), since the agents get less
+CPU time. Prefer round-based deadlines when comparing agents in parallel.</p>
+</div>
+</section>
+<section id="learning-across-sessions">
+<span id="id2"></span><h2>Learning across sessions<a class="headerlink" href="#learning-across-sessions" title="Link to this heading">¶</a></h2>
+<p>In a <strong>repeated negotiation</strong>, an agent negotiates with the same opponents several times and learns from the
+previous sessions (e.g., how the opponent concedes), as in the learning tracks of ANAC on GeniusWeb. Enable it via
+<code class="docutils literal notranslate"><span class="pre">learning</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python run.py tournament_configurations/my_tournament.yaml --learning --repeat 5</span>
+</pre></div>
+</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">learning:</span> <span class="pre">true</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">initiate(opponent_name)</span></code> and <code class="docutils literal notranslate"><span class="pre">terminate(is_accepted,</span> <span class="pre">opponent_name,</span> <span class="pre">t)</span></code> get the <strong>name of the opponent</strong>.
+Otherwise, <code class="docutils literal notranslate"><span class="pre">opponent_name</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p>Each agent gets its own <strong>storage directory</strong> in <code class="docutils literal notranslate"><span class="pre">self.storage_dir</span></code>, i.e.,
+<code class="docutils literal notranslate"><span class="pre">agent_storage/&lt;tournament</span> <span class="pre">name&gt;/&lt;agent</span> <span class="pre">name&gt;/</span></code> in the repository root, where the tournament name is the last
+folder of <code class="docutils literal notranslate"><span class="pre">result_dir</span></code>. Otherwise, <code class="docutils literal notranslate"><span class="pre">self.storage_dir</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>. The agent objects are created for each
+session, so only the files in this directory are kept between the sessions.</p></li>
+</ul>
+<p>The storage of the tournament (<code class="docutils literal notranslate"><span class="pre">agent_storage/&lt;tournament</span> <span class="pre">name&gt;/</span></code>) is <strong>deleted when the tournament starts</strong>, so each
+tournament starts without any learned data. <code class="docutils literal notranslate"><span class="pre">--continue</span></code> and <code class="docutils literal notranslate"><span class="pre">--replay</span></code> keep it: a continued tournament goes on
+with what the agents have learned. The storages of the other tournaments are not changed.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>What an agent learns depends on the order of its sessions. Keep <code class="docutils literal notranslate"><span class="pre">seed</span></code> fixed to get the same order with
+<code class="docutils literal notranslate"><span class="pre">shuffle:</span> <span class="pre">true</span></code>. The parallel workers (<code class="docutils literal notranslate"><span class="pre">n_worker</span></code>) run the sessions of an agent at the same time, so the
+agents may read and write their storage concurrently; use <code class="docutils literal notranslate"><span class="pre">n_worker:</span> <span class="pre">1</span></code> unless your agent handles it.</p>
+</div>
+<p>The built-in agents <code class="docutils literal notranslate"><span class="pre">Rubick</span></code>, <code class="docutils literal notranslate"><span class="pre">LuckyAgent2022</span></code>, <code class="docutils literal notranslate"><span class="pre">DreamTeam109Agent</span></code>, <code class="docutils literal notranslate"><span class="pre">ChargingBoul</span></code>, <code class="docutils literal notranslate"><span class="pre">ExploitAgent</span></code> and
+<code class="docutils literal notranslate"><span class="pre">AntHeartAgent</span></code> learn across sessions as in their competitions (ANAC 2017 Repeated Multilateral Negotiation League,
+and ANAC 2022 and 2023 Automated Negotiation League). See <a class="reference internal" href="../tutorials/learning_agent.html"><span class="doc">Learning Across Sessions</span></a> to develop an agent which
+learns across sessions.</p>
+</section>
+<section id="reproducibility">
+<h2>Reproducibility<a class="headerlink" href="#reproducibility" title="Link to this heading">¶</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">seed</span></code> controls the Python and NumPy random generators of the framework and each session. The built-in agents
+take the seeds of their own random generators from them, so a seeded tournament with a round-based deadline gives the
+same results. Your own agents, opponent models and loggers should also take all randomness from <code class="docutils literal notranslate"><span class="pre">random</span></code> or
+<code class="docutils literal notranslate"><span class="pre">numpy.random</span></code>, or from a generator seeded by them (e.g., <code class="docutils literal notranslate"><span class="pre">random.Random(random.getrandbits(64))</span></code>), never from an
+unseeded generator (see <a class="reference internal" href="../tutorials/first_agent.html"><span class="doc">Your First Agent</span></a>). A time-based deadline depends on the speed of the machine.
+To reproduce or report an experiment, keep the following with the results:</p>
+<ul class="simple">
+<li><p>The configuration file and the NegoLog version (e.g., <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rev-parse</span> <span class="pre">HEAD</span></code>).</p></li>
+<li><p>The domains (profiles) used in the tournament.</p></li>
+<li><p>The Python and dependency versions (<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">--version</span></code> and <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">freeze</span></code>).</p></li>
+</ul>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="results.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Results and Logs</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../getting_started/concepts.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Core Concepts</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2024-2026, Anıl Doğru, Mehmet Onur Keskin &amp; Reyhan Aydoğan
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            <div class="icons">
+              <a class="muted-link " href="https://github.com/aniltrue/NegoLog" aria-label="GitHub"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a>
+              
+            </div>
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Tournament Configuration</a><ul>
+<li><a class="reference internal" href="#a-complete-example">A complete example</a></li>
+<li><a class="reference internal" href="#fields">Fields</a></li>
+<li><a class="reference internal" href="#how-many-sessions">How many sessions?</a></li>
+<li><a class="reference internal" href="#command-line-arguments">Command-line arguments</a></li>
+<li><a class="reference internal" href="#generate-domains-for-a-tournament">Generate domains for a tournament</a></li>
+<li><a class="reference internal" href="#continue-an-interrupted-tournament">Continue an interrupted tournament</a></li>
+<li><a class="reference internal" href="#replay-a-finished-tournament">Replay a finished tournament</a></li>
+<li><a class="reference internal" href="#parallel-sessions">Parallel sessions</a></li>
+<li><a class="reference internal" href="#learning-across-sessions">Learning across sessions</a></li>
+<li><a class="reference internal" href="#reproducibility">Reproducibility</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=51b770b3"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=ad52b534"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    </body>
+</html>

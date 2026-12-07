@@ -1,0 +1,32 @@
+{
+ "Name": "DomainANAC2015_Holiday",
+ "NumberOfBids": 1024,
+ "NumberOfIssues": 5,
+ "IssueValues": [
+  4,
+  4,
+  4,
+  4,
+  4
+ ],
+ "Opposition": 0.1324,
+ "BalanceScore": 0.0,
+ "ConflictLevel": 0.4478,
+ "BalanceValue_A": 0.9015,
+ "BalanceValue_B": 0.9115,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.8217,
+ "KalaiSocialWelfare": 1.813,
+ "Nash_A": 0.9015,
+ "Nash_B": 0.9115,
+ "Kalai_A": 0.9015,
+ "Kalai_B": 0.9115,
+ "NashBid": "{'Destination': 'London', 'Duration': '14', 'Budget': '1500', 'Activities': 'Historical Places', 'Transportation': 'Air Plane'}",
+ "KalaiBid": "{'Destination': 'London', 'Duration': '14', 'Budget': '1500', 'Activities': 'Historical Places', 'Transportation': 'Air Plane'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.25,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2015 (Genius template ANAC2015/group8-holiday); a multilateral (3-party) domain, NegoLog uses the first two profiles, profiles holiday-Profile1.xml (A) and holiday-Profile2.xml (B). No reservation value in the original; no reservation bid."
+}

@@ -4,7 +4,9 @@ from typing import Optional
 import nenv
 from nenv import Action, Bid
 from agents.NiceTitForTat.helpers.BidHistory import BidHistory, BidDetails
-from nenv.OpponentModel import BayesianOpponentModel
+from opponent_models import BayesianOpponentModel
+from nenv.BidSpace import BidSpace
+from nenv.utils import reservation_floor
 
 
 class NiceTitForTat(nenv.AbstractAgent):
@@ -20,7 +22,6 @@ class NiceTitForTat(nenv.AbstractAgent):
 
     """
     TIME_USED_TO_DETERMINE_OPPONENT_STARTING_POINT: float = 0.01
-    NASH_POINT_UPDATE_RATE = 0.5
     myHistory: BidHistory
     opponentHistory: BidHistory
     offeredOpponentBestBid: int
@@ -36,16 +37,19 @@ class NiceTitForTat(nenv.AbstractAgent):
     def initiate(self, opponent_name: Optional[str]):
         self.myHistory = BidHistory()
         self.opponentHistory = BidHistory()
-        self.random100 = random.Random()
+        # NOTE: Own Random object as in the original implementation, which also fixed its seed. It is not seeded by the
+        # tournament seed; thus, the sessions of this agent are not exactly reproducible.
+        self.random100 = random.Random(random.getrandbits(64))
         self.offeredOpponentBestBid = 0
         self.myNashUtility = 0.
         self.initialGap = 0.
-        self.opponent_model = BayesianOpponentModel(self.preference, deadline_round=self.deadline_round)
+        self.opponent_model = BayesianOpponentModel(self.preference)
 
     def receive_offer(self, bid: Bid, t: float):
         self.opponent_model.update(bid, t)
         self.opponentHistory.add(BidDetails(bid, self.preference.get_utility(bid), t))
 
+    @reservation_floor
     def act(self, t: float) -> Action:
         opening_bid = self.chooseOpeningBid()
 
@@ -152,24 +156,10 @@ class NiceTitForTat(nenv.AbstractAgent):
     def get_estimated_nash_utility(self) -> float:
         """
             This method finds the utility of the agent where the estimated Nash product is maximum.
-        :return: The utility of the agent
+
+            :return: The utility of the agent
         """
-        best_nash_product = 0.
-        best_utility_me = 0.
-
-        opp_preference = self.opponent_model.preference
-
-        for bid in self.preference.bids:
-            utility_me = bid.utility
-            utility_opp = opp_preference.get_utility(bid)
-
-            nash_product = utility_opp * utility_me
-
-            if nash_product > best_nash_product:
-                best_nash_product = nash_product
-                best_utility_me = utility_me
-
-        return best_utility_me
+        return BidSpace(self.preference, self.opponent_model.preference).nash_point.utility_a
 
     def get_nash_multiplier(self, gap: float):
         mult = 1.4 - 0.6 * gap
@@ -276,7 +266,10 @@ class NiceTitForTat(nenv.AbstractAgent):
         for bid in self.preference.bids:
             util = bid.utility
 
-            if lowerBound <= util <= upperBound:
+            if util < lowerBound:   # Bids are sorted in descending order
+                break
+
+            if util <= upperBound:
                 bids_in_range.append(bid)
 
             if self.domain_size > 10000 and len(bids_in_range) >= limit:

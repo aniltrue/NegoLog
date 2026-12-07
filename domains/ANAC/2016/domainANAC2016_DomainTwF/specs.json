@@ -1,0 +1,29 @@
+{
+ "Name": "DomainANAC2016_DomainTwF",
+ "NumberOfBids": 25,
+ "NumberOfIssues": 2,
+ "IssueValues": [
+  5,
+  5
+ ],
+ "Opposition": 0.2786,
+ "BalanceScore": 0.0,
+ "ConflictLevel": 0.4,
+ "BalanceValue_A": 0.802,
+ "BalanceValue_B": 0.804,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.6448,
+ "KalaiSocialWelfare": 1.606,
+ "Nash_A": 0.802,
+ "Nash_B": 0.804,
+ "Kalai_A": 0.802,
+ "Kalai_B": 0.804,
+ "NashBid": "{'a': 'a1', 'b': 'b3'}",
+ "KalaiBid": "{'a': 'a1', 'b': 'b3'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.2,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2016 (Genius template ANAC2016/Farma); a multilateral (3-party) domain, NegoLog uses the first two profiles, profiles DomainTwF_util1.xml (A) and DomainTwF_util2.xml (B). Original reservation values 0.05 (A) / 0.05 (B): not modelled, since no common bid is close to them (the closest has utilities 0.40 / 0.40); no reservation bid. The discount factors 0.2 / 0.2 are not modelled (no discount in NegoLog)."
+}

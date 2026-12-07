@@ -1,0 +1,40 @@
+{
+ "Name": "DomainANAC2013_SmartPhone",
+ "NumberOfBids": 12000,
+ "NumberOfIssues": 6,
+ "IssueValues": [
+  6,
+  5,
+  5,
+  4,
+  4,
+  5
+ ],
+ "Opposition": 0.2374,
+ "BalanceScore": 0.0588,
+ "ConflictLevel": 0.441,
+ "BalanceValue_A": 0.8318,
+ "BalanceValue_B": 0.8263,
+ "BalanceSimilarity": 0.0606,
+ "Product Score": 0.7174,
+ "KalaiSocialWelfare": 1.6645,
+ "Nash_A": 0.8925,
+ "Nash_B": 0.8038,
+ "Kalai_A": 0.8382,
+ "Kalai_B": 0.8263,
+ "NashBid": "{'Maker': 'Apple', 'Screen Size': '2.8', 'Color': 'Black', 'Carrier': 'AT & T Mobility', 'OS': 'iOS', ' Accessory': 'Blue tooth'}",
+ "KalaiBid": "{'Maker': 'Apple', 'Screen Size': '3.6', 'Color': 'Black', 'Carrier': 'AT & T Mobility', 'OS': 'iOS', ' Accessory': 'Blue tooth'}",
+ "ReservationBid": {
+  "Maker": "Apple",
+  "Screen Size": "2.4",
+  "Color": "Red",
+  "Carrier": "AT & T Mobility",
+  "OS": "iOS",
+  " Accessory": "Good Battery"
+ },
+ "ReservationValueProfileA": 0.5998,
+ "ReservationValueProfileB": 0.6019,
+ "MinUtility": 0.0507,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2013 (Genius template anac/y2013/SmartPhone), profiles SmartPhone_util1.xml (A) and SmartPhone_util2.xml (B). Original reservation values 0.6 (A) / 0.6 (B): the reservation bid is the common bid closest to them (utilities 0.60 / 0.60). The discount factors 0.87 / 0.87 are not modelled (no discount in NegoLog)."
+}

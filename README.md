@@ -1,283 +1,443 @@
-# NegoLog V2
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/_static/negolog-dark.svg">
+    <img src="docs/_static/negolog-light.svg" alt="NegoLog logo" width="120">
+  </picture>
+</p>
 
-**Build negotiation agents. Run tournaments. Understand their decisions.**
+# NegoLog
 
-NegoLog V2 is a **Python framework for bilateral automated negotiation and
-opponent-model assessment**. Two agents negotiate over a domain, exchange offers,
-and try to reach an agreement. You choose the strategies, preference profiles,
-deadlines and analyses; NegoLog runs the sessions and produces inspectable logs
-and plots.
+**NegoLog: An Integrated Python-based Automated Negotiation Framework with Enhanced Assessment Components**
 
-NegoLog V2 continues the framework created by Anıl Doğru, Mehmet Onur Keskin
-and the original contributors. Its GPLv3 license and published framework
-citation are retained. The CBOM integration also ships in the maintained
-[monurkeskin/NegoLogV2 distribution](https://github.com/monurkeskin/NegoLogV2).
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![Python 3.11 | 3.12 | 3.13](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/downloads/)
+[![Version 2.0.0](https://img.shields.io/badge/version-2.0.0-blue.svg)](CHANGELOG.md)
+[![Documentation](https://img.shields.io/badge/docs-online-green.svg)](https://aniltrue.github.io/NegoLog/)
+[![IJCAI 2024](https://img.shields.io/badge/IJCAI-2024-orange.svg)](https://doi.org/10.24963/ijcai.2024/998)
 
-[Start here](#quickstart) · [Usage guides](docs-source/README.md) ·
-[Component catalog](docs-source/components.rst) ·
-[IJCAI 2024 paper](https://www.ijcai.org/proceedings/2024/998) ·
-[Cite NegoLog](#cite-negolog) · [Get help](#help-and-contributing)
+> [!NOTE]
+> 🎉 **NegoLog 2.0 is released!** Parallel tournaments with replay & continue, 12 new agents and 9 new opponent
+> models, 719 bundled domains, statistical significance tests, repeated negotiation, a redesigned Web UI and guidance
+> for AI coding assistants. See [What's New in 2.0](#whats-new-in-20) and the [Changelog](CHANGELOG.md).
 
-![NegoLog workflow: configure a domain, agents and analyses; run negotiation sessions; inspect outcomes, offer histories and model accuracy.](docs-source/_static/workflow.svg)
+NegoLog is a Python framework for **bilateral automated negotiation**. Two agents exchange offers over a negotiation
+domain until they reach an agreement or the deadline. NegoLog runs negotiation tournaments, lets you develop your own
+agents, opponent models and analyses, and logs every step of the negotiations for an in-depth evaluation.
 
-## What can I do with NegoLog?
+📖 **Documentation:** <https://aniltrue.github.io/NegoLog/> — installation, quickstart, tutorials and the API reference.
 
-| Your task | What NegoLog provides | Start with |
-| --- | --- | --- |
-| Develop a negotiation agent | Bidding and acceptance interfaces, session management, and **28 agent entries** | [Add an agent](docs-source/tutorials.rst#add-your-first-agent-module) |
-| Study opponent preferences | **Nine opponent models**, true-profile assessment, and per-offer or final-session metrics | [Choose models and loggers](docs-source/components.rst) |
-| Run a comparison | Configurable pairings, both role orders, repeated sessions, Excel summaries and plots | [Your first tournament](#quickstart) |
-| Use CBOM in Python or Java | The paper's strategy with an actively updated CBOM model in either language | [Run CBOM](#run-cbom-in-python-or-java) |
-| Explore negotiation domains | Bundled discrete domains, a generator, profile editing and a local web interface | [Use the web interface](#web-interface) |
+![NegoLog workflow: two agents exchange offers in a negotiation session under a protocol and a deadline; each agent uses opponent preference estimators; loggers evaluate the process, the outcome and the estimators.](docs/_static/workflow.png)
 
-New to automated negotiation? An **issue** is a topic such as delivery time; a
-**value** is one choice for that issue. A **bid** assigns a value to every issue.
-Each agent's **utility profile** scores those bids. A **strategy** decides what
-to offer or accept; an **opponent model** estimates the other side's preferences
-from received offers.
+## Table of Contents
 
-> **NegoLog V2 — version 2.1.0.** See the [release notes](CHANGELOG.md) and
-> [migration checklist](MAINTENANCE.md#migration-quick-reference) before upgrading
-> an existing experiment. Preference APIs and several model and agent behaviors
-> have changed since the original version.
+- [Features](#features)
+- [What's New in 2.0](#whats-new-in-20)
+- [Installation](#installation)
+- [Quickstart](#quickstart)
+- [Usage](#usage)
+  - [Command Line](#command-line)
+  - [Web-Based User Interface](#web-based-user-interface)
+  - [Domain Generation](#domain-generation)
+- [Development](#development)
+  - [Web UI and Documentation Sources](#web-ui-and-documentation-sources)
+  - [AI-Assisted Development](#ai-assisted-development)
+- [Citation](#citation)
+- [License](#license)
 
-## Quickstart
+## Features
 
-You need **Git and Python 3.10**. The dependency constraints and automated checks
-target Python 3.10 on Linux, Windows and macOS. Installation needs internet
-access; the bundled example runs locally on the CPU.
+- **nenv** (**N**egotiation **ENV**ironment): An easy-to-use negotiation library to develop agents, opponent models
+  and analyses.
+- **Scalable & reproducible tournaments**: Parallel sessions, *replay* & *continue* options, customizable pairing
+  schemes, repeated negotiations where the agents learn across the sessions, per-session seeds and validated YAML
+  configurations.
+- **38 built-in agents** (ANAC agents and baselines) and **13 opponent models** to compare against.
+- **Opponent model assessment independent of the strategies**: The opponent models observe the received offers from
+  the perspective of the agents during the negotiation, so their estimation performance can be evaluated without
+  using them in an agent strategy.
+- **Loggers**: Callback-based **Analytics and Visualization Modules** for the evaluation of the *negotiation
+  process*, *negotiation outcome* and *preference estimation*, including statistical significance tests between the
+  agents or the opponent models and their correlations with the domain characteristics. You can implement your own
+  logger with a few methods.
+- **Analysis-ready logs**: Session and tournament logs in CSV (`,` or `;`), Parquet or Excel, which can be loaded as
+  [pandas](https://pandas.pydata.org/) data frames.
+- **Domain Generator Tool**: Generates negotiation domains with the desired size, opposition and balance, one by one
+  or as a bundle of all combinations of the given ranges.
+- **Web-based User Interface**: Generate domains, create tournament configurations, run and monitor tournaments.
+- **AI-assisted development**: Skills and a knowledge graph that guide AI coding assistants to develop agents,
+  opponent models, loggers and experiments with the built-in components and the literature
+  ([AI-Assisted Development](#ai-assisted-development)).
 
-### 1. Get the code
+## What's New in 2.0
 
-```sh
+NegoLog 2.0 is a major revision of 1.0.2:
+
+- **Parallel sessions**: Run the sessions in parallel worker processes.
+- **Replay & Continue**: Replay a finished tournament to evaluate new opponent models and loggers without running the
+  agents again, or continue an interrupted one.
+- **New agents & opponent models**: AgentK, Yushu, Nozomi, Gahboninho, AgentLG, DreamTeam109Agent, ChargingBoul,
+  Agent007, ExploitAgent, AntHeartAgent, CBOM Agent and KBAgent; CUHK, three COMB variants, Smith Frequency, ANL
+  Frequency, GeniusWeb Frequency, Gahboninho and Buyog.
+- **Modernized domain generator**: Domains with the target size, opposition and balance score, managed in a domain
+  catalog. Domain bundles generate a domain for each combination of the given
+  ranges via a YAML file or CLI (`generate_domains.py`). The domains can be written for Genius, GeniusWeb,
+  NegMAS and NEGOTIATOR, too (previously only for Genius).
+- **New bundled domains**: 719 domains of two groups:
+  - 576 generated domains covering each combination of noise, size, opposition, balance score and reservation
+    values, which makes selecting domains for a benchmark easier.
+  - 143 literature domains of the ANAC competitions (2010 - 2016 and 2022), other frameworks (Genius, GeniusWeb,
+    NEGOTIATOR), human-agent negotiation studies and dialogue datasets (CaSiNo, Deal or No Deal, CraigslistBargain,
+    Job Interview).
+- **Domain measures**: Besides the opposition and the balance score, the conflict level of NegMAS and the balance
+  values of the MiCRO analysis describe each domain (catalog, `specs.json`, Web UI).
+- **Reservation bid**: The outcome of a session without an agreement, as if it was accepted.
+- **Vectorized utilities**: Faster bid space analysis and opponent model evaluation via matrix multiplication.
+- **Flexible logs**: CSV (`,` or `;`), Parquet or Excel logs via `LogTable`, and logger dependencies.
+- **Pairing schemes**: `RoundRobin`, `OneVsAll` (e.g., for Reinforcement Learning) or your own.
+- **Repeated negotiation**: With `learning: true`, the agents get the opponent name and their own storage directory
+  (`agent_storage/<tournament name>/<agent name>/`) to learn across the sessions.
+- **New assessment metrics**: Pearson, SMAPE, and the estimated opposition & balance score.
+- **Statistical tests**: `StatisticalTestLogger` tests whether the differences between the agents are significant
+  (utilities, Nash distance, product score, social welfare, agreement rate and time). The agents are paired on the
+  same opponent, domain and side; the crossed bootstrap accounts for the dependencies across the domains and the
+  opponents, and the Holm correction is applied for each reference agent. `EstimatorStatisticalTestLogger`
+  compares the opponent models in the same way on the final RMSE, Spearman, Kendall-Tau and Pearson, and
+  `DomainCorrelationLogger` and `EstimatorDomainCorrelationLogger` test the correlations between the performance
+  of the agents or the opponent models and the domain characteristics (size, number of issues, opposition and
+  absolute balance score). The results are heatmaps with the adjusted p-values (stars and bold for the significant
+  ones) and Excel files with the raw and adjusted p-values.
+- **Redesigned Web UI** with help tips generated from the docstrings.
+- **Validated configuration & CLI**: Each configuration field is a command-line argument, and the YAML file is
+  optional.
+- **AI-assisted development**: `AGENTS.md`, seven skills for AI coding assistants (Claude Code, Codex, Cursor,
+  Copilot, ...) and a knowledge graph of the components, their techniques and papers.
+- **Documentation & tutorials**, **faithful implementations** of the agents and opponent models, and **Python 3.11 -
+  3.13** with install scripts and a test suite.
+
+> [!IMPORTANT]
+> The results of 2.0 are not directly comparable with 1.0.2. See the [Changelog](CHANGELOG.md) for all changes and
+> the migration notes.
+
+## Installation
+
+NegoLog requires **Python 3.11, 3.12 or 3.13** (3.12 is recommended) and is tested on Windows, Linux and macOS.
+
+```bash
 git clone https://github.com/aniltrue/NegoLog.git
 cd NegoLog
 ```
 
-Already viewing a V2 checkout? Run the next commands from its root.
+The install scripts create a virtual environment (`.venv`) and install NegoLog with its dependencies:
 
-### 2. Install dependencies
-
-#### macOS / Linux
-
-```sh
-python3.10 -m venv .venv
+```bash
+# macOS / Linux
+./install.sh
 source .venv/bin/activate
-python -m pip install -r requirements.txt
 ```
-
-<!-- Expandable sections keep optional instructions readable; only their HTML tags need MD033 exceptions. -->
-<!-- markdownlint-disable-next-line MD033 -->
-<details>
-<!-- markdownlint-disable-next-line MD033 -->
-<summary><strong>Windows PowerShell commands</strong></summary>
 
 ```powershell
-py -3.10 -m venv .venv
+# Windows (PowerShell)
+powershell -ExecutionPolicy Bypass -File .\install.ps1
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
 ```
 
-If activation is blocked, use `.\.venv\Scripts\python.exe` in place of `python`
-for the install and run commands. No execution-policy change is required.
+Alternatively, install it manually in your own environment:
 
-<!-- markdownlint-disable-next-line MD033 -->
-</details>
+```bash
+python -m pip install -e .        # ".[dev]" also installs the test tools
+```
 
-### 3. Run your first tournament
+See the [installation guide](https://aniltrue.github.io/NegoLog/getting_started/installation.html) for the options of
+the install scripts.
 
-```sh
+## Quickstart
+
+```bash
 python run.py tournament_configurations/quickstart.yaml
 ```
 
-This runs **Boulware and Conceder in two sessions**, swapping their roles on
-domain `0`: three issues, three values each, **27 possible bids**. Each session
-has a **20-round limit**. Two opponent models observe the negotiations while
-loggers record outcomes and estimation accuracy. The example checks your setup;
-it does not establish a performance ranking.
+Boulware and Conceder agents negotiate on a small domain in two sessions, while two opponent models observe the
+offers. The results are written into `results/quickstart/`:
 
-**Expected result:** the terminal prints `Analysis have been completed.` and
-`results/quickstart/results.xlsx` contains two outcome rows. The results folder
-may open automatically in your file manager. A session can validly end without
-agreement when its deadline is reached.
-
-> Each run replaces its configured `result_dir`. Before rerunning, save the
-> previous output or choose a new directory in the YAML configuration.
-
-### 4. Read the results
-
-| File in `results/quickstart/` | Use it to answer |
+| File | Content |
 | --- | --- |
-| `results.xlsx` | Which sessions reached agreement, and what utilities did the agents obtain? |
-| `summary.xlsx` | How do outcomes aggregate for each agent? |
-| `sessions/Boulware_Conceder_Domain0.xlsx` | What offers and model measurements led to this outcome? |
-| `sessions/Conceder_Boulware_Domain0.xlsx` | What happened with the roles reversed? |
-| `opponent model/` | How accurate were the estimated preferences? Open the summary workbook, metric plots and CSVs. |
-| `domains.xlsx` | Which domain metadata accompanied this run? |
+| `results.csv` | Tournament log: one row per session |
+| `sessions/*.csv` | Session logs: one row per offer |
+| `summary.xlsx` | Per-agent summary |
+| `opponent model/` | Opponent model evaluation: metrics, plots and summary |
 
-The [first-run guide](docs-source/getting-started.rst) walks through workbook
-sheets and metric meanings. If a command fails, use
-[troubleshooting](docs-source/troubleshooting.rst).
+The logs can be loaded as data frames:
 
-## Make it your experiment
+```python
+from nenv.utils import LogTable
 
-Copy [quickstart.yaml](tournament_configurations/quickstart.yaml) to
-`tournament_configurations/my_tournament.yaml`, change `result_dir`, then run:
-
-```sh
-python run.py tournament_configurations/my_tournament.yaml
+results = LogTable.load("results/quickstart/results.csv", "CSV").to_data_frame("TournamentResults")
+print(results[["AgentA", "AgentB", "Result", "AgentAUtility", "AgentBUtility"]])
 ```
 
-Change one setting at a time:
+> [!NOTE]
+> A tournament deletes its `result_dir` before it starts. Use a different `result_dir` to keep the previous results.
 
-| To… | Edit… |
-| --- | --- |
-| Compare other strategies | `agents`, using exact class names from the [catalog](docs-source/components.rst) |
-| Try another domain | `domains`, using quoted identifiers such as `["0", "1"]` |
-| Evaluate another estimator | `estimators`; use `[]` to omit models |
-| Change the workload | `deadline_round`, `deadline_time` and `repeat`; at least one positive deadline is required |
-| Select analyses | `loggers`; keep `BidSpaceLogger` with `TournamentSummaryLogger` |
-| Export vector plots | `drawing_format: matplotlib-SVG` |
+## Usage
 
-For `n` distinct agents, `d` domains and `r` repetitions, a tournament without
-self-negotiation runs **`n × (n − 1) × d × r` sessions**. Start small: domain bid
-spaces grow as the product of their issue sizes, and per-offer metrics add work.
+NegoLog is accessible through the command line and a Web-based user interface.
 
-**Model accuracy and agent performance answer different questions.** Listing a
-model under `estimators` makes it observe offers; a strategy must explicitly use
-that model to change its decisions. Evaluation loggers can access both true
-profiles, while an agent receives its own profile.
+### Command Line
 
-Record the commit, YAML, profiles, dependency versions and seed with your
-results. A seed helps reproduce random choices but does not guarantee identical
-outcomes across all agents, machines or wall-clock deadlines. See the
-[reproducibility checklist](docs-source/tutorials.rst#prepare-a-reproducible-study).
+A tournament is configured by a [YAML](https://yaml.org/) file. See
+[tournament_example.yaml](tournament_configurations/tournament_example.yaml) for all fields with their descriptions.
 
-## Run CBOM in Python or Java
-
-The framework bundles two agents for
-**[Conflict-based negotiation strategy for human-agent negotiation](https://doi.org/10.1007/s10489-023-05001-9)**:
-`CBOMAgent` (Python) and `CBOMJavaAgent` (Java). Both use their own live CBOM
-estimates to choose offers. No separate CBOM clone is needed.
-
-![CBOM Python and Java engines run standalone or through NegoLog adapters.](docs-source/_static/cbom-integration.svg)
-
-Start with Python after the installation above:
-
-```sh
-python run.py tournament_configurations/cbom-python.yaml
+```bash
+python run.py tournament_configurations/tournament_example.yaml
 ```
 
-This runs two sessions against Boulware. To compare both implementations, install
-a **JDK 17+**, check `java -version` and `javac -version`, then run:
+Each field is also a command-line argument which overrides the YAML file:
 
-```sh
-python agents/CBOM/java/build.py
-python run.py tournament_configurations/cbom.yaml
+```bash
+# Change some settings of a configuration
+python run.py tournament_configurations/quickstart.yaml --repeat 3 --result-dir results/repeat3
+
+# Without a YAML file
+python run.py --agents BoulwareAgent ConcederAgent HardHeaded --domains S_OppLow_BalZero_1 S_OppMed_BalLow_1 \
+    --deadline-round 100 --estimators ClassicFrequencyOpponentModel \
+    --loggers BidSpaceLogger TournamentSummaryLogger
+
+# Run the sessions in parallel
+python run.py tournament_configurations/tournament_example.yaml --n-worker -1
+
+# Generate the domains of a bundle for the tournament instead of giving the domains
+python run.py --agents BoulwareAgent ConcederAgent --deadline-round 100 --bundle domain_generator/bundle_example.yaml
+
+# Continue an interrupted tournament
+python run.py tournament_configurations/tournament_example.yaml --continue
+
+# Evaluate other opponent models on a finished tournament without running the agents
+python run.py tournament_configurations/tournament_example.yaml --replay \
+    --estimators BayesianOpponentModel StepwiseCOMBOpponentModel
+
+# Repeated negotiation: the agents get the opponent name and a storage directory to learn across the sessions
+python run.py tournament_configurations/tournament_example.yaml --learning --repeat 5
 ```
 
-The second example runs **six sessions**: Python CBOM, Java CBOM and Boulware in
-both roles. Open `results/cbom/results.xlsx` and `sessions/` to see outcomes and
-offers; the display names are `CBOM` and `CBOMJava`. Java executes the model and
-strategy in its own persistent process. Build it before starting timed sessions.
+Run `python run.py --help` for all arguments, and see the
+[configuration guide](https://aniltrue.github.io/NegoLog/user_guide/configuration.html) for details.
 
-The [CBOM guide](docs-source/cbom.rst) covers one-session runs, independent
-Python/Java demos, settings, termination reasons and troubleshooting.
-The [standalone CBOM repository](https://github.com/monurkeskin/CBOM) provides the
-method reference, implementation differences and language-parity limits.
-For studies using this agent and framework, cite the **CBOM 2023 paper** and the
-**NegoLog 2024 paper**, and record both software revisions.
+### Web-Based User Interface
 
-## Web interface
+[![backend Flask](https://img.shields.io/badge/backend-Flask-blue.svg)](https://flask.palletsprojects.com/)
+[![frontend React](https://img.shields.io/badge/frontend-React-blue.svg)](https://react.dev/)
 
-Prefer a visual workflow? From the repository root, in the same environment:
+NegoLog provides a Web-based user interface to generate negotiation domains, create and edit tournament
+configurations, run and monitor tournaments:
 
-```sh
-python app.py
+```bash
+python app.py            # http://127.0.0.1:5000
+python app.py -p 5001    # Another port
 ```
 
-Open **<http://127.0.0.1:5000>**. Browse domains, inspect profiles and bid spaces,
-edit tournament settings, and monitor a run. The React build is bundled, so no
-Node.js build is needed. Use `python app.py -p 5001` if port 5000 is occupied,
-then open <http://127.0.0.1:5001>. Stop the server with `Ctrl+C`.
+The interface is already built, so Node.js is not needed. See the
+[Web UI guide](https://aniltrue.github.io/NegoLog/user_guide/web_ui.html).
 
-![The bundled NegoLog web interface displaying negotiation domains and their properties.](docs-source/_static/web-interface.png)
+### Domain Generation
 
-The [web walkthrough](docs-source/getting-started.rst#try-the-same-workflow-in-the-browser)
-explains the controls. This is a local research interface: keep the development
-server on loopback, use trusted configurations and plugins, and finish the active
-tournament before starting another or modifying domains. Operational details
-are in [running and storing experiments](docs-source/runs.rst).
+NegoLog includes 719 negotiation domains in `domains/`:
 
-## Learn and extend
+- **Generated domains** (576): Synthetic domains for each combination of noise, size (S, M, L and XL
+  up to 50,000 bids), opposition, balance score and reservation values, with three samples each; their names (e.g.,
+  `NoNoise_S_OppLow_BalZero_1_RvA`) explain them. They are grouped by size into the namespaces `Small`, `Medium`,
+  `Large` and `XLarge`, and those without noise into `NoNoise/Small`, `NoNoise/Medium`, etc., so a tournament can use
+  e.g. `--domains NoNoise/Small`.
+- **Literature domains** (143): Known domains of the ANAC competitions 2010 - 2016 and 2022 (e.g.,
+  `ANAC2011_Grocery`, `ANAC2022_Domain00`), other frameworks such as Genius, GeniusWeb and NEGOTIATOR (e.g.,
+  `Genius_Party_1_2`, `JobCandidate`, `NEGOTIATOR_HolidayA` / `B`), human-agent negotiation studies (`Holiday`) and
+  negotiation dialogue datasets (`CaSiNo_*`, `DealOrNoDeal_*`, `CraigslistBargain`, `JobInterview`). They are grouped
+  into namespaces: `ANAC` (with a sub-namespace for each year, e.g., `ANAC/2012`), `Genius`, `GeniusWeb` and `Human`
+  (`Holiday`, `JobInterview` and the sub-namespaces `CaSiNo`, `Craigslist`, `DealOrNoDeal`, `JobCandidate` and
+  `NEGOTIATOR`), so a tournament can use e.g. `--domains Human` or `--domains ANAC/2012`. Each namespace has a
+  `README.md` that lists its domains.
 
-| Next step | Guide |
-| --- | --- |
-| Understand the first run and its outputs | [Getting started](docs-source/getting-started.rst) |
-| Write a YAML, add an agent module, sample metrics | [Practical tutorials](docs-source/tutorials.rst) |
-| Choose bundled agents, models and loggers | [Component catalog](docs-source/components.rst) |
-| Implement a preference estimator or interpret its scores | [Opponent-model API](docs-source/models.rst) |
-| Add analysis callbacks and understand log sheets | [Logging API](docs-source/logging.rst) |
-| Navigate the framework interfaces | [Core API](docs-source/api.rst) |
-| Upgrade existing code or compare behavior across revisions | [Migration and validation notes](MAINTENANCE.md) |
+The `Description` column of `domains/catalog.xlsx` explains each domain and cites its source. Besides the opposition
+and the balance score, the catalog and `specs.json` report the **conflict level** of NegMAS
+([Mohammad et al., 2021](https://doi.org/10.1007/978-3-030-69322-0_23)) and the **balance values** of the MiCRO
+analysis with their distance to the Nash point ([de Jonge, 2022](https://doi.org/10.24963/ijcai.2022/32)); they are
+only measured, not generator constraints.
 
-The [documentation entry point](docs-source/README.md) explains how to browse
-these guides on GitHub or build searchable HTML locally. The checked-in
-[older HTML snapshot](docs/README.md) is retained for historical reference;
-use `docs-source/` for this revision's guides and API.
+For a benchmark, select a balanced subset instead of all domains, e.g., one sample of each combination
+(`NoNoise_*_1`, 48 domains), domains differing in a single property (e.g., `OppLow` / `OppMed` / `OppHigh`), a
+sample with its `_RvEq`, `_RvA` and `_RvB` variants (the same profiles with different reservation bids), or the
+competition domains (namespace `ANAC`) for comparability with the literature. See
+[selecting domains for a benchmark](https://aniltrue.github.io/NegoLog/user_guide/domains.html#selecting-domains-for-a-benchmark).
 
-## Cite NegoLog
+New domains with the desired size, opposition and balance score can be generated via the Web UI
+(**Domains > Generate**) or Python:
 
-If NegoLog supports your research, please cite our
-[IJCAI 2024 Demo Track paper](https://www.ijcai.org/proceedings/2024/998):
+```python
+from domain_generator import CatalogManager, RequestModel, generate_random_domain
 
-**NegoLog: An Integrated Python-based Automated Negotiation Framework with
-Enhanced Assessment Components** — Anıl Doğru, Mehmet Onur Keskin,
-Catholijn M. Jonker, Tim Baarslag, and Reyhan Aydoğan. IJCAI 2024, pp. 8640–8643.
-[DOI: 10.24963/ijcai.2024/998](https://doi.org/10.24963/ijcai.2024/998).
+# The reservation bid is the bid whose utilities are the closest to the optional reservation values
+request = RequestModel(DomainName="Example", MinIssues=3, MaxIssues=4, MinValues=4, MaxValues=6, MaxSize=1000,
+                       ReservationProfileA=0.2, ReservationProfileB=0.2, MinOpposition=0.1, MaxOpposition=0.2,
+                       MaxBalance=0.05, Description="Example domain.", Seed=42)
 
-[Download BibTeX](CITATION.bib) · [Machine-readable citation](CITATION.cff)
+row = CatalogManager().add(generate_random_domain, request)  # Saved into domains/domainExample/
+print(row["Size"], row["Opposition"], row["BalanceScore"])
+```
 
-<!-- Expandable sections keep optional instructions readable; only their HTML tags need MD033 exceptions. -->
-<!-- markdownlint-disable-next-line MD033 -->
-<details>
-<!-- markdownlint-disable-next-line MD033 -->
-<summary>Copy BibTeX</summary>
+Then, use it in a tournament via `--domains Example`.
+
+Domains can be grouped into **namespaces**, i.e., `domains/<namespace>/domain<name>/` (e.g., `Bundles/Small`):
+`CatalogManager().add(generate_random_domain, request, namespace="Bundles/Small")`, or the namespace field of the Web
+UI and the domain bundles. A tournament can be given a namespace instead of its domains (`--domains Bundles`, including
+`Bundles/Small`), and the Web UI lists the namespaces as a tree to filter and select the domains. The domain names are
+unique in all namespaces and cannot be the same as a namespace.
+
+A **domain bundle** generates a domain for each combination of the given size, opposition, balance score and value
+utility ranges (`repeat` times each), named as `Example1`, `Example2`, ... (optional `prefix`, continuing from
+its last number in the catalog) in an optional `namespace`. A domain that does not satisfy its constraints is tried
+again with another seed, up to `max_try` times. Like `run.py`, the arguments override the YAML file:
+
+```bash
+python generate_domains.py domain_generator/bundle_example.yaml
+python generate_domains.py domain_generator/bundle_example.yaml --size-ranges [0,500] --opposition-ranges [0.0,0.1] [0.1,0.2]
+python generate_domains.py --prefix Small --namespace Bundles/Small --size-ranges [0,50] [50,100] --max-try 5 --seed 1
+```
+
+The domain generator is not limited to NegoLog: the domains can be generated for (or converted to) **Genius,
+GeniusWeb, NegMAS and NEGOTIATOR**, with the same utilities as in NegoLog (`converted_domains/<platform>/<name>/` by
+default):
+
+```bash
+python generate_domains.py domain_generator/bundle_example.yaml --platforms genius geniusweb negmas negotiator
+python convert_domains.py Small Human/NEGOTIATOR --platforms geniusweb --output converted_domains
+```
+
+A domain can also be created from your own profiles via `generate_domain`. See the
+[domain generation tutorial](https://aniltrue.github.io/NegoLog/tutorials/domain_generation.html).
+
+## Development
+
+NegoLog is designed to be extended. Your components can be placed in any importable module and referred to by their
+import path in the configuration (e.g., `my_agent.MyAgent`).
+
+| Component | Base class | Tutorial |
+| --- | --- | --- |
+| Agent strategy | `nenv.AbstractAgent` | [Your First Agent](https://aniltrue.github.io/NegoLog/tutorials/first_agent.html) |
+| Opponent model | `nenv.OpponentModel.AbstractOpponentModel` | [Your First Opponent Model](https://aniltrue.github.io/NegoLog/tutorials/opponent_model.html) |
+| Logger | `nenv.logger.AbstractLogger` | [Your First Logger](https://aniltrue.github.io/NegoLog/tutorials/logger.html) |
+| Pairing scheme | `nenv.PairingScheme.AbstractPairingScheme` | [Custom Pairing Schemes](https://aniltrue.github.io/NegoLog/tutorials/pairing_scheme.html) |
+| Domain | `domain_generator.RequestModel` | [Generating Domains](https://aniltrue.github.io/NegoLog/tutorials/domain_generation.html) |
+
+For example, a time-based agent with the AC_Next acceptance strategy:
+
+```python
+from typing import Optional
+
+import nenv
+from nenv import Action, Bid
+
+
+class MyAgent(nenv.AbstractAgent):
+    """Time-based agent with the AC_Next acceptance strategy."""
+
+    e: float = 0.2  #: Concession parameter
+
+    @property
+    def name(self) -> str:
+        return "MyAgent"
+
+    def initiate(self, opponent_name: Optional[str]):
+        pass  # Initialize the variables here, not in the constructor
+
+    def receive_offer(self, bid: Bid, t: float):
+        pass  # Update your opponent model here
+
+    def act(self, t: float) -> Action:
+        bid = self.preference.get_bid_at(1. - t ** (1. / self.e))
+        offer = self.make_offer(bid)  # The reservation bid instead of a bid below the reservation value
+
+        if self.can_accept() and self.last_received_bids[-1].utility >= offer.bid.utility:
+            return self.accept_action
+
+        return offer
+```
+
+> Tip: give your classes a docstring; the Web UI shows its first paragraph as the help tip automatically.
+
+Save it as `my_agent.py` and run it against the built-in agents:
+
+```bash
+python run.py --agents my_agent.MyAgent BoulwareAgent HardHeaded --domains S_OppMed_BalLow_1 \
+    --deadline-round 100 --loggers BidSpaceLogger TournamentSummaryLogger \
+    --result-dir results/my_agent
+```
+
+See the [tutorials](https://aniltrue.github.io/NegoLog/tutorials/index.html) for more, including using an opponent
+model in an agent, learning across sessions (repeated negotiation), analyzing the logs and running NegoLog from
+Python.
+
+To run the tests, install the `dev` extra (`./install.sh --dev`) and run `python -m pytest -q tests`.
+
+### Web UI and Documentation Sources
+
+The built Web UI (`web_framework/`) and the built documentation (`docs/`) are part of this repository, so neither
+Node.js nor Sphinx is needed to use NegoLog. Their sources are kept in two separate public repositories, linked as
+optional Git submodules that are not downloaded by default:
+
+| Folder | Repository | Content |
+| --- | --- | --- |
+| `frontend/` | [NegoLog-frontend](https://github.com/aniltrue/NegoLog-frontend) | React source of the Web UI (built into `web_framework/`) |
+| `docs_src/` | [NegoLog-docs](https://github.com/aniltrue/NegoLog-docs) | Sphinx source of the documentation (built into `docs/`) |
+
+Download them only to change the interface or the documentation:
+
+```bash
+git submodule update --init --checkout frontend docs_src    # or only one of them
+```
+
+`git clone --recurse-submodules` and `git submodule update --init` skip them. The `README.md` of each folder explains
+the build and the tests that every change must pass. The Web UI is a local tool; to host it for others (login, roles,
+database, CORS), download `frontend/` and read its
+[DEPLOYMENT.md](https://github.com/aniltrue/NegoLog-frontend/blob/HEAD/DEPLOYMENT.md) first.
+
+### AI-Assisted Development
+
+NegoLog ships guidance for AI coding assistants (Claude Code, Codex, Cursor, Copilot, ...): [AGENTS.md](AGENTS.md),
+task skills for agents, opponent models, loggers, learning (RL / data-driven / LLM-based) agents and experiments in
+`.agents/skills/` (linked from `.claude/skills` for Claude Code), and a knowledge graph of the components, their
+techniques and papers in `.agents/graph/`. Ask your assistant, e.g., *"Design an agent that does well against
+hardliners; check how the built-in agents solve it"*. See [.agents/README.md](.agents/README.md).
+
+## Citation
+
+If you use NegoLog in your research, please cite our [IJCAI 2024 Demo Track paper](https://doi.org/10.24963/ijcai.2024/998):
 
 ```bibtex
-@inproceedings{ijcai2024p998,
-  title     = {NegoLog: An Integrated Python-based Automated Negotiation Framework with Enhanced Assessment Components},
-  author    = {Doğru, Anıl and Keskin, Mehmet Onur and Jonker, Catholijn M. and Baarslag, Tim and Aydoğan, Reyhan},
-  booktitle = {Proceedings of the Thirty-Third International Joint Conference on
-               Artificial Intelligence, {IJCAI-24}},
+@inproceedings{Dogru2024NegoLog,
+  title     = {{NegoLog}: An Integrated {Python}-based Automated Negotiation Framework with Enhanced Assessment Components},
+  author    = {Do{\u{g}}ru, An{\i}l and Keskin, Mehmet Onur and Jonker, Catholijn M. and Baarslag, Tim and Aydo{\u{g}}an, Reyhan},
+  booktitle = {Proceedings of the Thirty-Third International Joint Conference on Artificial Intelligence, {IJCAI-24}},
   publisher = {International Joint Conferences on Artificial Intelligence Organization},
   editor    = {Kate Larson},
   pages     = {8640--8643},
   year      = {2024},
-  month     = {8},
+  month     = aug,
   note      = {Demo Track},
   doi       = {10.24963/ijcai.2024/998},
-  url       = {https://doi.org/10.24963/ijcai.2024/998},
+  url       = {https://doi.org/10.24963/ijcai.2024/998}
 }
 ```
 
-<!-- markdownlint-disable-next-line MD033 -->
-</details>
+The built-in agents and opponent models are re-implementations of the work of their original authors. Please also
+cite the original papers given in their documentation if your research relies on them.
 
-Also record the code revision used in your experiment. Individual agent and
-model implementations retain their own references; cite the relevant original
-methods when your work relies on them.
+## License
 
-## Help and contributing
+NegoLog framework & library
+Copyright (C) 2024 Anıl Doğru & M. Onur Keskin & Reyhan Aydoğan
 
-Start with [troubleshooting](docs-source/troubleshooting.rst). If the issue
-persists, [open an issue](https://github.com/monurkeskin/NegoLogV2/issues) with your
-revision, environment, minimal configuration and traceback. The
-[contribution guide](CONTRIBUTING.md) covers bug reports, documentation fixes,
-new components, and the checks to run before a pull request.
+This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public
+License as published by the Free Software Foundation; either version 3 of the License.
 
-## License and authorship
-
-Copyright (C) 2024 Anıl Doğru & M. Onur Keskin & Reyhan Aydoğan.
-Distributed under the [GNU General Public License, version 3](LICENSE), without
-warranty. Agent and model implementations retain their attribution in the source.
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the [GNU General Public License](LICENSE) for
+more details.

@@ -1,0 +1,9 @@
+# Settings of the domain generator, used for all generated, created and edited domains.
+# The decimal places of the profiles are given by the domain request (RequestModel.Decimals, "Advanced" in the Web UI).
+
+# Decimal places of the domain information (opposition, balance score, Nash point, etc.) in specs.json and catalog.xlsx
+metric_decimals: 4
+
+# Resolution (DPI) and JPEG quality (1 - 95) of the bid space image, bid_space.jpg
+bid_space_dpi: 200
+bid_space_quality: 90

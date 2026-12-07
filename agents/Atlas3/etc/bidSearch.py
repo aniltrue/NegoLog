@@ -114,7 +114,9 @@ class bidSearch:
         targetBids = []
         target_bid_util = 0.
         p: float
-        randomnr = random.Random()
+        # NOTE: Own Random object as in the original implementation, which also fixed its seed. It is not seeded by the
+        # tournament seed; thus, the sessions of this agent are not exactly reproducible.
+        randomnr = random.Random(random.getrandbits(64))
 
         currentTempreature = self.START_TEMPERATURE
         newCost = 1.0
@@ -166,7 +168,9 @@ class bidSearch:
 
         target_bids = []
         target_bid_util = 0.
-        randomnr = random.Random()
+        # NOTE: Own Random object as in the original implementation, which also fixed its seed. It is not seeded by the
+        # tournament seed; thus, the sessions of this agent are not exactly reproducible.
+        randomnr = random.Random(random.getrandbits(64))
         values = []
         issues = self.pref.issues.copy()
 

@@ -3,19 +3,19 @@ import random
 from typing import Optional
 import nenv
 from nenv import Action, Bid
+from nenv.utils import reservation_floor
 
 
 class PonPokoAgent(nenv.AbstractAgent):
     """
         **PonPokoAgent by Takaki Matsune**:
+            PonPokoAgent compromises towards the opponent's offers as time passes, and tries to obtain high individual
+            utilities just before the deadline. It randomly selects one of its five bidding patterns, so that the
+            opponents cannot predict its strategy through the previous sessions. [Aydogan2021]_
 
-            PonPokoAgent tries to propose new offers to compromise the opponents offers as the time passes.However, it
-            has several different bidding strategies and selects the one of them randomly because it is hard for the
-            opponents to predict PonPoko agent strategy through the previous sessions. In addition,it tries to obtain
-            the high individual utilities just before the deadline. In the bidding strategy, it makes the list including
-            all bids available in the domain at the beginning of the negotiation. It has 2 parameters to decide the
-            highest/lowest utility of PonPoko agent offers, and 5 patterns decide these parameters (time means the
-            negotiation time elapsed [0,1]). [Aydogan2021]_
+            In the bidding strategy, it lists all bids available in the domain at the beginning of the negotiation. It
+            has 2 parameters to decide the highest and lowest utilities of its offers, and 5 patterns decide these
+            parameters depending on the negotiation time elapsed in [0, 1].
 
         ANAC 2017 individual utility category winner.
 
@@ -40,6 +40,7 @@ class PonPokoAgent(nenv.AbstractAgent):
     def receive_offer(self, bid: Bid, t: float):
         self.lastReceivedBid = bid.copy()
 
+    @reservation_floor
     def act(self, t: float) -> Action:
         if self.pattern == 0:
             self.threshold_high = 1 - .1 * t

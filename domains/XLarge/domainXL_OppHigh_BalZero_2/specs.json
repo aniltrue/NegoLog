@@ -1,0 +1,33 @@
+{
+ "Name": "DomainXL_OppHigh_BalZero_2",
+ "NumberOfBids": 42875,
+ "NumberOfIssues": 6,
+ "IssueValues": [
+  5,
+  5,
+  7,
+  7,
+  5,
+  7
+ ],
+ "Opposition": 0.4528,
+ "BalanceScore": -0.0006,
+ "ConflictLevel": 0.6249,
+ "BalanceValue_A": 0.7331,
+ "BalanceValue_B": 0.6764,
+ "BalanceSimilarity": 0.1662,
+ "Product Score": 0.5575,
+ "KalaiSocialWelfare": 1.3596,
+ "Nash_A": 0.8993,
+ "Nash_B": 0.6199,
+ "Kalai_A": 0.6791,
+ "Kalai_B": 0.6806,
+ "NashBid": "{'IssueA': 'ValueA', 'IssueB': 'ValueA', 'IssueC': 'ValueB', 'IssueD': 'ValueC', 'IssueE': 'ValueC', 'IssueF': 'ValueA'}",
+ "KalaiBid": "{'IssueA': 'ValueB', 'IssueB': 'ValueB', 'IssueC': 'ValueG', 'IssueD': 'ValueC', 'IssueE': 'ValueC', 'IssueF': 'ValueA'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.0281,
+ "MaxUtility": 0.9056,
+ "Description": "Noise (variance 0.1); extra-large size (> 30000 bids, target 40000-50000); high opposition (0.4-0.6); zero balance (abs. balance score <= 0.001); no reservation; sample 2, seed 92001."
+}

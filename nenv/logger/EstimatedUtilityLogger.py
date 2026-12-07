@@ -1,14 +1,15 @@
 import pandas as pd
-from nenv.logger.AbstractLogger import AbstractLogger, Bid, LogRow, SessionLogs, Session, ExcelLog
-from typing import Union
+from nenv.logger.AbstractLogger import AbstractLogger, Bid, LogRow, Session, LogTable
 from nenv.utils.Move import *
 import os
 
 
 class EstimatedUtilityLogger(AbstractLogger):
     """
-        *EstimatedUtilityLogger* logs some estimated utility-based information extracted via Estimators,
-        as listed below:
+        *EstimatedUtilityLogger* logs the estimated opponent utility, product score and social welfare of each offer
+        via the Estimators of the agents.
+
+        The logged information is listed below:
 
         - Estimated Opponent Utility.
         - Estimated Product Score
@@ -17,74 +18,75 @@ class EstimatedUtilityLogger(AbstractLogger):
         **Note**: It iterates over all *Estimators* of all agents to extract the necessary log.
     """
 
-    def on_offer(self, agent: str, offer: Bid, time: float, session: Union[Session, SessionLogs]) -> LogRow:
+    def on_offer(self, agent: str, offer: Bid, time: float, session: Session) -> LogRow:
         row = {}
 
         for estimator_id in range(len(session.agentA.estimators)):
             agentA_utility = session.agentA.preference.get_utility(offer)
             agentB_utility = session.agentB.preference.get_utility(offer)
 
-            estimated_utility_B = session.agentB.estimators[estimator_id].preference.get_utility(offer)
-            estimated_utility_A = session.agentA.estimators[estimator_id].preference.get_utility(offer)
+            estimated_agentA_utility = session.agentB.estimators[estimator_id].preference.get_utility(offer)
+            estimated_agentB_utility = session.agentA.estimators[estimator_id].preference.get_utility(offer)
 
             log = {
-                "EstimatedOpponentUtilityA": estimated_utility_B,
-                "EstimatedOpponentUtilityB": estimated_utility_A,
-                "EstimatedProductScoreA": agentA_utility * estimated_utility_B,
-                "EstimatedProductScoreB": agentB_utility * estimated_utility_A,
-                "EstimatedSocialWelfareA": agentA_utility + estimated_utility_B,
-                "EstimatedSocialWelfareB": agentB_utility + estimated_utility_A,
+                "EstimatedAgentAUtility": estimated_agentA_utility,
+                "EstimatedAgentBUtility": estimated_agentB_utility,
+                "AgentAEstimatedProductScore": agentA_utility * estimated_agentB_utility,
+                "AgentBEstimatedProductScore": agentB_utility * estimated_agentA_utility,
+                "AgentAEstimatedSocialWelfare": agentA_utility + estimated_agentB_utility,
+                "AgentBEstimatedSocialWelfare": agentB_utility + estimated_agentA_utility,
             }
 
             row[session.agentA.estimators[estimator_id].name] = log
 
         return row
 
-    def on_accept(self, agent: str, offer: Bid, time: float, session: Union[Session, SessionLogs]) -> LogRow:
+    def on_agreement(self, agent: str, offer: Bid, time: float, session: Session) -> LogRow:
         row = {}
 
         for estimator_id in range(len(session.agentA.estimators)):
-            estimated_preference_A = session.agentA.estimators[estimator_id].preference
+            agentA_utility = session.agentA.preference.get_utility(offer)
+            agentB_utility = session.agentB.preference.get_utility(offer)
+
+            estimated_agentA_utility = session.agentB.estimators[estimator_id].preference.get_utility(offer)
+            estimated_agentB_utility = session.agentA.estimators[estimator_id].preference.get_utility(offer)
 
             log = {
-                "EstimatedProductScoreA": session.agentA.preference.get_utility(
-                    offer) * estimated_preference_A.get_utility(offer),
-                "EstimatedSocialWelfareA": session.agentA.preference.get_utility(
-                    offer) + estimated_preference_A.get_utility(offer)
+                "EstimatedAgentAUtility": estimated_agentA_utility,
+                "EstimatedAgentBUtility": estimated_agentB_utility,
+                "AgentAEstimatedProductScore": agentA_utility * estimated_agentB_utility,
+                "AgentBEstimatedProductScore": agentB_utility * estimated_agentA_utility,
+                "AgentAEstimatedSocialWelfare": agentA_utility + estimated_agentB_utility,
+                "AgentBEstimatedSocialWelfare": agentB_utility + estimated_agentA_utility,
             }
 
-            estimated_preference_B = session.agentB.estimators[estimator_id].preference
+            row[session.agentA.estimators[estimator_id].name] = log
+
+        return row
+
+    def on_failure(self, time: float, session: Session) -> LogRow:
+        # The reservation bid is the outcome as if it was accepted
+        if session.reservation_bid is not None:
+            return self.on_agreement("-", session.reservation_bid, time, session)
+
+        row = {}
+
+        for estimator_id in range(len(session.agentA.estimators)):
+            log = {
+                "AgentAEstimatedProductScore": 0,
+                "AgentAEstimatedSocialWelfare": session.agentA.preference.reservation_value
+            }
 
             log.update({
-                "EstimatedProductScoreB": session.agentB.preference.get_utility(
-                    offer) * estimated_preference_B.get_utility(offer),
-                "EstimatedSocialWelfareB": session.agentB.preference.get_utility(
-                    offer) + estimated_preference_B.get_utility(offer)
+                "AgentBEstimatedProductScore": 0,
+                "AgentBEstimatedSocialWelfare": session.agentB.preference.reservation_value
             })
 
             row[session.agentA.estimators[estimator_id].name] = log
 
         return row
 
-    def on_fail(self, time: float, session: Union[Session, SessionLogs]) -> LogRow:
-        row = {}
-
-        for estimator_id in range(len(session.agentA.estimators)):
-            log = {
-                "EstimatedProductScoreA": 0,
-                "EstimatedSocialWelfareA": session.agentA.preference.reservation_value
-            }
-
-            log.update({
-                "EstimatedProductScoreB": 0,
-                "EstimatedSocialWelfareB": session.agentB.preference.reservation_value
-            })
-
-            row[session.agentA.estimators[estimator_id].name] = log
-
-        return row
-
-    def on_tournament_end(self, tournament_logs: ExcelLog, agent_names: List[str], domain_names: List[str], estimator_names: List[str]):
+    def on_tournament_end(self, tournament_logs: LogTable, agent_names: List[str], domain_names: List[str], estimator_names: List[str]):
         if len(estimator_names) == 0:
             return
 

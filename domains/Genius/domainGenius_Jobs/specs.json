@@ -1,0 +1,33 @@
+{
+ "Name": "DomainGenius_Jobs",
+ "NumberOfBids": 540,
+ "NumberOfIssues": 6,
+ "IssueValues": [
+  5,
+  3,
+  3,
+  2,
+  2,
+  3
+ ],
+ "Opposition": 0.4031,
+ "BalanceScore": 0.0184,
+ "ConflictLevel": 0.7061,
+ "BalanceValue_A": 0.75,
+ "BalanceValue_B": 0.7056,
+ "BalanceSimilarity": 0.06,
+ "Product Score": 0.5311,
+ "KalaiSocialWelfare": 1.43,
+ "Nash_A": 0.81,
+ "Nash_B": 0.6556,
+ "Kalai_A": 0.71,
+ "Kalai_B": 0.72,
+ "NashBid": "{'salary': '4000', 'fte': '1.0', 'work from home': '0', 'lease car': 'no', 'permanent contract': 'yes', 'career development opportunities': 'low'}",
+ "KalaiBid": "{'salary': '4000', 'fte': '1.0', 'work from home': '0', 'lease car': 'yes', 'permanent contract': 'no', 'career development opportunities': 'low'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.1599,
+ "MaxUtility": 1.0,
+ "Description": "Source: Genius (Lin et al., Computational Intelligence 2014) template Jobs, profiles Jobs_util1.xml (A) and Jobs_util2.xml (B). No reservation value in the original; no reservation bid."
+}

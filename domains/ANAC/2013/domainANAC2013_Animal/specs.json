@@ -1,0 +1,38 @@
+{
+ "Name": "DomainANAC2013_Animal",
+ "NumberOfBids": 1152,
+ "NumberOfIssues": 5,
+ "IssueValues": [
+  6,
+  4,
+  4,
+  3,
+  4
+ ],
+ "Opposition": 0.1102,
+ "BalanceScore": -0.0071,
+ "ConflictLevel": 0.4118,
+ "BalanceValue_A": 0.911,
+ "BalanceValue_B": 0.935,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.8518,
+ "KalaiSocialWelfare": 1.846,
+ "Nash_A": 0.911,
+ "Nash_B": 0.935,
+ "Kalai_A": 0.911,
+ "Kalai_B": 0.935,
+ "NashBid": "{'Mammal': 'Lion', 'Birds': 'Penguin', 'Reptiles': 'Crocodile', 'Amphibian': 'Salamander', 'Primates': 'Human'}",
+ "KalaiBid": "{'Mammal': 'Lion', 'Birds': 'Penguin', 'Reptiles': 'Crocodile', 'Amphibian': 'Salamander', 'Primates': 'Human'}",
+ "ReservationBid": {
+  "Mammal": "Cow",
+  "Birds": "Pelican",
+  "Reptiles": "Tortoise",
+  "Amphibian": "Newt",
+  "Primates": "Gorilla"
+ },
+ "ReservationValueProfileA": 0.5076,
+ "ReservationValueProfileB": 0.5023,
+ "MinUtility": 0.1,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2013 (Genius template anac/y2013/Animal), profiles Animal_util1.xml (A) and Animal_util2.xml (B). Original reservation values 0.5 (A) / 0.5 (B): the reservation bid is the common bid closest to them (utilities 0.51 / 0.50). The discount factors 0.75 / 0.75 are not modelled (no discount in NegoLog)."
+}

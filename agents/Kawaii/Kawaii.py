@@ -3,11 +3,17 @@ import nenv
 from agents.Kawaii.NegotiatingInfo import NegotiatingInfo
 from agents.Kawaii.BidSearch import BidSearch
 from agents.Kawaii.Strategy import Strategy
+from nenv.utils import reservation_floor
 
 
 class Kawaii(nenv.AbstractAgent):
     """
-        ANAC 2015 individual utility category runner-up. [Baarslag2015]_
+        **Kawaii**:
+            Kawaii accepts an offer whose utility is above its threshold, which decreases from 1 to 0.8 over time
+            (:math:`1 - 0.2 t^2`). It offers a bid above this threshold, searched by relative utility in linear
+            utility spaces and by Simulated Annealing otherwise. [Baarslag2015]_
+
+        ANAC 2015 individual utility category finalist.
 
         .. [Baarslag2015] Baarslag, T., Aydoğan, R., Hindriks, K. V., Fujita, K., Ito, T., & Jonker, C. M. (2015). The Automated Negotiating Agents Competition, 2010–2015. AI Magazine, 36(4), 115-118. <https://doi.org/10.1609/aimag.v36i4.2609>
     """
@@ -28,6 +34,7 @@ class Kawaii(nenv.AbstractAgent):
     def name(self) -> str:
         return "Kawaii"
 
+    @reservation_floor
     def act(self, t: float) -> nenv.Action:
         if self.can_accept() and self.strategy.selectAccept(self.offeredBid, t):
             return self.accept_action

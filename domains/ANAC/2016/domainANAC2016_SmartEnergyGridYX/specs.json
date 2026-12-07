@@ -1,0 +1,31 @@
+{
+ "Name": "DomainANAC2016_SmartEnergyGridYX",
+ "NumberOfBids": 4250,
+ "NumberOfIssues": 4,
+ "IssueValues": [
+  10,
+  5,
+  17,
+  5
+ ],
+ "Opposition": 0.1283,
+ "BalanceScore": -0.1387,
+ "ConflictLevel": 0.3087,
+ "BalanceValue_A": 0.928,
+ "BalanceValue_B": 0.8938,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.8294,
+ "KalaiSocialWelfare": 1.8218,
+ "Nash_A": 0.928,
+ "Nash_B": 0.8938,
+ "Kalai_A": 0.928,
+ "Kalai_B": 0.8938,
+ "NashBid": "{'Electric Vehicle': 'BMW i3', 'Battery Capacity': '100KW/KG', 'Charging Speed': '17', 'Weather Condition': 'Partly Sunny'}",
+ "KalaiBid": "{'Electric Vehicle': 'BMW i3', 'Battery Capacity': '100KW/KG', 'Charging Speed': '17', 'Weather Condition': 'Partly Sunny'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.2575,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2016 (Genius template ANAC2016/YXAgent); a multilateral (3-party) domain, NegoLog uses the first two profiles, profiles Smart_Energy_Grid_util2.xml (A) and Smart_Energy_Grid_util3.xml (B). No reservation value in the original; no reservation bid."
+}

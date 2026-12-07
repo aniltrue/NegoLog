@@ -1,0 +1,57 @@
+{
+ "reservationBid": {
+  "Classical": "Beethoven",
+  "Rock": "Camel",
+  "Jazz": "John Coltrane",
+  "Pop": "Michael Jackson",
+  "Brazil": "Astrud Gilberto",
+  "Latin": "Gypsy Kings"
+ },
+ "issueWeights": {
+  "Classical": 0.299,
+  "Rock": 0.2331,
+  "Jazz": 0.0852,
+  "Pop": 0.1734,
+  "Brazil": 0.1093,
+  "Latin": 0.1
+ },
+ "issues": {
+  "Classical": {
+   "Bach": 1.0,
+   "Mozart": 0.5,
+   "Beethoven": 0.25,
+   "Prokofiev": 0.75
+  },
+  "Rock": {
+   "Chuck Berry": 1.0,
+   "The Beatles": 0.2,
+   "The Doors": 0.6,
+   "Camel": 0.8,
+   "Nirvana": 0.4
+  },
+  "Jazz": {
+   "Louie Armstrong": 1.0,
+   "Charlie Parker": 0.8333,
+   "Miles Davis": 0.6667,
+   "John Coltrane": 0.5,
+   "Herbie Hancock": 0.1667,
+   "Cal Tjader": 0.3333
+  },
+  "Pop": {
+   "Michael Jackson": 0.3333,
+   "Madonna": 0.6667,
+   "Elton John": 1.0
+  },
+  "Brazil": {
+   "Gilberto Gil": 0.6667,
+   "Antonio Carlos Jobim": 1.0,
+   "Astrud Gilberto": 0.3333
+  },
+  "Latin": {
+   "Eddie Palmieri": 0.25,
+   "Maraca": 0.5,
+   "Gypsy Kings": 1.0,
+   "Tito Puente": 0.75
+  }
+ }
+}

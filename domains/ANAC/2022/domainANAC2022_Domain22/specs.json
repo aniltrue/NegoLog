@@ -1,0 +1,33 @@
+{
+ "Name": "DomainANAC2022_Domain22",
+ "NumberOfBids": 960,
+ "NumberOfIssues": 6,
+ "IssueValues": [
+  2,
+  2,
+  4,
+  5,
+  6,
+  2
+ ],
+ "Opposition": 0.1924,
+ "BalanceScore": 0.0513,
+ "ConflictLevel": 0.358,
+ "BalanceValue_A": 0.9194,
+ "BalanceValue_B": 0.7683,
+ "BalanceSimilarity": 0.0637,
+ "Product Score": 0.754,
+ "KalaiSocialWelfare": 1.7383,
+ "Nash_A": 0.9063,
+ "Nash_B": 0.832,
+ "Kalai_A": 0.9063,
+ "Kalai_B": 0.832,
+ "NashBid": "{'issueA': 'valueA', 'issueB': 'valueA', 'issueC': 'valueC', 'issueD': 'valueD', 'issueE': 'valueC', 'issueF': 'valueB'}",
+ "KalaiBid": "{'issueA': 'valueA', 'issueB': 'valueA', 'issueC': 'valueC', 'issueD': 'valueD', 'issueE': 'valueC', 'issueF': 'valueB'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.0,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2022 Automated Negotiation League (GeniusWeb), domain22 of the official example agent repository (github.com/brenting/ANL-2022-example-agent), profiles profileA (A) and profileB (B). The 50 domains are generated randomly by the domain generator of the league (utils/create_domains.py), which is also used in the competition; the ANL 2023 repository has the same domains. The issues and values are unnamed (issueA, valueA, ...). No reservation bid."
+}

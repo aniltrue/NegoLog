@@ -1,0 +1,31 @@
+{
+ "Name": "DomainANAC2013_Icecream",
+ "NumberOfBids": 720,
+ "NumberOfIssues": 4,
+ "IssueValues": [
+  5,
+  4,
+  4,
+  9
+ ],
+ "Opposition": 0.1479,
+ "BalanceScore": -0.0041,
+ "ConflictLevel": 0.5623,
+ "BalanceValue_A": 0.8912,
+ "BalanceValue_B": 0.8999,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.8019,
+ "KalaiSocialWelfare": 1.7911,
+ "Nash_A": 0.8912,
+ "Nash_B": 0.8999,
+ "Kalai_A": 0.8912,
+ "Kalai_B": 0.8999,
+ "NashBid": "{'howmuch': '10', 'size': 'parfait', 'cone': 'cup', 'taste': 'caramel'}",
+ "KalaiBid": "{'howmuch': '10', 'size': 'parfait', 'cone': 'cup', 'taste': 'caramel'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.2856,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2013 (Genius template anac/y2013/Icecream), profiles Icecream_util1.xml (A) and Icecream_util2.xml (B). No reservation value in the original; no reservation bid."
+}

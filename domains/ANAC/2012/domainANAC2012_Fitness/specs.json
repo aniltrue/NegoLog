@@ -1,0 +1,38 @@
+{
+ "Name": "DomainANAC2012_Fitness",
+ "NumberOfBids": 3520,
+ "NumberOfIssues": 5,
+ "IssueValues": [
+  5,
+  4,
+  4,
+  4,
+  11
+ ],
+ "Opposition": 0.2752,
+ "BalanceScore": 0.0156,
+ "ConflictLevel": 0.49,
+ "BalanceValue_A": 0.8162,
+ "BalanceValue_B": 0.7855,
+ "BalanceSimilarity": 0.0544,
+ "Product Score": 0.6495,
+ "KalaiSocialWelfare": 1.6112,
+ "Nash_A": 0.7732,
+ "Nash_B": 0.84,
+ "Kalai_A": 0.7958,
+ "Kalai_B": 0.8154,
+ "NashBid": "{'kind of fitness': 'tennis', 'time to do': '3hour', 'distance': '~1km', 'intensity': 'as training', 'Price($)': '10'}",
+ "KalaiBid": "{'kind of fitness': 'tennis', 'time to do': '1hour', 'distance': '~1km', 'intensity': 'as training', 'Price($)': '10'}",
+ "ReservationBid": {
+  "kind of fitness": "aerobics",
+  "time to do": "30minutes",
+  "distance": "~40km",
+  "intensity": "light",
+  "Price($)": "5"
+ },
+ "ReservationValueProfileA": 0.4959,
+ "ReservationValueProfileB": 0.4941,
+ "MinUtility": 0.1601,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2012 (Genius template anac/y2012/Fitness), profiles Fitness-A-prof1.xml (A) and Fitness-A-prof2.xml (B). Original reservation values 0.5 (A) / 0.5 (B): the reservation bid is the common bid closest to them (utilities 0.50 / 0.49). The discount factors 0.75 / 0.75 are not modelled (no discount in NegoLog)."
+}

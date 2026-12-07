@@ -1,0 +1,34 @@
+{
+ "Name": "DomainANAC2012_AirportSiteSelection",
+ "NumberOfBids": 420,
+ "NumberOfIssues": 3,
+ "IssueValues": [
+  10,
+  7,
+  6
+ ],
+ "Opposition": 0.296,
+ "BalanceScore": 0.0069,
+ "ConflictLevel": 0.4115,
+ "BalanceValue_A": 0.7714,
+ "BalanceValue_B": 0.8055,
+ "BalanceSimilarity": 0.2286,
+ "Product Score": 0.6706,
+ "KalaiSocialWelfare": 1.5817,
+ "Nash_A": 1.0,
+ "Nash_B": 0.6706,
+ "Kalai_A": 0.8,
+ "Kalai_B": 0.7818,
+ "NashBid": "{'Cost': 'LessThanOrEqual3.4bn', 'Noise': '30000', 'AccidentLevelPerMillionPassengerMiles': 'LessThan0.02'}",
+ "KalaiBid": "{'Cost': '4.2bn', 'Noise': '30000', 'AccidentLevelPerMillionPassengerMiles': 'LessThan0.02'}",
+ "ReservationBid": {
+  "Cost": "4.4bn",
+  "Noise": "40000",
+  "AccidentLevelPerMillionPassengerMiles": "0.06"
+ },
+ "ReservationValueProfileA": 0.4929,
+ "ReservationValueProfileB": 0.4738,
+ "MinUtility": 0.0635,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2012 (Genius template anac/y2012/AirportSiteSelection), profiles AirportSiteSelection-A-prof1.xml (A) and AirportSiteSelection-A-prof2.xml (B). Original reservation values 0.5 (A) / 0.5 (B): the reservation bid is the common bid closest to them (utilities 0.49 / 0.47)."
+}

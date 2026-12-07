@@ -1,0 +1,55 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "CD player": 0.36,
+  "Extra speakers": 0.2,
+  "Airconditioning": 0.2,
+  "Tow hedge": 0.2,
+  "Tow hedge2": 0.02,
+  "Tow hedge3": 0.02
+ },
+ "issues": {
+  "CD player": {
+   "good": 0.0,
+   "fairly good": 0.85,
+   "standard": 0.91,
+   "meager": 0.98,
+   "none": 1.0
+  },
+  "Extra speakers": {
+   "good": 0.0,
+   "fairly good": 0.8,
+   "standard": 0.96,
+   "meager": 0.93,
+   "none": 1.0
+  },
+  "Airconditioning": {
+   "good": 0.0,
+   "fairly good": 0.8,
+   "standard": 0.91,
+   "meager": 0.99,
+   "none": 1.0
+  },
+  "Tow hedge": {
+   "good": 0.0,
+   "fairly good": 0.8,
+   "standard": 0.9,
+   "meager": 0.98,
+   "none": 1.0
+  },
+  "Tow hedge2": {
+   "good": 0.0,
+   "fairly good": 0.8,
+   "standard": 0.9,
+   "meager": 0.95,
+   "none": 1.0
+  },
+  "Tow hedge3": {
+   "good": 0.0,
+   "fairly good": 0.8,
+   "standard": 0.9,
+   "meager": 0.95,
+   "none": 1.0
+  }
+ }
+}

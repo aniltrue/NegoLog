@@ -1,0 +1,68 @@
+# KBAgent knowledge base: all agents on the Human domains with a short round deadline (human-like negotiation length).
+#   python run.py tournament_configurations/kb_human.yaml
+deadline_round: 20
+deadline_time: null
+
+agents:
+  # Baselines
+  - BoulwareAgent
+  - ConcederAgent
+  - LinearAgent
+  - MICROAgent
+  - NiceTitForTat
+  - HybridAgent
+  # ANAC 2010-2012
+  - AgentK
+  - Yushu
+  - Nozomi
+  - IAMhaggler
+  - Agent007
+  - HardHeaded
+  - Gahboninho
+  - CUHKAgent
+  - AgentLG
+  # ANAC 2014-2017
+  - Atlas3Agent
+  - ParsAgent
+  - RandomDance
+  - AgentBuyog
+  - Kawaii
+  - Caduceus2015
+  - Caduceus
+  - ParsCatAgent
+  - YXAgent
+  - PonPokoAgent
+  - AgentKN
+  - Rubick
+  # ANAC 2019+ / ANL
+  - AgentGG
+  - SAGAAgent
+  - AhBuNeAgent
+  - LuckyAgent2022
+  - ChargingBoul
+  - DreamTeam109Agent
+  - ExploitAgent
+  - AntHeartAgent
+  - CBOMAgent
+
+domains: ["Human"]
+
+estimators: []
+
+loggers:
+  - BidSpaceLogger
+  - TournamentSummaryLogger
+
+pairing_scheme: RoundRobin
+self_negotiation: false
+repeat: 1
+learning: false
+
+result_dir: results/kb_human
+clean_result_dir: true
+log_format: CSV
+drawing_format: matplotlib-PNG
+
+seed: 1234
+shuffle: true
+n_worker: -3

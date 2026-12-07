@@ -1,0 +1,40 @@
+{
+ "Name": "DomainANAC2012_Camera",
+ "NumberOfBids": 3600,
+ "NumberOfIssues": 6,
+ "IssueValues": [
+  5,
+  4,
+  3,
+  3,
+  5,
+  4
+ ],
+ "Opposition": 0.2446,
+ "BalanceScore": -0.072,
+ "ConflictLevel": 0.4627,
+ "BalanceValue_A": 0.8207,
+ "BalanceValue_B": 0.8865,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.7275,
+ "KalaiSocialWelfare": 1.6549,
+ "Nash_A": 0.8207,
+ "Nash_B": 0.8865,
+ "Kalai_A": 0.8394,
+ "Kalai_B": 0.8155,
+ "NashBid": "{'Maker': 'Canon', 'Body': 'APS-C', 'Lens': 'High end model', 'Tripod': 'Manfrotto', 'Bag': 'Lowepro', 'Accessory': 'Battery Grip'}",
+ "KalaiBid": "{'Maker': 'Nikon', 'Body': 'Full size', 'Lens': 'High end model', 'Tripod': 'Manfrotto', 'Bag': 'Lowepro', 'Accessory': 'Battery Grip'}",
+ "ReservationBid": {
+  "Maker": "Canon",
+  "Body": "Full size",
+  "Lens": "Middle range model",
+  "Tripod": "Manfrotto",
+  "Bag": "National Geographic",
+  "Accessory": "Strap"
+ },
+ "ReservationValueProfileA": 0.5007,
+ "ReservationValueProfileB": 0.4989,
+ "MinUtility": 0.041,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2012 (Genius template anac/y2012/Camera), profiles Camera-A-prof1.xml (A) and Camera-A-prof2.xml (B). The same profiles are also used in ANAC 2013 Camera. Original reservation values 0.5 (A) / 0.5 (B): the reservation bid is the common bid closest to them (utilities 0.50 / 0.50). The discount factors 0.75 / 0.75 are not modelled (no discount in NegoLog)."
+}

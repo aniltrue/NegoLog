@@ -71,4 +71,4 @@ class strategy:
 
         d = math.sqrt(3) * sd / (math.sqrt(ave * (1 - ave)) + 1e-10)
 
-        return 0.7 * ave + (1 - ave) * d * 0.7
+        return ave + (1 - ave) * d

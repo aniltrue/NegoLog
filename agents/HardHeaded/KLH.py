@@ -1,10 +1,11 @@
 import math
 import random
-from typing import Tuple, List, Dict, Optional
+from typing import Tuple, List, Optional
 
 import nenv
 from agents.HardHeaded.BidHistory import BidHistory
 from agents.HardHeaded.BidSelector import BidSelector
+from opponent_models import ClassicFrequencyOpponentModel
 
 
 class HardHeaded(nenv.AbstractAgent):
@@ -22,12 +23,11 @@ class HardHeaded(nenv.AbstractAgent):
         .. [Krimpen2013] van Krimpen, T., Looije, D., Hajizadeh, S. (2013). HardHeaded. In: Ito, T., Zhang, M., Robu, V., Matsuo, T. (eds) Complex Automated Negotiations: Theories, Models, and Software Competitions. Studies in Computational Intelligence, vol 435. Springer, Berlin, Heidelberg. <https://doi.org/10.1007/978-3-642-30737-9_17>
     """
 
-    bidHistory: BidHistory                                              #: BidHistory object to hold both agent and opponent history
+    bidHistory: BidHistory                                              #: BidHistory object to hold the agent history
     BSelector: BidSelector                                              #: BidSelector object
     MINIMUM_BID_UTILITY: float                                          #: Minimum bid utility to offer
     TOP_SELECTED_BIDS: int = 4                                          #: Maximum number of selected bids
-    LEARNING_COEF: float = 0.2                                          #: Calculation for golden value in the opponent model
-    LEARNING_VALUE_ADDITION: int = 1                                    #: Value count effect
+    UTILITY_TOLERANCE: float = 0.01                                     #: Utility tolerance
     Ka: float                                                           #: Parameter to calculate concession step
     e: float                                                            #: Parameter to calculate concession step
     discountF: float                                                    #: Discount factor
@@ -37,10 +37,7 @@ class HardHeaded(nenv.AbstractAgent):
     opponentLastBid: Optional[nenv.Bid]                                 #: Last received bid
     firstRound: bool                                                    #: If it is first round, or not
 
-    oppUtility: Optional[nenv.OpponentModel.EstimatedPreference]        #: Estimated preferences of the opponent
-    numberOfIssues: int                                                 #: Number of issues in that domain
-
-    valueCounter: Dict[nenv.Issue, Dict[str, float]]                    #: Value counter for Frequentist approach
+    opponent_model: ClassicFrequencyOpponentModel                      #: Frequency-based opponent model of HardHeaded
 
     maxUtil: float                                                      #: Maximum possible utility in that domain
     minUtil: float                                                      #: Minimum utility to offer
@@ -57,6 +54,10 @@ class HardHeaded(nenv.AbstractAgent):
         self.BSelector = BidSelector(self.preference)
         self.bidHistory = BidHistory(self.preference)
         self.MINIMUM_BID_UTILITY = 0.585
+
+        # Update minimum bid utility depending on the reservation value (before minUtil copies it)
+        self.MINIMUM_BID_UTILITY = max(self.MINIMUM_BID_UTILITY, self.preference.reservation_value)
+
         self.Ka = 0.05
         self.e = 0.05
         self.discountF = 1.
@@ -67,8 +68,6 @@ class HardHeaded(nenv.AbstractAgent):
         self.opponentLastBid = None
         self.opponentbestbid = None
         self.firstRound = True
-        self.numberOfIssues = len(self.preference.issues)
-        self.oppUtility = None
         self.minUtil = self.MINIMUM_BID_UTILITY
         self.maxUtil = 1.
 
@@ -81,31 +80,13 @@ class HardHeaded(nenv.AbstractAgent):
         self.maxUtil = self.preference.get_utility(highestBid)
 
         # Random objects
-        self.random100 = random.Random()
-        self.random200 = random.Random()
+        # NOTE: Own Random object as in the original implementation, which also fixed its seed. It is not seeded by the
+        # tournament seed; thus, the sessions of this agent are not exactly reproducible.
+        self.random100 = random.Random(random.getrandbits(64))
+        self.random200 = random.Random(random.getrandbits(64))
 
-        # Initiate the opponent model
-        self.oppUtility = nenv.OpponentModel.UniformEstimatedPreference(self.preference)
-
-        w = 1. / self.numberOfIssues
-
-        self.valueCounter = {}
-
-        for issue in self.oppUtility.issues:
-            self.oppUtility[issue] = w
-            self.valueCounter[issue] = {}
-
-            for value in issue.values:
-                self.oppUtility[issue, value] = 1.
-                self.valueCounter[issue][value] = 1.
-
-        # Update minimum bid utility depending on the reservation value
-        self.MINIMUM_BID_UTILITY = max(self.MINIMUM_BID_UTILITY, self.preference.reservation_value)
-
-    def __init__(self, preference, session_time, estimators):
-        """Initialize the agent and its duration-dependent utility tolerance."""
-        super().__init__(preference, session_time, estimators)
-        self.UTILITY_TOLERANCE = 100 / session_time
+        # Initiate the opponent model (Classic Frequency Opponent Model is the learner of HardHeaded)
+        self.opponent_model = ClassicFrequencyOpponentModel(self.preference)
 
     @property
     def name(self) -> str:
@@ -114,9 +95,10 @@ class HardHeaded(nenv.AbstractAgent):
     def floorEntry(self, d: dict, target_key: float) -> tuple:
         """
             It returns a key-value mapping associated with the greatest key less than or equal to the given key.
-        :param d: Dictionary
-        :param target_key: Target key
-        :return: key-value pair
+
+            :param d: Dictionary
+            :param target_key: Target key
+            :return: key-value pair
         """
         all_keys = list(d.keys())
         all_keys.sort(reverse=True)
@@ -130,9 +112,10 @@ class HardHeaded(nenv.AbstractAgent):
     def lowerEntry(self, d: dict, target_key: float) -> tuple:
         """
             It returns a key-value mapping associated with the greatest key strictly less than the given key.
-        :param d: Dictionary
-        :param target_key: Target key
-        :return: key-value pair
+
+            :param d: Dictionary
+            :param target_key: Target key
+            :return: key-value pair
         """
         all_keys = list(d.keys())
         all_keys.sort(reverse=True)
@@ -148,8 +131,7 @@ class HardHeaded(nenv.AbstractAgent):
 
         # Update the opponent model
         self.opponentLastBid = bid.copy()
-        self.bidHistory.opponentBids.append(bid)
-        self.updateLearner()
+        self.opponent_model.update(bid, t)
 
         # Update the highest received bid
         if self.opponentbestbid is None:
@@ -169,58 +151,13 @@ class HardHeaded(nenv.AbstractAgent):
 
         self.opponentbestentry = self.floorEntry(self.BSelector.BidList, opbestvalue)
 
-    def updateLearner(self):
-        """
-            This method updates the opponent model
-        :return: Nothing
-        """
-
-        # There must be at least two received bids
-        if len(self.bidHistory.opponentBids) < 2:
-            return
-
-        numberOfUnchanged = 0
-
-        lastDiffSet = self.bidHistory.BidDifferenceofOpponentsLastTwo()
-
-        # Counting the number of unchanged issues
-        for i in lastDiffSet.keys():
-            if lastDiffSet[i] == 0:
-                numberOfUnchanged += 1
-
-        '''
-            This is the value to be added to weights of unchanged issues before normalization. Also the value that is 
-            taken as the minimum possible weight, (therefore defining the maximum possible also).
-        '''
-        goldenValue = self.LEARNING_COEF / self.numberOfIssues
-        # The total sum of weights before normalization.
-        totalSum = 1. + goldenValue * numberOfUnchanged
-        # The maximum possible weight
-        maximumWeight = 1. - self.numberOfIssues * goldenValue / totalSum
-
-        # re-weighting issues while making sure that the sum remains 1
-        for i in lastDiffSet:
-            issue = self.preference.issues[i]
-            if lastDiffSet[i] == 0 and self.oppUtility.get_issue_weight(issue) < maximumWeight:
-                self.oppUtility[issue] = (self.oppUtility[issue] + goldenValue) / totalSum
-            else:
-                self.oppUtility[issue] = self.oppUtility[issue] / totalSum
-
-        # Update Estimated Preferences
-        for issue in self.preference.issues:
-            self.valueCounter[issue][self.opponentLastBid[issue]] = self.valueCounter[issue][self.opponentLastBid[issue]] + self.LEARNING_VALUE_ADDITION
-
-            for value in issue.values:
-                self.oppUtility[issue, value] = self.valueCounter[issue][value]
-
-        self.oppUtility.normalize()
-
     def get_p(self, t: float) -> float:
         """
             This function calculates the concession amount based on remaining time, initial parameters, and, the
             discount factor.
-        :param t: Current negotiation time
-        :return: Concession step
+
+            :param t: Current negotiation time
+            :return: Concession step
         """
         time = t
         Fa: float = 0.
@@ -311,7 +248,7 @@ class HardHeaded(nenv.AbstractAgent):
 
                     # Select the best bid from the new bid list by considering estimated opponent utility.
                     for e in newBids:
-                        if self.oppUtility.get_utility(newBids[e]) > self.oppUtility.get_utility(bestBid[1]):
+                        if self.opponent_model.preference.get_utility(newBids[e]) > self.opponent_model.preference.get_utility(bestBid[1]):
                             bestBid = (e, newBids[e])
 
                     self.offerQueue.append(bestBid)

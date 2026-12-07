@@ -7,11 +7,16 @@ from agents.AhBuNeAgent.impmap.OppSimilarityMap import OppSimilarityMap
 from agents.AhBuNeAgent.linearorder.SimpleLinearOrdering import SimpleLinearOrdering
 from agents.AhBuNeAgent.linearorder.OppSimpleLinearOrdering import OppSimpleLinearOrderding
 from nenv import Action, Bid, Offer
+from nenv.utils import reservation_floor
 
 
 class AhBuNeAgent(nenv.AbstractAgent):
     """
         **AhBuNeAgent by Ahmet Burak Yıldırım**:
+            AhBuNeAgent uses the most-desired known outcome as a reference, and modifies the content of the bid with a
+            fixed time-based concession, considering the estimated issue importance ranks. The Importance Map opponent
+            model (a frequentist approach) estimates both self and opponent preferences. [Yildirim2023]_
+
             The proposed heuristic-based bidding strategy checks whether it has sufficient orderings to reason about its
             complete preferences and accordingly decides whether to sacrifice some utility in return for preference
             elicitation. While making an offer, it uses the most-desired known outcome as a reference and modifies the
@@ -23,7 +28,7 @@ class AhBuNeAgent(nenv.AbstractAgent):
 
             Importance Map opponent model which is a Frequentist approach is implemented to estimate both self and
             opponent preferences. Importance Map decides the worst (i.e., forbidden) and best (i.e., available) values
-            to make a safe offers. [Yildirim2023]_
+            to make a safe offers.
 
         ANAC 2020 individual utility category winner.
 
@@ -101,8 +106,9 @@ class AhBuNeAgent(nenv.AbstractAgent):
     def selectAction(self, t: float) -> nenv.Action:
         """
             Determine an action that the agent makes
-        :param t: Current negotiation time
-        :return: Decided action
+
+            :param t: Current negotiation time
+            :return: Decided action
         """
         if self.lastReceivedBid is None:
             return self.makeAnOffer(t)
@@ -112,6 +118,7 @@ class AhBuNeAgent(nenv.AbstractAgent):
 
         return self.makeAnOffer(t)
 
+    @reservation_floor
     def act(self, t: float) -> Action:
         # Call strategySelection method
         self.strategySelection(t)
@@ -122,8 +129,9 @@ class AhBuNeAgent(nenv.AbstractAgent):
     def makeAnOffer(self, t: float) -> Offer:
         """
             This method decides on an offer to make
-        :param t: Current negotiation time
-        :return: Decided offer
+
+            :param t: Current negotiation time
+            :return: Decided offer
         """
         # If the deadline is near
         if t > 0.96:
@@ -178,9 +186,10 @@ class AhBuNeAgent(nenv.AbstractAgent):
     def doWeAccept(self, bid: nenv.Bid, t: float) -> bool:
         """
             This method check the acceptance condition based on the utility of received bid (Acceptance Strategy)
-        :param bid: Received bid
-        :param t: Current negotiation time
-        :return: Acceptance, or not
+
+            :param bid: Received bid
+            :param t: Current negotiation time
+            :return: Acceptance, or not
         """
         # If the received bid is compatible
         if self.ourSimilarityMap.isCompatibleWithSimilarity(bid, 0.9):
@@ -210,8 +219,9 @@ class AhBuNeAgent(nenv.AbstractAgent):
     def strategySelection(self, t: float):
         """
             This method updates the Similarity Map of the opponent and First and Last number of bids
-        :param t: Current negotiation time
-        :return: Nothing
+
+            :param t: Current negotiation time
+            :return: Nothing
         """
         # Get number of known bids from the Similarity Maps
         self.utilityLowerBound = self.getUtilityLowerBound(t, self.lostElicityScore)
@@ -234,9 +244,10 @@ class AhBuNeAgent(nenv.AbstractAgent):
     def getUtilityLowerBound(self, t: float, lostElicitScore: float) -> float:
         """
             This method provides the lower utility bound based on the curret negotiation time.
-        :param t: Current negotiation time
-        :param lostElicitScore: Lost of elicitation score
-        :return: Lower utility bound
+
+            :param t: Current negotiation time
+            :param lostElicitScore: Lost of elicitation score
+            :return: Lower utility bound
         """
         if t < 0.5:
             return -math.pow(t - 0.25, 2) + 0.9 + lostElicitScore
@@ -248,35 +259,39 @@ class AhBuNeAgent(nenv.AbstractAgent):
     def getNumFirst(self, utilityLowerBound: float, knownBidNum: int) -> int:
         """
             This method provides the number of first (i.e., best) bids
-        :param utilityLowerBound: Lower utility bound
-        :param knownBidNum: Number of known bids
-        :return: Number of first bids
+
+            :param utilityLowerBound: Lower utility bound
+            :param knownBidNum: Number of known bids
+            :return: Number of first bids
         """
         return int(knownBidNum * (1 - utilityLowerBound) + 1)
 
     def getNumLast(self, utilityLowerBound: float, minUtilityLowerBound: float, knownBidNum: int) -> int:
         """
             This method provides the number of last (i.e., worst) bids
-        :param utilityLowerBound: Lower utility bound
-        :param minUtilityLowerBound: Minimum lower utility bound
-        :param knownBidNum: Number of known bids
-        :return: Number of last bids
+
+            :param utilityLowerBound: Lower utility bound
+            :param minUtilityLowerBound: Minimum lower utility bound
+            :param knownBidNum: Number of known bids
+            :return: Number of last bids
         """
         return int(knownBidNum * (1 - minUtilityLowerBound)) - int(knownBidNum * (1 - utilityLowerBound) + 1)
 
     def getOppNumFist(self, utilityLowerBound: float, knownBidNum: int) -> int:
         """
             This method provides the number of first (i.e., best) bids for the opponent
-        :param utilityLowerBound: Lower utility bound
-        :param knownBidNum: Number of known bids
-        :return: Number of first bids
+
+            :param utilityLowerBound: Lower utility bound
+            :param knownBidNum: Number of known bids
+            :return: Number of first bids
         """
         return int(knownBidNum * (1 - utilityLowerBound) + 1)
 
     def calculateBidUtility(self, bid: nenv.Bid) -> float:
         """
             This method calculates the real utility of the given bid
-        :param bid: Target bid
-        :return: Utility value of the bid
+
+            :param bid: Target bid
+            :return: Utility value of the bid
         """
         return self.preference.get_utility(bid)

@@ -5,7 +5,13 @@ import nenv
 
 class YXAgent(nenv.AbstractAgent):
     """
-        ANAC 2016 individual utility category runner-up. [Aydogan2021]_
+        **YXAgent**:
+            YXAgent offers random bids above a fixed utility threshold (0.8 in bilateral negotiations), and accepts an offer above this
+            threshold. After 10 rounds and until 0.9 of the time, it also requires the offer to be better than the
+            opponent's estimated utility of that offer minus a margin, estimated via a frequency-based opponent
+            model. [Aydogan2021]_
+
+        ANAC 2016 individual utility category runner-up.
 
         .. [Aydogan2021] Reyhan Aydoğan, Katsuhide Fujita, Tim Baarslag, Catholijn M. Jonker, and Takayuki Ito. ANAC 2017: Repeated multilateral negotiation league. In Advances in Auto- mated Negotiations, pages 101–115, Singapore, 2021. Springer Singapore.
     """

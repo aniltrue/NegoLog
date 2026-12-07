@@ -1,7 +1,6 @@
 import time
 from typing import List
 import nenv
-import nenv.OpponentModel
 import random
 from scipy.stats import spearmanr
 
@@ -21,24 +20,28 @@ class GeneticAlgorithm:
     def __init__(self, reference: nenv.Preference, pop_size: int = 50, max_generation: int = 200, cross_rate: float = 3.0, time_limit: float = 10):
         """
             Constructor
-        :param reference: Real preferences
-        :param pop_size: Population size, Default: 50, Original: 500
-        :param max_generation: Maximum generation, Default: 200
-        :param cross_rate: Cross-Over rate, Default: 3.0
-        :param time_limit: Time-Limit for the algorithm in terms of seconds, Default: 10 seconds
+
+            :param reference: Real preferences
+            :param pop_size: Population size, Default: 50, Original: 500
+            :param max_generation: Maximum generation, Default: 200
+            :param cross_rate: Cross-Over rate, Default: 3.0
+            :param time_limit: Time-Limit for the algorithm in terms of seconds, Default: 10 seconds
         """
         self.pop_size = pop_size
         self.max_generation = max_generation
         self.cross_rate = cross_rate
         self.reference = reference
-        self.rnd = random.Random()
+        # NOTE: Own Random object as in the original implementation, which also fixed its seed. It is not seeded by the
+        # tournament seed; thus, the sessions of this agent are not exactly reproducible.
+        self.rnd = random.Random(random.getrandbits(64))
         self.time_limit = time_limit
         self.start_time = time.time()
 
-    def estimate_preferences(self) -> nenv.OpponentModel.EstimatedPreference:
+    def estimate_preferences(self) -> nenv.EstimatedPreference:
         """
             This method applies the Genetic Algorithm approach to estimate the preferences.
-        :return: Preference in the population which has the highest fitness score
+
+            :return: Preference in the population which has the highest fitness score
         """
 
         self.start_time = time.time()
@@ -68,12 +71,13 @@ class GeneticAlgorithm:
 
         return max(population, key=self.fitness)  # Return the individual which has the maximum fitness score
 
-    def random_preference(self) -> nenv.OpponentModel.EstimatedPreference:
+    def random_preference(self) -> nenv.EstimatedPreference:
         """
             This method generates a random preferences for the initial population
-        :return: Preferences with random weights
+
+            :return: Preferences with random weights
         """
-        preference = nenv.OpponentModel.UniformEstimatedPreference(self.reference)
+        preference = nenv.EstimatedPreference(self.reference)
 
         for issue in preference.issues:
             preference[issue] = self.rnd.random()
@@ -86,13 +90,14 @@ class GeneticAlgorithm:
 
         return preference
 
-    def fitness(self, individual: nenv.OpponentModel.EstimatedPreference) -> float:
+    def fitness(self, individual: nenv.EstimatedPreference) -> float:
         """
             This method calculates the fitness score for the given individual.
 
             Fitness Function = 10 * spearman + (1 - low_diff) + (1 - high_diff)
-        :param individual: Preference
-        :return: Fitness score
+
+            :param individual: Preference
+            :return: Fitness score
         """
 
         # Calculate the spearman correlation
@@ -108,25 +113,26 @@ class GeneticAlgorithm:
         spearman, _ = spearmanr(org_indices, estimated_indices)
 
         # Calculate the utility difference of the highest and lowest bids
-        low_diff = self.reference.min_util_bid.utility - individual.min_util_bid.utility
-        high_diff = self.reference.max_util_bid.utility - individual.max_util_bid.utility
+        low_diff = abs(self.reference.min_util_bid.utility - individual.min_util_bid.utility)
+        high_diff = abs(self.reference.max_util_bid.utility - individual.max_util_bid.utility)
 
         # Calculate the fitness score
         return spearman * 10 + (1 - low_diff) + (1 - high_diff)
 
-    def cross_over(self, parent1: nenv.OpponentModel.EstimatedPreference, parent2: nenv.OpponentModel.EstimatedPreference) -> nenv.OpponentModel.EstimatedPreference:
+    def cross_over(self, parent1: nenv.EstimatedPreference, parent2: nenv.EstimatedPreference) -> nenv.EstimatedPreference:
         """
             This method generates a child from the given parents
-        :param parent1: Individual in the population
-        :param parent2: Individual in the population
-        :return: Generated child
+
+            :param parent1: Individual in the population
+            :param parent2: Individual in the population
+            :return: Generated child
         """
 
         # Parameters
         alpha = 0.3
         mutate_prob = 0.005
 
-        child = nenv.OpponentModel.UniformEstimatedPreference(self.reference)
+        child = nenv.EstimatedPreference(self.reference)
 
         # Generate a child
         for issue in child.issues:
@@ -163,14 +169,18 @@ class GeneticAlgorithm:
 
                 child[issue, value_name] = w
 
+        # Normalize
+        child.normalize()
+
         return child
 
-    def select_by_roulette(self, population: List[nenv.OpponentModel.EstimatedPreference], fitness_list: List[float]) -> List[nenv.OpponentModel.EstimatedPreference]:
+    def select_by_roulette(self, population: List[nenv.EstimatedPreference], fitness_list: List[float]) -> List[nenv.EstimatedPreference]:
         """
             This method applies Roulette approach to select next generation.
-        :param population: Current population
-        :param fitness_list: Fitness scores of the current population
-        :return: Next generation
+
+            :param population: Current population
+            :param fitness_list: Fitness scores of the current population
+            :return: Next generation
         """
         next_generation = []
 

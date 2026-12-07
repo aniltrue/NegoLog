@@ -1,0 +1,40 @@
+{
+ "Name": "DomainANAC2012_EnergySmall",
+ "NumberOfBids": 15625,
+ "NumberOfIssues": 6,
+ "IssueValues": [
+  5,
+  5,
+  5,
+  5,
+  5,
+  5
+ ],
+ "Opposition": 0.432,
+ "BalanceScore": 0.0665,
+ "ConflictLevel": 0.7599,
+ "BalanceValue_A": 0.7086,
+ "BalanceValue_B": 0.6355,
+ "BalanceSimilarity": 0.0738,
+ "Product Score": 0.4846,
+ "KalaiSocialWelfare": 1.3892,
+ "Nash_A": 0.6833,
+ "Nash_B": 0.7093,
+ "Kalai_A": 0.6879,
+ "Kalai_B": 0.7013,
+ "NashBid": "{'0000-0400': '0 kW', '0400-0800': '100 kW', '0800-1200': '75 kW', '1200-1600': '100 kW', '1600-2000': '0 kW', '2000-0000': '75 kW'}",
+ "KalaiBid": "{'0000-0400': '0 kW', '0400-0800': '100 kW', '0800-1200': '75 kW', '1200-1600': '100 kW', '1600-2000': '0 kW', '2000-0000': '25 kW'}",
+ "ReservationBid": {
+  "0000-0400": "25 kW",
+  "0400-0800": "0 kW",
+  "0800-1200": "75 kW",
+  "1200-1600": "50 kW",
+  "1600-2000": "100 kW",
+  "2000-0000": "25 kW"
+ },
+ "ReservationValueProfileA": 0.4994,
+ "ReservationValueProfileB": 0.4993,
+ "MinUtility": 0.0,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2012 (Genius template anac/y2012/EnergySmall), profiles EnergySmall-A-prof1.xml (A) and EnergySmall-A-prof2.xml (B). Original reservation values 0.5 (A) / 0.5 (B): the reservation bid is the common bid closest to them (utilities 0.50 / 0.50). The discount factors 0.75 / 0.75 are not modelled (no discount in NegoLog)."
+}

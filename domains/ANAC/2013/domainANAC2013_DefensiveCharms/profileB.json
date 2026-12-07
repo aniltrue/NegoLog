@@ -1,0 +1,30 @@
+{
+ "reservationBid": {
+  "Barriers": "Impervius",
+  "Shields": "Protego Horibilis",
+  "Warnings": "Muffliato"
+ },
+ "issueWeights": {
+  "Barriers": 0.2,
+  "Shields": 0.3,
+  "Warnings": 0.5
+ },
+ "issues": {
+  "Barriers": {
+   "Age Line": 1.0,
+   "Salvio Hexia": 0.5,
+   "Impervius": 0.2
+  },
+  "Shields": {
+   "Protego": 0.5,
+   "Protego Maxima": 0.75,
+   "Protego Duo": 1.0,
+   "Protego Horibilis": 0.5
+  },
+  "Warnings": {
+   "Cave Inimicum": 0.2,
+   "Colloportus": 0.5,
+   "Muffliato": 1.0
+  }
+ }
+}

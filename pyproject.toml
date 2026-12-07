@@ -1,0 +1,71 @@
+# NegoLog's Python version and dependencies. Runtime pins are mirrored in requirements.txt.
+#
+# Install from the repository root (the install scripts run the same command):
+#   python -m pip install -e .            runtime dependencies
+#   python -m pip install -e ".[dev]"     + test tools
+#   python -m pip install -e ".[docs]"    + documentation tools
+#
+# Pins use "~=" so patch releases are picked up while minor upgrades stay a
+# deliberate, tested change.
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "negolog"
+version = "2.0.0"
+description = "A framework for bilateral automated negotiation and opponent-model assessment."
+readme = "README.md"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [
+    { name = "Anıl Doğru" },
+    { name = "Mehmet Onur Keskin" },
+    { name = "Reyhan Aydoğan" },
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "numpy~=2.4.6",
+    "pandas~=3.1.2",
+    "matplotlib~=3.11.2",
+    "seaborn~=0.13.2",
+    "scipy~=1.17.1",
+    "scikit-learn~=1.9.1",
+    "openpyxl~=3.1.5",
+    "pyarrow~=26.0.1",
+    "numba~=0.68.1",
+    "PyYAML~=6.0.4",
+    "plotly~=7.2.0",
+    "Flask~=3.1.3",
+    "Flask-Cors~=6.0.5",
+    "pydantic~=2.14.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest~=9.2.0"]
+# Sphinx 9 needs Python 3.11+, which matches requires-python.
+docs = ["Sphinx~=9.1.1", "furo~=2025.12.19", "myst-parser~=5.2.0", "sphinx-copybutton~=0.5.2"]
+
+[project.urls]
+Repository = "https://github.com/aniltrue/NegoLog"
+Paper = "https://doi.org/10.24963/ijcai.2024/998"
+
+[tool.setuptools.packages.find]
+# Agent folders are namespace packages (no __init__.py), so namespaces stay enabled.
+include = ["nenv*", "agents*", "opponent_models*", "domain_generator*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+domain_generator = ["config.yaml", "bundle_example.yaml"]
+"agents.KBAgent" = ["kb.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

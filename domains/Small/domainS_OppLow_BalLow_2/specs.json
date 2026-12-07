@@ -1,0 +1,32 @@
+{
+ "Name": "DomainS_OppLow_BalLow_2",
+ "NumberOfBids": 576,
+ "NumberOfIssues": 5,
+ "IssueValues": [
+  4,
+  3,
+  4,
+  3,
+  4
+ ],
+ "Opposition": 0.0748,
+ "BalanceScore": 0.0738,
+ "ConflictLevel": 0.4861,
+ "BalanceValue_A": 0.9228,
+ "BalanceValue_B": 0.9866,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.9104,
+ "KalaiSocialWelfare": 1.8964,
+ "Nash_A": 0.9228,
+ "Nash_B": 0.9866,
+ "Kalai_A": 0.9587,
+ "Kalai_B": 0.9377,
+ "NashBid": "{'IssueA': 'ValueC', 'IssueB': 'ValueB', 'IssueC': 'ValueC', 'IssueD': 'ValueC', 'IssueE': 'ValueB'}",
+ "KalaiBid": "{'IssueA': 'ValueB', 'IssueB': 'ValueB', 'IssueC': 'ValueC', 'IssueD': 'ValueC', 'IssueE': 'ValueB'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.0,
+ "MaxUtility": 1.0,
+ "Description": "Noise (variance 0.1); small size (100-1500 bids); low opposition (0.0-0.2); low balance (abs. balance score 0.03-0.1); no reservation; sample 2, seed 49001."
+}

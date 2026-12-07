@@ -1,13 +1,20 @@
 import math
 from typing import List, Optional
 import nenv
+import opponent_models
 from nenv import Bid, Action, Offer
 
 
 class HybridAgentWithOppModel(nenv.AbstractAgent):
     """
-        This agent is extension version of Hybrid Agent by considering opponent model. [Yesevi2022]_
+        **Hybrid Agent with Opponent Model**:
+            An extension of Hybrid Agent [Keskin2021]_ with an opponent model (Windowed Frequency [Tunali2017]_).
+            Instead of the bid closest to its target utility, it offers the bid with the highest estimated Nash product
+            in a window around the target utility, avoiding its recent offers. It is used as a baseline agent in
+            [Yesevi2022]_ and [Dogru2025]_.
 
+        .. [Dogru2025] Anıl Doğru, Mehmet Onur Keskin, and Reyhan Aydoğan. 2025. Taking into Account Opponent's Arguments in Human-Agent Negotiations. ACM Transactions on Interactive Intelligent Systems 15, 1, 1–35. <https://doi.org/10.1145/3691643>
+        .. [Tunali2017] Tunalı, O., Aydoğan, R., Sanchez-Anguix, V. (2017). Rethinking Frequency Opponent Modeling in Automated Negotiation. In: An, B., Bazzan, A., Leite, J., Villata, S., van der Torre, L. (eds) PRIMA 2017: Principles and Practice of Multi-Agent Systems. PRIMA 2017. Lecture Notes in Computer Science(), vol 10621. Springer, Cham. <https://doi.org/10.1007/978-3-319-69131-2_16>
         .. [Yesevi2022] Yesevi, G., Keskin, M.O., Doğru, A., Aydoğan, R. (2023). Time Series Predictive Models for Opponent Behavior Modeling in Bilateral Negotiations. In: Aydoğan, R., Criado, N., Lang, J., Sanchez-Anguix, V., Serramia, M. (eds) PRIMA 2022: Principles and Practice of Multi-Agent Systems. PRIMA 2022. Lecture Notes in Computer Science(), vol 13753. Springer, Cham. <https://doi.org/10.1007/978-3-031-21203-1_23>
         .. [Keskin2021] Mehmet Onur Keskin, Umut Çakan, and Reyhan Aydoğan. 2021. Solver Agent: Towards Emotional and Opponent-Aware Agent for Human-Robot Negotiation. In Proceedings of the 20th International Conference on Autonomous Agents and MultiAgent Systems (AAMAS '21). International Foundation for Autonomous Agents and Multiagent Systems, Richland, SC, 1557–1559.
     """
@@ -20,7 +27,7 @@ class HybridAgentWithOppModel(nenv.AbstractAgent):
     window_upper_bound: float  #: Bid Search window upper bound
     repetition_limit: int      #: Number of previous bids to avoid repetition
 
-    opponent_model: nenv.OpponentModel.AbstractOpponentModel  # Opponent Model
+    opponent_model: nenv.AbstractOpponentModel  # Opponent Model
 
     # Window for Behavior-Based strategy
     W = {
@@ -71,7 +78,7 @@ class HybridAgentWithOppModel(nenv.AbstractAgent):
             self.window_lower_bound = 0.05
 
         # Initiate opponent model
-        self.opponent_model = nenv.OpponentModel.WindowedFrequencyOpponentModel(self.preference, deadline_round=self.deadline_round)
+        self.opponent_model = opponent_models.WindowedFrequencyOpponentModel(self.preference)
 
         self.repetition_limit = 10
 
@@ -82,16 +89,18 @@ class HybridAgentWithOppModel(nenv.AbstractAgent):
     def time_based(self, t: float) -> float:
         """
             Target utility calculation of Time-Based strategy
-        :param t: Negotiation time
-        :return: Target utility
+
+            :param t: Negotiation time
+            :return: Target utility
         """
         return (1 - t) * (1 - t) * self.p0 + 2 * (1 - t) * t * self.p1 + t * t * self.p2
 
     def behaviour_based(self, t: float) -> float:
         """
             Target utility calculation of Behavior-Based strategy
-        :param t: Negotiation time
-        :return: Target utility
+
+            :param t: Negotiation time
+            :return: Target utility
         """
 
         # Utility differences of consecutive offers of opponent
@@ -146,9 +155,14 @@ class HybridAgentWithOppModel(nenv.AbstractAgent):
         """
             This method applies Windowed-Bid search approach. Firstly, it collects the all bids around the given target
             utility. Then, it returns a bid with the highest estimated Nash product.
-        :param target_utility: Target utility
-        :return: The bid with the highest estimated Nash product around target utility.
+
+            :param target_utility: Target utility
+            :return: The bid with the highest estimated Nash product around target utility.
         """
+        # Offer the reservation bid itself at the reservation value
+        if self.preference.reservation_bid is not None and target_utility <= self.preference.reservation_value:
+            return self.preference.reservation_bid
+
         target_bid = self.preference.get_bid_at(target_utility)
 
         estimated_preference = self.opponent_model.preference
@@ -188,11 +202,14 @@ class HybridAgentWithOppModel(nenv.AbstractAgent):
 
         return selected_bid
 
-    def get_bids_at_circle(self, target_bid: nenv.Bid, estimated_preference: nenv.OpponentModel.EstimatedPreference) -> List[nenv.Bid]:
+    def get_bids_at_circle(self, target_bid: nenv.Bid, estimated_preference: nenv.EstimatedPreference) -> List[nenv.Bid]:
         my_utility = target_bid.utility
         opp_utility = estimated_preference.get_utility(target_bid)
 
-        bids = self.preference.get_bids_at(my_utility, self.window_lower_bound, self.window_upper_bound)
+        # The window does not go below the reservation value
+        bids = self.preference.get_bids_at_range(max(my_utility - self.window_lower_bound,
+                                                     self.preference.reservation_value),
+                                                 my_utility + self.window_upper_bound)
 
         window_bids = []
 

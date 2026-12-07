@@ -1,0 +1,30 @@
+{
+ "reservationBid": {
+  "price": "300000yen",
+  "DepartureAirPort": "Kansai",
+  "DepartureDate": "Sep2_2011"
+ },
+ "issueWeights": {
+  "price": 0.7,
+  "DepartureAirPort": 0.15,
+  "DepartureDate": 0.15
+ },
+ "issues": {
+  "price": {
+   "150000yen": 1.0,
+   "200000yen": 0.75,
+   "250000yen": 0.5,
+   "300000yen": 0.25
+  },
+  "DepartureAirPort": {
+   "CentrAir": 0.3333,
+   "Narita": 0.6667,
+   "Kansai": 1.0
+  },
+  "DepartureDate": {
+   "Sep2_2011": 1.0,
+   "Sep3_2011": 0.6667,
+   "Sep4_2011": 0.3333
+  }
+ }
+}

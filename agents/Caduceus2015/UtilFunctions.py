@@ -29,6 +29,9 @@ def norm(a: list) -> float:
 
 
 def divide(a: list, number: float) -> list:
+    if number == 0.:  # As in Java, the division by zero gives NaN or infinity instead of an error
+        return [math.nan if a[i] == 0. else math.copysign(math.inf, a[i]) for i in range(len(a))]
+
     return [a[i] / number for i in range(len(a))]
 
 

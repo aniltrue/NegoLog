@@ -1,0 +1,44 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Bread type": 0.2,
+  "Fruit": 0.05,
+  "Snacks": 0.5,
+  "Spreads": 0.15,
+  "Vegetables": 0.1
+ },
+ "issues": {
+  "Bread type": {
+   "Baguette": 1.0,
+   "Crackers": 0.5,
+   "Croissants": 0.2,
+   "Plain bread": 0.1
+  },
+  "Fruit": {
+   "Apples": 1.0,
+   "Bananas": 0.3,
+   "Cherries": 0.1,
+   "Grapes": 0.2,
+   "Pears": 0.5
+  },
+  "Snacks": {
+   "Chocolate bars": 0.2,
+   "Doughnuts": 1.0,
+   "Nachos": 0.1,
+   "Popcorn": 0.5
+  },
+  "Spreads": {
+   "Cheese": 0.1,
+   "Jam": 1.0,
+   "Peanut butter": 0.2,
+   "Sandwichspread": 0.5
+  },
+  "Vegetables": {
+   "Beans": 0.1,
+   "Broccoli": 0.3,
+   "Leek": 0.5,
+   "Potatoes": 1.0,
+   "Spinach": 0.2
+  }
+ }
+}

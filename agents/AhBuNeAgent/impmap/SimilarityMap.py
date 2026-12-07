@@ -26,11 +26,14 @@ class SimilarityMap:
     def __init__(self, pref: nenv.Preference):
         """
             Constructor
-        :param pref: Self preferences
+
+            :param pref: Self preferences
         """
         self.pref = pref
         self.issueList = []
-        self.rnd = random.Random()
+        # NOTE: Own Random object as in the original implementation, which also fixed its seed. It is not seeded by the
+        # tournament seed; thus, the sessions of this agent are not exactly reproducible.
+        self.rnd = random.Random(random.getrandbits(64))
 
         # Get all issues
 
@@ -44,9 +47,10 @@ class SimilarityMap:
     def createConditionLists(self, numFirstBids: int, numLastBids: int):
         """
             This method determines the available and forbidden values from the given bid ranking
-        :param numFirstBids: Number of first bids
-        :param numLastBids: Number of last bids
-        :return: Nothing
+
+            :param numFirstBids: Number of first bids
+            :param numLastBids: Number of last bids
+            :return: Nothing
         """
         # Initiate lists
         self.renewLists()
@@ -92,11 +96,12 @@ class SimilarityMap:
     def isCompatibleWithSimilarity(self, bid: nenv.Bid, minUtility: float) -> bool:
         """
             Check if the given bid is compatible with the Similarity Map
-        :param bid: Target bid
-        :param numFirstBids: First number of bids
-        :param numLastBids: Last number of bids
-        :param minUtility: Minimum utility value
-        :return: Whether the given bid is compatible with the Similarity Map, or not
+
+            :param bid: Target bid
+            :param numFirstBids: First number of bids
+            :param numLastBids: Last number of bids
+            :param minUtility: Minimum utility value
+            :return: Whether the given bid is compatible with the Similarity Map, or not
         """
         # self.createConditionLists(numFirstBids, numLastBids)
         issueChangeLoss = 1. / len(self.pref.issues)
@@ -173,11 +178,12 @@ class SimilarityMap:
     def findBidCompatibleWithSimilarity(self, minUtility: float, oppMaxBid: nenv.Bid):
         """
             This method finds a bid compatible with the Similarity Map
-        :param numFirstBids: First number of bids
-        :param numLastBids: Last number of bids
-        :param minUtility: Minimum utility value
-        :param oppMaxBid:
-        :return: Compatible bid
+
+            :param numFirstBids: First number of bids
+            :param numLastBids: Last number of bids
+            :param minUtility: Minimum utility value
+            :param oppMaxBid:
+            :return: Compatible bid
         """
 
         # Create lists
@@ -195,8 +201,7 @@ class SimilarityMap:
         changeRestBest = changeRest // 2
         changeRestWorst = (changeRest // 2) + (changeRest % 2)
 
-        # Sorted issues
-        # TODO Check it again!
+        # Issues sorted by importance in ascending order (first half: least important, "Worst")
         sortedIssueArrList = [[key, value] for key, value in self.sortedIssueImpMap.items()]
 
         # Create a bid content which has the highest important values
@@ -211,7 +216,7 @@ class SimilarityMap:
             # Minimum Rest
             notAvailableChance = min(changeRestWorst, changeRestBest)
 
-            # Randomly select an issue in the first half of the sorted issues
+            # Randomly select an issue; first half of the sorted issues is "Worst", second half is "Best"
             bestIssueStartIndex = (len(sortedIssueArrList) + 1) // 2
             randIssue = self.rnd.randint(0, len(sortedIssueArrList) - 1)
 
@@ -287,8 +292,9 @@ class SimilarityMap:
     def update(self, estimatedProfile: SimpleLinearOrdering):
         """
             This method is called when bid ranking is provided.
-        :param estimatedProfile: Self estimated preferences
-        :return: Nothing
+
+            :param estimatedProfile: Self estimated preferences
+            :return: Nothing
         """
 
         # Create maps
@@ -330,15 +336,17 @@ class SimilarityMap:
     def stdev(self, arr: list) -> float:
         """
             This method calculated standard deviation of a given list.
-        :param arr: Target list
-        :return: Standard deviation of the list
+
+            :param arr: Target list
+            :return: Standard deviation of the list
         """
         return float(numpy.std(arr))
 
     def renewMaps(self):
         """
             This method initiates the corresponding dictionaries
-        :return: Nothing
+
+            :return: Nothing
         """
         self.issueValueImpMap = {}
         self.issueImpMap = {}
@@ -352,7 +360,8 @@ class SimilarityMap:
     def renewLists(self):
         """
             This method initiates the corresponding lists
-        :return: Nothing
+
+            :return: Nothing
         """
         self.availableValues = {issue.name: set() for issue in self.pref.issues}
         self.forbiddenValues = {issue.name: set() for issue in self.pref.issues}
@@ -360,8 +369,9 @@ class SimilarityMap:
     def sortByValueBid(self, hm: dict) -> dict:
         """
             This method sorts a given dictionary based on the values
-        :param hm: Given dictionary
-        :return: Sorted dictionary
+
+            :param hm: Given dictionary
+            :return: Sorted dictionary
         """
         list = [[key, value] for key, value in hm.items()]
         list.sort(key=lambda x: x[1])

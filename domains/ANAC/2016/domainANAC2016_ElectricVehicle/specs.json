@@ -1,0 +1,30 @@
+{
+ "Name": "DomainANAC2016_ElectricVehicle",
+ "NumberOfBids": 8,
+ "NumberOfIssues": 3,
+ "IssueValues": [
+  2,
+  2,
+  2
+ ],
+ "Opposition": 0.4799,
+ "BalanceScore": 0.0625,
+ "ConflictLevel": 0.7143,
+ "BalanceValue_A": 0.55,
+ "BalanceValue_B": 0.625,
+ "BalanceSimilarity": 0.4167,
+ "Product Score": 0.6042,
+ "KalaiSocialWelfare": 1.3833,
+ "Nash_A": 0.9667,
+ "Nash_B": 0.625,
+ "Kalai_A": 0.55,
+ "Kalai_B": 0.8333,
+ "NashBid": "{'EnergyConsumption': 'Low', 'EnginePower': 'High', 'Price': 'High'}",
+ "KalaiBid": "{'EnergyConsumption': 'High', 'EnginePower': 'High', 'Price': 'Low'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.2916,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2016 (Genius template ANAC2016/nGent); a multilateral (3-party) domain, NegoLog uses the first two profiles, profiles ElectricVehicle_profile1.xml (A) and ElectricVehicle_profile2.xml (B). Original reservation values 0.5 (A) / 0.5 (B): not modelled, since no common bid is close to them (the closest has utilities 0.45 / 0.67); no reservation bid. The discount factors 0.3 / 0.3 are not modelled (no discount in NegoLog)."
+}

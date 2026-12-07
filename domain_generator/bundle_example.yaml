@@ -1,0 +1,40 @@
+# Run from the repository root:
+#   python generate_domains.py domain_generator/bundle_example.yaml
+# One domain for each combination of the size and other ranges, repeat times each:
+# 2 size ranges x 2 opposition ranges x 1 balance range x 1 utility range x 2 = 8 domains (Example1, ..., Example8)
+# in domains/Examples/Bundle/. The numbers continue from the last ExampleN in the catalog.
+# Optional; without a prefix, the domains are named as 1, 2, ...
+prefix: Example
+# The domains are placed into domains/<namespace>/; remove it to place them directly into domains/
+namespace: Examples/Bundle
+# Number of bids as [minimum, maximum] pairs
+size_ranges:
+  - [0, 1000]
+  - [1000, 10000]
+
+# [minimum, maximum] pairs in [0, 1]
+opposition_ranges:
+  - [0.0, 0.1]
+  - [0.1, 0.2]
+balance_ranges:
+  - [0.0, 0.05]
+# null: no rescaling of the value utilities
+utility_ranges:
+  - null
+
+repeat: 2
+# A domain that does not satisfy its constraints is tried again with another seed, up to max_try times
+max_try: 3
+# The i-th domain (starting from 0) gets seed + i, and seed + i + k * N in its k-th retry (N: number of domains).
+# null for no seed.
+seed: 42
+
+# Other fields of the domain request (RequestModel) shared by all domains, with the same keys as the Web UI and API
+settings:
+  MinIssues: 3
+  MaxIssues: 6
+  MinValues: 3
+  MaxValues: 6
+  ReservationProfileA: 0.2
+  ReservationProfileB: 0.2
+  MaxSamples: 1000

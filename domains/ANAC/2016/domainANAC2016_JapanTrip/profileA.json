@@ -1,0 +1,40 @@
+{
+ "reservationBid": {
+  "Place": "Tokyo",
+  "Budget": "1500",
+  "Days": "3",
+  "Purpose": "Activity"
+ },
+ "issueWeights": {
+  "Place": 0.5455,
+  "Budget": 0.0909,
+  "Days": 0.1818,
+  "Purpose": 0.1818
+ },
+ "issues": {
+  "Place": {
+   "Tokyo": 1.0,
+   "Osaka": 0.2,
+   "Nagoya": 0.2,
+   "Hokkaido": 0.2,
+   "Okinawa": 0.2
+  },
+  "Budget": {
+   "900": 0.75,
+   "1200": 1.0,
+   "1500": 0.5,
+   "1800": 0.25
+  },
+  "Days": {
+   "3": 1.0,
+   "4": 0.2,
+   "5": 0.2,
+   "6": 0.2
+  },
+  "Purpose": {
+   "Sightseeing": 0.75,
+   "Activity": 1.0,
+   "Shopping": 0.5
+  }
+ }
+}

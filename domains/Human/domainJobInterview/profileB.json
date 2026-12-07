@@ -1,0 +1,75 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Salary": 0.1525,
+  "Weekly holiday": 0.2065,
+  "Workplace": 0.1222,
+  "Company - Position": 0.5188
+ },
+ "issues": {
+  "Salary": {
+   "20": 0.0,
+   "21": 0.0333,
+   "22": 0.0667,
+   "23": 0.1,
+   "24": 0.1333,
+   "25": 0.1667,
+   "26": 0.2,
+   "27": 0.2333,
+   "28": 0.2667,
+   "29": 0.3,
+   "30": 0.3333,
+   "31": 0.3667,
+   "32": 0.4,
+   "33": 0.4333,
+   "34": 0.4667,
+   "35": 0.5,
+   "36": 0.5333,
+   "37": 0.5667,
+   "38": 0.6,
+   "39": 0.6333,
+   "40": 0.6667,
+   "41": 0.7,
+   "42": 0.7333,
+   "43": 0.7667,
+   "44": 0.8,
+   "45": 0.8333,
+   "46": 0.8667,
+   "47": 0.9,
+   "48": 0.9333,
+   "49": 0.9667,
+   "50": 1.0
+  },
+  "Weekly holiday": {
+   "2": 0.0,
+   "3": 0.25,
+   "4": 0.5,
+   "5": 0.75,
+   "6": 1.0
+  },
+  "Workplace": {
+   "Tokyo": 0.0,
+   "Seoul": 1.0,
+   "Beijing": 0.363,
+   "Sydney": 0.5691
+  },
+  "Company - Position": {
+   "Google - Engineer": 0.0,
+   "Google - Manager": 0.072,
+   "Google - Designer": 0.4944,
+   "Google - Sales": 0.0136,
+   "Facebook - Engineer": 0.546,
+   "Facebook - Manager": 0.5048,
+   "Facebook - Designer": 0.9993,
+   "Facebook - Sales": 0.5771,
+   "Apple - Engineer": 0.7882,
+   "Apple - Manager": 0.6325,
+   "Apple - Designer": 1.0,
+   "Apple - Sales": 0.5056,
+   "Amazon - Engineer": 0.2051,
+   "Amazon - Manager": 0.1436,
+   "Amazon - Designer": 0.638,
+   "Amazon - Sales": 0.1821
+  }
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "Name": "DomainANAC2015_Dinner",
+ "NumberOfBids": 1200,
+ "NumberOfIssues": 5,
+ "IssueValues": [
+  2,
+  4,
+  6,
+  5,
+  5
+ ],
+ "Opposition": 0.2436,
+ "BalanceScore": -0.1291,
+ "ConflictLevel": 0.5682,
+ "BalanceValue_A": 0.8153,
+ "BalanceValue_B": 0.8411,
+ "BalanceSimilarity": 0.0845,
+ "Product Score": 0.7221,
+ "KalaiSocialWelfare": 1.6564,
+ "Nash_A": 0.7801,
+ "Nash_B": 0.9257,
+ "Kalai_A": 0.8153,
+ "Kalai_B": 0.8411,
+ "NashBid": "{'Vegetarian (yes/no)': 'Vegetarian', 'Where to eat': 'Home(make it yourself)', 'Origin': 'Asian food', 'time': '20:00', 'Spicyness': 'very spicy'}",
+ "KalaiBid": "{'Vegetarian (yes/no)': 'Vegetarian', 'Where to eat': 'Home(make it yourself)', 'Origin': 'Asian food', 'time': '19:00', 'Spicyness': 'very spicy'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.0,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2015 (Genius template ANAC2015/group2-dinner); a multilateral (3-party) domain, NegoLog uses the first two profiles, profiles Dinner_util1.xml (A) and Dinner_util2.xml (B). No reservation value in the original; no reservation bid."
+}

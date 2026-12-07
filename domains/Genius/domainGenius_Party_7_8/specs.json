@@ -1,0 +1,33 @@
+{
+ "Name": "DomainGenius_Party_7_8",
+ "NumberOfBids": 3072,
+ "NumberOfIssues": 6,
+ "IssueValues": [
+  4,
+  4,
+  4,
+  4,
+  3,
+  4
+ ],
+ "Opposition": 0.2425,
+ "BalanceScore": 0.0008,
+ "ConflictLevel": 0.5361,
+ "BalanceValue_A": 0.8352,
+ "BalanceValue_B": 0.787,
+ "BalanceSimilarity": 0.0868,
+ "Product Score": 0.6902,
+ "KalaiSocialWelfare": 1.6571,
+ "Nash_A": 0.7898,
+ "Nash_B": 0.8738,
+ "Kalai_A": 0.8264,
+ "Kalai_B": 0.8308,
+ "NashBid": "{'Food': 'Finger-Food', 'Drinks': 'Beer Only', 'Location': 'Party Room', 'Invitations': 'Plain', 'Music': 'DJ', 'Cleanup': 'Water and Soap'}",
+ "KalaiBid": "{'Food': 'Finger-Food', 'Drinks': 'Beer Only', 'Location': 'Party Room', 'Invitations': 'Plain', 'Music': 'DJ', 'Cleanup': 'Specialized Materials'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.1884,
+ "MaxUtility": 1.0,
+ "Description": "Source: Genius (Lin et al., Computational Intelligence 2014) template partydomain (party profiles 7 and 8 of 9), profiles party7_utility.xml (A) and party8_utility.xml (B). No reservation value in the original; no reservation bid."
+}

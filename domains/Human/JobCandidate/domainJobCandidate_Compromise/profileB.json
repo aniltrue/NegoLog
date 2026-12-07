@@ -1,0 +1,45 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Salary": 0.15,
+  "Job Description": 0.2,
+  "Leased Car": 0.1,
+  "Pension Fund": 0.1,
+  "Promotion Possibilities": 0.35,
+  "Working Hours": 0.1
+ },
+ "issues": {
+  "Salary": {
+   "7,000 NIS": 0.5,
+   "12,000 NIS": 0.8333,
+   "20,000 NIS": 1.0
+  },
+  "Job Description": {
+   "QA": 0.25,
+   "Programmer": 0.5,
+   "Team Manager": 0.75,
+   "Project Manager": 1.0
+  },
+  "Leased Car": {
+   "Without leased car": 0.2,
+   "With leased car": 1.0,
+   "No agreement": 0.8
+  },
+  "Pension Fund": {
+   "0%": 0.125,
+   "10%": 0.75,
+   "20%": 1.0,
+   "No agreement": 0.375
+  },
+  "Promotion Possibilities": {
+   "Slow promotion track": 0.125,
+   "Fast promotion track": 1.0,
+   "No agreement": 0.375
+  },
+  "Working Hours": {
+   "10 hours": 0.6667,
+   "9 hours": 0.8333,
+   "8 hours": 1.0
+  }
+ }
+}

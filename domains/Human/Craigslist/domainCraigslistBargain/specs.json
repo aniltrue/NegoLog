@@ -1,0 +1,28 @@
+{
+ "Name": "DomainCraigslistBargain",
+ "NumberOfBids": 26,
+ "NumberOfIssues": 1,
+ "IssueValues": [
+  26
+ ],
+ "Opposition": 0.7077,
+ "BalanceScore": 0.0,
+ "ConflictLevel": 1.0,
+ "BalanceValue_A": 0.48,
+ "BalanceValue_B": 0.48,
+ "BalanceSimilarity": 0.04,
+ "Product Score": 0.2496,
+ "KalaiSocialWelfare": 1.0,
+ "Nash_A": 0.52,
+ "Nash_B": 0.48,
+ "Kalai_A": 0.52,
+ "Kalai_B": 0.48,
+ "NashBid": "{'Price': '$38'}",
+ "KalaiBid": "{'Price': '$38'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.0,
+ "MaxUtility": 1.0,
+ "Description": "Source: CraigslistBargain dataset (He, Chen, Balakrishnan & Liang, EMNLP 2018), scenario S_KzkY75HPYnzJwhNG (bike: Trek \"Jazz\" 18-speed Bicycle + 24\" wheels (for short adult/kids)). Seller (A) and buyer (B) bargain on the price between the buyer's target $25 and the listing price (seller's target) $50 in $1 steps; utilities are linear in the price, as in the normalized price of the paper. No reservation bid."
+}

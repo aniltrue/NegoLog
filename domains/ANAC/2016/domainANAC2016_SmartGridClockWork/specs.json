@@ -1,0 +1,34 @@
+{
+ "Name": "DomainANAC2016_SmartGridClockWork",
+ "NumberOfBids": 100,
+ "NumberOfIssues": 3,
+ "IssueValues": [
+  4,
+  5,
+  5
+ ],
+ "Opposition": 0.198,
+ "BalanceScore": -0.0586,
+ "ConflictLevel": 0.403,
+ "BalanceValue_A": 0.8328,
+ "BalanceValue_B": 0.8939,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.7444,
+ "KalaiSocialWelfare": 1.7267,
+ "Nash_A": 0.8328,
+ "Nash_B": 0.8939,
+ "Kalai_A": 0.8328,
+ "Kalai_B": 0.8939,
+ "NashBid": "{'Price Level': 'Price 2', 'ContractDuration': '1 Year', 'EnergyDelivered': 'Energy Amount 3'}",
+ "KalaiBid": "{'Price Level': 'Price 2', 'ContractDuration': '1 Year', 'EnergyDelivered': 'Energy Amount 3'}",
+ "ReservationBid": {
+  "Price Level": "Price 3",
+  "ContractDuration": "6 Months",
+  "EnergyDelivered": "Energy Amount 5"
+ },
+ "ReservationValueProfileA": 0.3873,
+ "ReservationValueProfileB": 0.4052,
+ "MinUtility": 0.1111,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2016 (Genius template ANAC2016/ClockWork); a multilateral (3-party) domain, NegoLog uses the first two profiles, profiles SmartGridDomain_util1.xml (A) and SmartGridDomain_util2.xml (B). Original reservation values 0.4 (A) / 0.4 (B): the reservation bid is the common bid closest to them (utilities 0.39 / 0.41). The discount factors 0.6 / 0.6 are not modelled (no discount in NegoLog)."
+}

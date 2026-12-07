@@ -1,0 +1,55 @@
+{
+ "reservationBid": {
+  "Overhead line": "yes",
+  "Bridge height": "low",
+  "Traffic frequency": "1 ph",
+  "Budget": "3 mln",
+  "Tram carriages": "new",
+  "Destination": "Delft Zuid",
+  "Year of delivery": "2018"
+ },
+ "issueWeights": {
+  "Overhead line": 0.0843,
+  "Bridge height": 0.1785,
+  "Traffic frequency": 0.1444,
+  "Budget": 0.2295,
+  "Tram carriages": 0.0421,
+  "Destination": 0.1131,
+  "Year of delivery": 0.2081
+ },
+ "issues": {
+  "Overhead line": {
+   "yes": 1.0,
+   "no": 0.5
+  },
+  "Bridge height": {
+   "high": 0.6667,
+   "middle": 1.0,
+   "low": 0.3333
+  },
+  "Traffic frequency": {
+   "1 ph": 0.3333,
+   "2 ph": 1.0,
+   "4 ph": 0.6667
+  },
+  "Budget": {
+   "1 mln": 1.0,
+   "2 mln": 0.6667,
+   "3 mln": 0.3333
+  },
+  "Tram carriages": {
+   "new": 1.0,
+   "used": 0.5
+  },
+  "Destination": {
+   "TU Delft campus": 0.3333,
+   "Delft Zuid": 1.0,
+   "Rotterdam": 0.6667
+  },
+  "Year of delivery": {
+   "2016": 0.6667,
+   "2017": 1.0,
+   "2018": 0.3333
+  }
+ }
+}

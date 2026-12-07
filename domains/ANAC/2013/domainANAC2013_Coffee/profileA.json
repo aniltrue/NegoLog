@@ -1,0 +1,31 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Bean": 0.1263,
+  "Sugar": 0.5767,
+  "Milk": 0.297
+ },
+ "issues": {
+  "Bean": {
+   "Blue Mountain": 1.0,
+   "Bourbon": 0.9,
+   "Colombian": 0.8,
+   "Java": 0.7,
+   "Paname": 0.6,
+   "Santos": 0.5,
+   "Uganda": 0.4
+  },
+  "Sugar": {
+   "no": 0.01,
+   "little": 0.25,
+   "some": 0.5,
+   "much": 1.0
+  },
+  "Milk": {
+   "no": 0.01,
+   "little": 0.25,
+   "some": 0.5,
+   "much": 1.0
+  }
+ }
+}

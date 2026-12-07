@@ -1,0 +1,17 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "location": 0.2023,
+  "movie": 0.7977
+ },
+ "issues": {
+  "location": {
+   "pathe": 1.0,
+   "wolff": 0.6667
+  },
+  "movie": {
+   "finding nemo": 1.0,
+   "the good, the bad & the ugly": 0.75
+  }
+ }
+}

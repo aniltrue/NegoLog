@@ -13,7 +13,12 @@ class SAGAAgent(nenv.AbstractAgent):
             fitness function is based on Spearman metric. For the bidding and acceptance strategies, it has Time-Based
             approaches. [Aydogan2020]_
 
-        ANAC 2019 individual utility category finalist.
+        ANAC 2019 individual utility category third place.
+
+        **Note**: SAGA Agent was designed for the preference uncertainty challenge of ANAC 2019. NegoLog provides the
+        real preferences to the agents; thus, the Genetic Algorithm estimation is disabled by default and the agent
+        directly uses its real preferences. If you want to apply the estimation, activate the related lines in
+        *initiate* method.
 
         .. [Aydogan2020] Aydoğan, R. et al. (2020). Challenges and Main Results of the Automated Negotiating Agents Competition (ANAC) 2019. In: Bassiliades, N., Chalkiadakis, G., de Jonge, D. (eds) Multi-Agent Systems and Agreement Technologies. EUMAS AT 2020 2020. Lecture Notes in Computer Science(), vol 12520. Springer, Cham. <https://doi.org/10.1007/978-3-030-66412-1_23>
     """
@@ -27,10 +32,14 @@ class SAGAAgent(nenv.AbstractAgent):
         # Default values
         self.isFirst = True
         self.firstUtil = 0.95
-        self.rnd = random.Random()
+        # NOTE: Own Random object as in the original implementation, which also fixed its seed. It is not seeded by the
+        # tournament seed; thus, the sessions of this agent are not exactly reproducible.
+        self.rnd = random.Random(random.getrandbits(64))
         self.lastOffer = None
 
         # Apply Genetic Algorithm to estimate preferences
+        # NOTE: The estimation is disabled since NegoLog provides the real preferences. If you want to apply the
+        # estimation, activate the following two lines and remove the last line.
         # ga = GeneticAlgorithm(self.preference)
 
         # self.pref = ga.estimate_preferences()
@@ -57,10 +66,11 @@ class SAGAAgent(nenv.AbstractAgent):
             This method decide to accept by applying a Time-Based approach.
 
             The acceptance strategy has three steps depending on the negotiation time.
-        :param time: Current negotiation time
-        :param target: Target utility
-        :param util: The utility value of the last received bid
-        :return: Acceptance or not
+
+            :param time: Current negotiation time
+            :param target: Target utility
+            :param util: The utility value of the last received bid
+            :return: Acceptance or not
         """
 
         # Check for reservation value
@@ -103,8 +113,9 @@ class SAGAAgent(nenv.AbstractAgent):
     def getTarget(self, time: float) -> float:
         """
             This method calculates the target utility by applying a Time-Based approach.
-        :param time: Current negotiation time
-        :return: Target utility
+
+            :param time: Current negotiation time
+            :return: Target utility
         """
 
         # Parameters
@@ -124,8 +135,9 @@ class SAGAAgent(nenv.AbstractAgent):
     def generateRandomBidAbove(self, target: float):
         """
             This method generates a random bid which has a utility value higher than the given target utiltiy.
-        :param target: Target utility
-        :return: Randomly selected bid
+
+            :param target: Target utility
+            :return: Randomly selected bid
         """
         return self.pref.get_random_bid(lower_bound=target)
 

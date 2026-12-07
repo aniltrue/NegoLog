@@ -34,8 +34,8 @@ class TournamentProcessMonitor:
         """
             This method is called when the tournament starts.
 
-        :param number_of_sessions: The total number of negotiation sessions
-        :return: Nothing
+            :param number_of_sessions: The total number of negotiation sessions
+            :return: Nothing
         """
         self.start_time = time.time()
         self.start_datetime = datetime.datetime.now()
@@ -53,9 +53,9 @@ class TournamentProcessMonitor:
         """
             This method is called when a negotiation session ends.
 
-        :param session: The information of the completed negotiation session as a string
-        :param session_elapsed_time: The elapsed time of the completed negotiation session in terms of seconds
-        :return: Nothing
+            :param session: The information of the completed negotiation session as a string
+            :param session_elapsed_time: The elapsed time of the completed negotiation session in terms of seconds
+            :return: Nothing
         """
         self.current_session = session
         self.completed_number_of_sessions += 1
@@ -70,7 +70,7 @@ class TournamentProcessMonitor:
         """
             This method is called when all negotiation sessions are completed.
 
-        :return: Nothing
+            :return: Nothing
         """
 
         self.is_completed = True
@@ -84,7 +84,7 @@ class TournamentProcessMonitor:
         """
             This method is called when the tournament process ends.
 
-        :return: Nothing
+            :return: Nothing
         """
         self.is_completed = True
         self.is_active = False
@@ -99,7 +99,7 @@ class TournamentProcessMonitor:
         """
             This method provides the percentage of the completed negotiation sessions
 
-        :return: Nothing
+            :return: Nothing
         """
         if not self.total_number_of_sessions:
             return 0.
@@ -112,7 +112,7 @@ class TournamentProcessMonitor:
 
             **Note**: It returns *None* when no negotiation session ends to avoid zero-division errors.
 
-        :return: The estimated remaining time to complete the tournament process
+            :return: The estimated remaining time to complete the tournament process
         """
         completed_percentage = self.completed_percentage
 
@@ -133,7 +133,7 @@ class TournamentProcessMonitor:
         """
             This method provides the total elapsed time while the tournament process is active.
 
-        :return: Total elapsed time during tournament process
+            :return: Total elapsed time during tournament process
         """
         if not self.is_active:
             elapsed_time = self.last_update_time - self.start_time

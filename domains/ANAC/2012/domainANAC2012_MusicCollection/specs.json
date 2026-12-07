@@ -1,0 +1,40 @@
+{
+ "Name": "DomainANAC2012_MusicCollection",
+ "NumberOfBids": 4320,
+ "NumberOfIssues": 6,
+ "IssueValues": [
+  4,
+  5,
+  6,
+  3,
+  3,
+  4
+ ],
+ "Opposition": 0.1584,
+ "BalanceScore": -0.0306,
+ "ConflictLevel": 0.4454,
+ "BalanceValue_A": 0.8868,
+ "BalanceValue_B": 0.8892,
+ "BalanceSimilarity": 0.05,
+ "Product Score": 0.8096,
+ "KalaiSocialWelfare": 1.776,
+ "Nash_A": 0.9368,
+ "Nash_B": 0.8642,
+ "Kalai_A": 0.8868,
+ "Kalai_B": 0.8892,
+ "NashBid": "{'Classical': 'Bach', 'Rock': 'Camel', 'Jazz': 'Charlie Parker', 'Pop': 'Elton John', 'Brazil': 'Antonio Carlos Jobim', 'Latin': 'Eddie Palmieri'}",
+ "KalaiBid": "{'Classical': 'Bach', 'Rock': 'Camel', 'Jazz': 'Charlie Parker', 'Pop': 'Elton John', 'Brazil': 'Antonio Carlos Jobim', 'Latin': 'Maraca'}",
+ "ReservationBid": {
+  "Classical": "Beethoven",
+  "Rock": "Camel",
+  "Jazz": "John Coltrane",
+  "Pop": "Michael Jackson",
+  "Brazil": "Astrud Gilberto",
+  "Latin": "Gypsy Kings"
+ },
+ "ReservationValueProfileA": 0.503,
+ "ReservationValueProfileB": 0.4981,
+ "MinUtility": 0.2263,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2012 (Genius template anac/y2012/MusicCollection), profiles MusicCollection-A-prof1.xml (A) and MusicCollection-A-prof2.xml (B). Original reservation values 0.5 (A) / 0.5 (B): the reservation bid is the common bid closest to them (utilities 0.50 / 0.50). The discount factors 0.75 / 0.75 are not modelled (no discount in NegoLog)."
+}

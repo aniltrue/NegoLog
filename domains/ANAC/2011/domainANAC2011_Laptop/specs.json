@@ -1,0 +1,30 @@
+{
+ "Name": "DomainANAC2011_Laptop",
+ "NumberOfBids": 27,
+ "NumberOfIssues": 3,
+ "IssueValues": [
+  3,
+  3,
+  3
+ ],
+ "Opposition": 0.1782,
+ "BalanceScore": -0.0007,
+ "ConflictLevel": 0.4017,
+ "BalanceValue_A": 0.874,
+ "BalanceValue_B": 0.874,
+ "BalanceSimilarity": 0.126,
+ "Product Score": 0.8151,
+ "KalaiSocialWelfare": 1.748,
+ "Nash_A": 1.0,
+ "Nash_B": 0.8151,
+ "Kalai_A": 0.874,
+ "Kalai_B": 0.874,
+ "NashBid": "{'Laptop': 'HP', 'Harddisk': '60 Gb', 'External Monitor': \"19'' LCD\"}",
+ "KalaiBid": "{'Laptop': 'HP', 'Harddisk': '80 Gb', 'External Monitor': \"19'' LCD\"}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.3504,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2011 (Genius template anac/y2011/Laptop), profiles laptop_buyer_utility.xml (A) and laptop_seller_utility.xml (B). The same profiles are also used in ANAC 2012 Laptop, ANAC 2013 Laptop. No reservation value in the original; no reservation bid. The discount factors 0.42 / 0.42 are not modelled (no discount in NegoLog)."
+}

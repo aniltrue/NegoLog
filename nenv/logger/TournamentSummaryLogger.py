@@ -1,27 +1,35 @@
-from nenv.logger.AbstractLogger import AbstractLogger, ExcelLog
-from typing import List
+from nenv.logger.AbstractLogger import AbstractLogger, LogTable
+from nenv.logger.BidSpaceLogger import BidSpaceLogger
+from typing import Any, Dict, List, FrozenSet, Type
 import numpy as np
 import pandas as pd
 
 
 class TournamentSummaryLogger(AbstractLogger):
     """
-        TournamentSummaryLogger summarize the tournament results for the performance analysis of agents.
+        TournamentSummaryLogger summarizes the tournament results (e.g., utilities, acceptance rates, Nash and Kalai
+        distances) for the performance analysis of the agents.
+
+        **Note**: It requires *BidSpaceLogger* for the Nash and Kalai distances.
     """
 
-    def on_tournament_end(self, tournament_logs: ExcelLog, agent_names: List[str], domain_names: List[str],
+    @staticmethod
+    def dependencies() -> FrozenSet[Type[AbstractLogger]]:
+        return frozenset({BidSpaceLogger})
+
+    def on_tournament_end(self, tournament_logs: LogTable, agent_names: List[str], domain_names: List[str],
                           estimator_names: List[str]):
         summary = pd.DataFrame(
             columns=["AgentName",
                      "Avg.Utility", "Median Utility", "Std.Utility",
                      "Avg.OpponentUtility", "Median OpponentUtility", "Std.OpponentUtility",
-                     "Avg.AcceptanceTime", "Median AcceptanceTime", "Std.AcceptanceTime",
+                     "Avg.AgreementTime", "Median AgreementTime", "Std.AgreementTime",
                      "Avg.Round", "Median Round", "Std.Round",
                      "Avg.ProductScore", "Median ProductScore", "Std.ProductScore",
                      "Avg.SocialWelfare", "Median SocialWelfare", "Std.SocialWelfare",
                      "Avg.NashDistance", "Median NashDistance", "Std.NashDistance",
                      "Avg.KalaiDistance", "Median KalaiDistance", "Std.KalaiDistance",
-                     "AcceptanceRate", "Count", "Acceptance", "Failed", "Error", "TimedOut",
+                     "AgreementRate", "Count", "Agreement", "Failure", "Error", "TimedOut",
                      "SelfError", "SelfTimedOut"]
         )
 
@@ -29,7 +37,7 @@ class TournamentSummaryLogger(AbstractLogger):
             columns=["AgentName",
                      "Avg.Utility", "Median Utility", "Std.Utility",
                      "Avg.OpponentUtility", "Median OpponentUtility", "Std.OpponentUtility",
-                     "Avg.AcceptanceTime", "Median AcceptanceTime", "Std.AcceptanceTime",
+                     "Avg.AgreementTime", "Median AgreementTime", "Std.AgreementTime",
                      "Avg.Round", "Median Round", "Std.Round",
                      "Avg.ProductScore", "Median ProductScore", "Std.ProductScore",
                      "Avg.SocialWelfare", "Median SocialWelfare", "Std.SocialWelfare",
@@ -42,18 +50,18 @@ class TournamentSummaryLogger(AbstractLogger):
             columns=["AgentName",
                      "Avg.Utility", "Median Utility", "Std.Utility",
                      "Avg.OpponentUtility", "Median OpponentUtility", "Std.OpponentUtility",
-                     "Avg.AcceptanceTime", "Median AcceptanceTime", "Std.AcceptanceTime",
+                     "Avg.AgreementTime", "Median AgreementTime", "Std.AgreementTime",
                      "Avg.Round", "Median Round", "Std.Round",
                      "Avg.ProductScore", "Median ProductScore", "Std.ProductScore",
                      "Avg.SocialWelfare", "Median SocialWelfare", "Std.SocialWelfare",
                      "Avg.NashDistance", "Median NashDistance", "Std.NashDistance",
                      "Avg.KalaiDistance", "Median KalaiDistance", "Std.KalaiDistance",
-                     "AcceptanceRate", "Count", "Acceptance", "Failed"]
+                     "AgreementRate", "Count", "Agreement", "Failure"]
         )
 
         tournament_results = tournament_logs.to_data_frame("TournamentResults")
         
-        tournament_acceptance_results = tournament_results.loc[(tournament_results["Result"] == "Acceptance")]
+        tournament_acceptance_results = tournament_results.loc[(tournament_results["Result"] == "Agreement")]
 
         tournament_without_error_results = tournament_results.loc[
             (tournament_results["Result"] != "Error") & (tournament_results["Result"] != "TimedOut")]
@@ -70,19 +78,19 @@ class TournamentSummaryLogger(AbstractLogger):
             
             summary_without_error.loc[i] = self.get_row(agent_name, tournament_without_error_results)
 
-        summary.sort_values(by="Avg.Utility", inplace=True, ascending=False)
+        summary = summary.sort_values(by="Avg.Utility", ascending=False)
 
-        summary_acceptance.sort_values(by="Avg.Utility", inplace=True, ascending=False)
+        summary_acceptance = summary_acceptance.sort_values(by="Avg.Utility", ascending=False)
 
-        summary_without_error.sort_values(by="Avg.Utility", inplace=True, ascending=False)
+        summary_without_error = summary_without_error.sort_values(by="Avg.Utility", ascending=False)
 
         with pd.ExcelWriter(self.get_path("summary.xlsx")) as f:
             summary.to_excel(f, sheet_name="Summary", index=False)
-            summary_acceptance.to_excel(f, sheet_name="Summary Acceptance", index=False)
+            summary_acceptance.to_excel(f, sheet_name="Summary Agreement", index=False)
             summary_without_error.to_excel(f, sheet_name="Summary without Error", index=False)
 
     @staticmethod
-    def get_row(agent_name: str, tournament_results: pd.DataFrame) -> dict:
+    def get_row(agent_name: str, tournament_results: pd.DataFrame) -> Dict[str, Any]:
         # Utility
         utilities = tournament_results.loc[(tournament_results["AgentA"] == agent_name), "AgentAUtility"].to_list()
         utilities.extend(
@@ -97,9 +105,9 @@ class TournamentSummaryLogger(AbstractLogger):
                 "Avg.OpponentUtility": 0.,
                 "Median OpponentUtility": 0.,
                 "Std.OpponentUtility": 0.,
-                "Avg.AcceptanceTime": 0.,
-                "Median AcceptanceTime": 0.,
-                "Std.AcceptanceTime": 0.,
+                "Avg.AgreementTime": 0.,
+                "Median AgreementTime": 0.,
+                "Std.AgreementTime": 0.,
                 "Avg.Round": 0.,
                 "Median Round": 0.,
                 "Std.Round": 0.,
@@ -115,10 +123,10 @@ class TournamentSummaryLogger(AbstractLogger):
                 "Avg.KalaiDistance": 0.,
                 "Median KalaiDistance": 0.,
                 "Std.KalaiDistance": 0.,
-                "AcceptanceRate": 0.,
+                "AgreementRate": 0.,
                 "Count": 0.,
-                "Acceptance": 0.,
-                "Failed": 0.,
+                "Agreement": 0.,
+                "Failure": 0.,
                 "Error": 0.,
                 "TimedOut": 0.,
                 "SelfError": 0.,
@@ -135,7 +143,7 @@ class TournamentSummaryLogger(AbstractLogger):
         # Acceptance Times
         acceptance_times = tournament_results.loc[
             ((tournament_results["AgentA"] == agent_name) | (tournament_results["AgentB"] == agent_name)) & (
-                    tournament_results["Result"] == "Acceptance"), "Time"].to_list()
+                    tournament_results["Result"] == "Agreement"), "Time"].to_list()
 
         # Rounds
         rounds = tournament_results.loc[
@@ -161,7 +169,7 @@ class TournamentSummaryLogger(AbstractLogger):
         # Number of Failed
         failed_count = len(tournament_results.loc[
             ((tournament_results["AgentA"] == agent_name) | (tournament_results["AgentB"] == agent_name)) & (
-                    tournament_results["Result"] == "Failed"), "Time"].to_list())
+                    tournament_results["Result"] == "Failure"), "Time"].to_list())
 
         # Number of Error
         error_count = len(tournament_results.loc[
@@ -198,9 +206,10 @@ class TournamentSummaryLogger(AbstractLogger):
             "Avg.OpponentUtility": np.mean(opponent_utilities),
             "Median OpponentUtility": np.median(opponent_utilities),
             "Std.OpponentUtility": np.std(opponent_utilities),
-            "Avg.AcceptanceTime": np.mean(acceptance_times),
-            "Median AcceptanceTime": np.median(acceptance_times),
-            "Std.AcceptanceTime": np.std(acceptance_times),
+            # Without any acceptance, the acceptance time statistics are undefined
+            "Avg.AgreementTime": np.mean(acceptance_times) if acceptance_times else np.nan,
+            "Median AgreementTime": np.median(acceptance_times) if acceptance_times else np.nan,
+            "Std.AgreementTime": np.std(acceptance_times) if acceptance_times else np.nan,
             "Avg.Round": np.mean(rounds),
             "Median Round": np.median(rounds),
             "Std.Round": np.std(rounds),
@@ -216,10 +225,10 @@ class TournamentSummaryLogger(AbstractLogger):
             "Avg.KalaiDistance": np.mean(kalai_distances),
             "Median KalaiDistance": np.median(kalai_distances),
             "Std.KalaiDistance": np.std(kalai_distances),
-            "AcceptanceRate": acceptance_count / total_negotiation,
+            "AgreementRate": acceptance_count / total_negotiation,
             "Count": total_negotiation,
-            "Acceptance": acceptance_count,
-            "Failed": failed_count,
+            "Agreement": acceptance_count,
+            "Failure": failed_count,
             "Error": error_count,
             "TimedOut": timed_out_count,
             "SelfError": self_error_count,

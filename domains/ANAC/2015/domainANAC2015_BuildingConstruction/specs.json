@@ -1,0 +1,33 @@
+{
+ "Name": "DomainANAC2015_BuildingConstruction",
+ "NumberOfBids": 864,
+ "NumberOfIssues": 6,
+ "IssueValues": [
+  4,
+  2,
+  3,
+  3,
+  3,
+  4
+ ],
+ "Opposition": 0.067,
+ "BalanceScore": -0.1034,
+ "ConflictLevel": 0.337,
+ "BalanceValue_A": 0.9665,
+ "BalanceValue_B": 0.914,
+ "BalanceSimilarity": 0.0499,
+ "Product Score": 0.9095,
+ "KalaiSocialWelfare": 1.9074,
+ "Nash_A": 0.9435,
+ "Nash_B": 0.9639,
+ "Kalai_A": 0.9435,
+ "Kalai_B": 0.9639,
+ "NashBid": "{'yard_size': 'none', 'windows': 'double glazing', 'architecture_style': 'common', 'mortgage_needed': 'small', 'construction_time': 'short', 'internet_connection': 'fiberglass'}",
+ "KalaiBid": "{'yard_size': 'none', 'windows': 'double glazing', 'architecture_style': 'common', 'mortgage_needed': 'small', 'construction_time': 'short', 'internet_connection': 'fiberglass'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.1565,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2015 (Genius template ANAC2015/group10-building_construction); a multilateral (3-party) domain, NegoLog uses the first two profiles, profiles building_construction_util11.xml (A) and building_construction_util13.xml (B). No reservation value in the original; no reservation bid."
+}

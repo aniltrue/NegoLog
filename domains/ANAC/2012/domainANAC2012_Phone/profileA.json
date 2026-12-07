@@ -1,0 +1,50 @@
+{
+ "reservationBid": {
+  "Brand": "HP",
+  "Color": "Grey",
+  "Operating System": "Windows Mobile",
+  "Memory": "1G",
+  "Screen Resolution": "480*800"
+ },
+ "issueWeights": {
+  "Brand": 0.3,
+  "Color": 0.2,
+  "Operating System": 0.05,
+  "Memory": 0.15,
+  "Screen Resolution": 0.3
+ },
+ "issues": {
+  "Brand": {
+   "HP": 1.0,
+   "Motorola": 0.2,
+   "Nokia": 0.1,
+   "Apple": 0.5
+  },
+  "Color": {
+   "White": 0.1,
+   "Grey": 0.5,
+   "Black": 0.3,
+   "Silver": 0.3,
+   "Red": 1.0
+  },
+  "Operating System": {
+   "Windows Mobile": 0.1,
+   "Android": 0.2,
+   "Apple": 0.5,
+   "BlackBerry": 1.0
+  },
+  "Memory": {
+   "510M": 0.1,
+   "1G": 0.2,
+   "2G": 1.0,
+   "4G": 0.5
+  },
+  "Screen Resolution": {
+   "240*400": 0.1,
+   "480*800": 0.2,
+   "600*1024": 0.5,
+   "800*1280": 0.3,
+   "1280*1280": 1.0
+  }
+ }
+}

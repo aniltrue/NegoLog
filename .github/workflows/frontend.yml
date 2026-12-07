@@ -1,0 +1,42 @@
+name: Frontend
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Check Web UI source and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      # The Web UI source (frontend) exists only in the development repository; the build is in web_framework/.
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        if: hashFiles('frontend/package.json') != ''
+        with:
+          node-version-file: frontend/.nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install
+        if: hashFiles('frontend/package.json') != ''
+        working-directory: frontend
+        run: npm ci
+      - name: Lint and test
+        if: hashFiles('frontend/package.json') != ''
+        working-directory: frontend
+        run: |
+          npm run lint
+          npm test
+      - name: Check that web_framework is the build of the source
+        if: hashFiles('frontend/package.json') != ''
+        working-directory: frontend
+        run: |
+          npm run build
+          git add -A ../web_framework
+          git diff --cached --exit-code --stat -- ../web_framework

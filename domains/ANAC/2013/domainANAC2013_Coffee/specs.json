@@ -1,0 +1,30 @@
+{
+ "Name": "DomainANAC2013_Coffee",
+ "NumberOfBids": 112,
+ "NumberOfIssues": 3,
+ "IssueValues": [
+  7,
+  4,
+  4
+ ],
+ "Opposition": 0.4856,
+ "BalanceScore": -0.1114,
+ "ConflictLevel": 0.7891,
+ "BalanceValue_A": 0.6428,
+ "BalanceValue_B": 0.671,
+ "BalanceSimilarity": 0.2814,
+ "Product Score": 0.5168,
+ "KalaiSocialWelfare": 1.3138,
+ "Nash_A": 0.9242,
+ "Nash_B": 0.5592,
+ "Kalai_A": 0.6428,
+ "Kalai_B": 0.671,
+ "NashBid": "{'Bean': 'Uganda', 'Sugar': 'much', 'Milk': 'much'}",
+ "KalaiBid": "{'Bean': 'Santos', 'Sugar': 'much', 'Milk': 'no'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.0593,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2013 (Genius template anac/y2013/Coffee), profiles Coffee_util1.xml (A) and Coffee_util2.xml (B). Original reservation values 0.2 (A) / 0.2 (B): not modelled, since no common bid is close to them (the closest has utilities 0.34 / 0.44); no reservation bid. The discount factors 0.5 / 0.5 are not modelled (no discount in NegoLog)."
+}

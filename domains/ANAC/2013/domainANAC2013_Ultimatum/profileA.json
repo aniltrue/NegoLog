@@ -1,0 +1,22 @@
+{
+ "reservationBid": {
+  "Issue1": "B",
+  "Issue2": "Y"
+ },
+ "issueWeights": {
+  "Issue1": 0.3962,
+  "Issue2": 0.6038
+ },
+ "issues": {
+  "Issue1": {
+   "A": 1.0,
+   "B": 0.2,
+   "C": 0.02
+  },
+  "Issue2": {
+   "X": 1.0,
+   "Y": 0.2,
+   "Z": 0.02
+  }
+ }
+}

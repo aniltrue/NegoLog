@@ -1,0 +1,34 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "place": 0.57,
+  "budget": 0.09,
+  "days": 0.17,
+  "purpose": 0.17
+ },
+ "issues": {
+  "place": {
+   "Tokyo": 1.0,
+   "Osaka": 0.2,
+   "Negoya": 0.2,
+   "Hokkaido": 0.2
+  },
+  "budget": {
+   "900": 0.9,
+   "1800": 1.0,
+   "300": 0.2,
+   "100": 0.1
+  },
+  "days": {
+   "3": 1.0,
+   "4": 0.2,
+   "5": 0.2,
+   "6": 0.1
+  },
+  "purpose": {
+   "Sightseeing": 0.6,
+   "Activity": 1.0,
+   "Shopping": 0.3
+  }
+ }
+}

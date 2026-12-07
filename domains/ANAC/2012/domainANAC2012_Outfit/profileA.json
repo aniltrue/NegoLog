@@ -1,0 +1,38 @@
+{
+ "reservationBid": {
+  "shirts": "Blouse",
+  "pants": "Demin",
+  "shoes": "boots",
+  "accessories": "hat"
+ },
+ "issueWeights": {
+  "shirts": 0.1471,
+  "pants": 0.2039,
+  "shoes": 0.5495,
+  "accessories": 0.0995
+ },
+ "issues": {
+  "shirts": {
+   "T-shirt": 0.2,
+   "Blouse": 1.0,
+   "Polo shirt": 0.4,
+   "sweaters": 0.6
+  },
+  "pants": {
+   "Demin": 0.3,
+   "leather pants": 1.0,
+   "classic pants": 0.6,
+   "bermuda shorts": 0.4
+  },
+  "shoes": {
+   "sneakers": 1.0,
+   "boots": 0.5,
+   "slipers": 0.0333,
+   "sandals": 0.6667
+  },
+  "accessories": {
+   "hat": 0.5,
+   "sunglasses": 1.0
+  }
+ }
+}

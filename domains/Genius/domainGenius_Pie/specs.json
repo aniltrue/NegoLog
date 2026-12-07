@@ -1,0 +1,28 @@
+{
+ "Name": "DomainGenius_Pie",
+ "NumberOfBids": 1001,
+ "NumberOfIssues": 1,
+ "IssueValues": [
+  1001
+ ],
+ "Opposition": 0.7071,
+ "BalanceScore": 0.0,
+ "ConflictLevel": 1.0,
+ "BalanceValue_A": 0.5,
+ "BalanceValue_B": 0.5,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.25,
+ "KalaiSocialWelfare": 1.0,
+ "Nash_A": 0.5,
+ "Nash_B": 0.5,
+ "Kalai_A": 0.5,
+ "Kalai_B": 0.5,
+ "NashBid": "{'Pie': 'a500'}",
+ "KalaiBid": "{'Pie': 'a500'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.0,
+ "MaxUtility": 1.0,
+ "Description": "Source: Genius (Lin et al., Computational Intelligence 2014) template pie: dividing a pie into 1001 shares, the Rubinstein (1982) bargaining problem, profiles pie_A.xml (A) and pie_B.xml (B). No reservation value in the original; no reservation bid."
+}

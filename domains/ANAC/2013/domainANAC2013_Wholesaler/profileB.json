@@ -1,0 +1,71 @@
+{
+ "reservationBid": {
+  "Bread type": "Baguette",
+  "Fruit": "Cherries",
+  "Snacks": "Potato Chips",
+  "Spreads": "Cheese",
+  "Vegetables": "Broccoli",
+  "Drinks": "Energy Drinks",
+  "Meat": "Steak"
+ },
+ "issueWeights": {
+  "Bread type": 0.05,
+  "Fruit": 0.3,
+  "Snacks": 0.1,
+  "Spreads": 0.15,
+  "Vegetables": 0.25,
+  "Drinks": 0.1,
+  "Meat": 0.05
+ },
+ "issues": {
+  "Bread type": {
+   "Baguette": 1.0,
+   "Crackers": 0.2,
+   "Croissants": 0.4
+  },
+  "Fruit": {
+   "Apples": 1.0,
+   "Bananas": 0.3,
+   "Cherries": 0.3,
+   "Grapes": 0.5,
+   "Pears": 0.1,
+   "Oranges": 0.4,
+   "Melons": 0.4
+  },
+  "Snacks": {
+   "Chocolate bars": 1.0,
+   "Doughnuts": 0.5,
+   "Popcorn": 0.1,
+   "Potato Chips": 0.6,
+   "Candy": 0.3
+  },
+  "Spreads": {
+   "Cheese": 0.5,
+   "Jam": 1.0,
+   "Peanut butter": 0.2,
+   "Chocolate": 0.3,
+   "Ham": 0.5,
+   "Salami": 0.4
+  },
+  "Vegetables": {
+   "Beans": 1.0,
+   "Broccoli": 0.3,
+   "Leek": 0.5,
+   "Potatoes": 0.2,
+   "Spinach": 0.1
+  },
+  "Drinks": {
+   "Energy Drinks": 1.0,
+   "Tea": 0.5,
+   "Coffee": 0.2,
+   "Juice": 0.1,
+   "Coca Cola": 0.6,
+   "Beer": 0.7
+  },
+  "Meat": {
+   "Chicken": 0.5556,
+   "Sausages": 0.2222,
+   "Steak": 1.0
+  }
+ }
+}

@@ -3,7 +3,7 @@ from typing import List, TypeVar, Union, Optional
 import nenv
 from nenv.Preference import Preference
 from nenv.Bid import Bid
-from nenv.Action import Action, Accept
+from nenv.Action import Action, Accept, Offer
 from nenv.OpponentModel import AbstractOpponentModel
 from abc import abstractmethod, ABC
 
@@ -32,13 +32,24 @@ class AbstractAgent(ABC):
                 - **act**: This method determines the action that the agent takes. It should include the *bidding strategy* and *acceptance strategy*.
                 - **terminate**: This method is called at the end of the negotiation session.
 
+        **Learning**:
+            If *learning* is enabled in the tournament configuration (i.e., repeated negotiation), the agent gets the
+            name of its opponent in **initiate** and **terminate**, and its own storage directory (*storage_dir*,
+            i.e., *agent_storage/<tournament name>/<agent name>/*) to keep its data between the sessions (e.g., the
+            learned behavior of each opponent). Otherwise, the opponent name and *storage_dir* are None. The storage of
+            the tournament is deleted when the tournament starts, but it is kept when the tournament continues.
+
+            **Note**: The agent is created again for each session, so only the files in *storage_dir* are kept between
+            the sessions. The same directory is shared by the sessions of the agent (incl. both sides of a
+            self-negotiation).
+
         .. [BOAComponents] Tim Baarslag, Koen Hindriks, Mark Hendrikx, Alexander Dirkzwager, and Catholijn Jonker. 2014. Decoupling Negotiating Agents to Explore the Space of Negotiation Strategies. Springer Japan, Tokyo, 61–83. <https://doi.org/10.1007/978-4-431-54758-7_4>
     """
     preference: Preference                      #: Provided preferences for the agent
     last_received_bids: List[Bid]               #: The history of received bids from the opponent
     estimators: List[AbstractOpponentModel]     #: The list of Provided Opponent Model by the tournament settings
     session_time: int                           #: The maximum time (in terms of seconds) of the current session
-    deadline_round: Optional[int] = None        #: Round limit supplied by SessionManager, if available
+    storage_dir: Optional[str]                  #: Directory to keep the data between the sessions, None without learning
 
     def __init__(self, preference: Preference, session_time: int, estimators: List[AbstractOpponentModel]):
         """
@@ -53,6 +64,7 @@ class AbstractAgent(ABC):
         self.last_received_bids = []
         self.estimators = estimators
         self.session_time = session_time
+        self.storage_dir = None  # Set by the session manager if learning is enabled
 
     @property
     @abstractmethod
@@ -70,7 +82,7 @@ class AbstractAgent(ABC):
             This method is called before the negotiation session starts.
             You should initiate your agent in this method. Do not use constructor.
 
-            :param opponent_name: Opponent name if learning is available, otherwise None
+            :param opponent_name: Opponent name if learning is enabled, otherwise None
             :return: Nothing
         """
         pass
@@ -112,9 +124,9 @@ class AbstractAgent(ABC):
         """
             This method is called by the negotiation session object to get the decision of the agent. The decision must
             be an Action object. The decision can be making offer or accepting the opponent's offer:\n
-            - **Making offer**: You should return an **Offer** object such as: *nenv.Offer(bid)*
+            - **Making offer**: You should return an **Offer** object such as: *self.make_offer(bid)*, which never
+              offers a bid below the reservation value (or *nenv.Offer(bid)*)
             - **Accepting offer**: You should return an **Accept** object such as *nevn.Accept(bid)*, or in a simpler manner: *self.accept_action*
-            - **Ending without agreement**: Return *nenv.EndNegotiation(reason)*. Both parties receive their reservation utility.
 
             *Note* Do not forget to check whether the agent can accept the offer. Therefore, you can use **can_accept**
             method to check. Otherwise, your agent will be failed and penalized.
@@ -122,24 +134,25 @@ class AbstractAgent(ABC):
             :Example:
                 This example belongs to time-based linear bidding strategy and AC_Next acceptance strategy.
 
-                >>> target_utility = max(self.preference.reservation_value, t)  # Do not offer a bid with the utility lower than reservation value
-                >>> bid = self.preference.get_bid_at(target_utility)    # Select the closest bid to the target utility
-                >>> if self.can_accept() and bid <= self.last_received_bids[-1]:    # AC_Next acceptance strategy
+                >>> bid = self.preference.get_bid_at(1. - t)    # Select the closest bid to the target utility
+                >>> offer = self.make_offer(bid)    # The reservation bid instead of a bid below the reservation value
+                >>> if self.can_accept() and self.last_received_bids[-1] >= offer.bid:    # AC_Next acceptance strategy
                 >>>     return self.accept_action   # Accept the opponent's offer
                 >>>
-                >>> return nenv.Offer(bid)  # Make an offer
+                >>> return offer  # Make an offer
 
             :param t: Current negotiation time
             :return: The decision of the agent as an Action object.
         """
         pass
 
-    def terminate(self, is_accept: bool, opponent_name: str, t: float):
+    def terminate(self, is_accepted: bool, opponent_name: Optional[str], t: float):
         """
-            This method is called when the negotiation session end.
+            This method is called when the negotiation session end. If learning is enabled, save what the agent learned
+            into *storage_dir* in this method.
 
-            :param is_accept: Whether the negotiation is end with an acceptance, or not
-            :param opponent_name: The name of the opponent agent.
+            :param is_accepted: Whether the negotiation ends with an agreement, or not
+            :param opponent_name: Opponent name if learning is enabled, otherwise None
             :param t: Current negotiation time
             :return: Nothing
         """
@@ -162,6 +175,22 @@ class AbstractAgent(ABC):
             :return: Accept object to accept the opponent's offer.
         """
         return Accept(self.last_received_bids[-1])
+
+    def make_offer(self, bid: Bid) -> Offer:
+        """
+            This method creates an Offer object for the given bid. It offers the reservation bid instead when the
+            utility of the bid is lower than the reservation value, so that the agent never offers a bid worse than
+            the outcome without an agreement. Without a reservation bid, the given bid is offered.
+
+            :param bid: The bid to offer
+            :return: Offer object of the bid, or of the reservation bid
+        """
+        reservation_bid = self.preference.reservation_bid
+
+        if reservation_bid is not None and self.preference.get_utility(bid) < reservation_bid.utility:
+            bid = reservation_bid
+
+        return Offer(bid)
 
 
 AgentClass = TypeVar('AgentClass', bound=AbstractAgent.__class__)

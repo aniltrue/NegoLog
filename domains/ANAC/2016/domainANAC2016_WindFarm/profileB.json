@@ -1,0 +1,56 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Number of Wind Turbines": 0.2457,
+  "Price Per Wind Turbine": 0.3637,
+  "Sound": 0.0421,
+  "Spacing": 0.0872,
+  "Size Of Wind Turbines": 0.0872,
+  "Onshore or Offshore": 0.0871,
+  "Material": 0.087
+ },
+ "issues": {
+  "Number of Wind Turbines": {
+   "less than or equal to 20": 0.0,
+   "larger than 20, less than or equal to 40": 0.5,
+   "larger than 40, less than or equal to 60": 0.5,
+   "larger than 60, less than or equal to 80": 0.5,
+   "larger than 80, less than or equal to 100": 1.0,
+   "larger than 100, less than or equal to 120": 1.0,
+   "larger than 120, less than or equal to 140": 1.0,
+   "larger than 140": 0.0
+  },
+  "Price Per Wind Turbine": {
+   "very expensive": 0.0,
+   "expensive": 0.0,
+   "fair": 0.2,
+   "cheap": 0.6,
+   "very cheap": 1.0
+  },
+  "Sound": {
+   "loud and noisy": 1.0,
+   "low but noisy": 1.0,
+   "nearly slient": 1.0
+  },
+  "Spacing": {
+   "as close as possible": 1.0,
+   "fairly close": 0.5,
+   "far to each other": 0.0
+  },
+  "Size Of Wind Turbines": {
+   "largest in the world": 0.3333,
+   "larger than most of wind turbines around the world": 0.6667,
+   "average size of wind turbines around the world": 1.0,
+   "smaller than most of wind turbines around the world": 0.6667,
+   "smallest in the world": 0.3333
+  },
+  "Onshore or Offshore": {
+   "onshore": 0.5,
+   "offshore": 1.0
+  },
+  "Material": {
+   "glass fiber": 1.0,
+   "carbon fiber": 0.5
+  }
+ }
+}

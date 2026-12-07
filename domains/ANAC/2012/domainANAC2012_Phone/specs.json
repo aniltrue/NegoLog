@@ -1,0 +1,38 @@
+{
+ "Name": "DomainANAC2012_Phone",
+ "NumberOfBids": 1600,
+ "NumberOfIssues": 5,
+ "IssueValues": [
+  4,
+  5,
+  4,
+  4,
+  5
+ ],
+ "Opposition": 0.1906,
+ "BalanceScore": -0.0066,
+ "ConflictLevel": 0.4551,
+ "BalanceValue_A": 0.84,
+ "BalanceValue_B": 0.8964,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.753,
+ "KalaiSocialWelfare": 1.7364,
+ "Nash_A": 0.84,
+ "Nash_B": 0.8964,
+ "Kalai_A": 0.84,
+ "Kalai_B": 0.8964,
+ "NashBid": "{'Brand': 'HP', 'Color': 'Red', 'Operating System': 'Android', 'Memory': '1G', 'Screen Resolution': '1280*1280'}",
+ "KalaiBid": "{'Brand': 'HP', 'Color': 'Red', 'Operating System': 'Android', 'Memory': '1G', 'Screen Resolution': '1280*1280'}",
+ "ReservationBid": {
+  "Brand": "HP",
+  "Color": "Grey",
+  "Operating System": "Windows Mobile",
+  "Memory": "1G",
+  "Screen Resolution": "480*800"
+ },
+ "ReservationValueProfileA": 0.495,
+ "ReservationValueProfileB": 0.4968,
+ "MinUtility": 0.1,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2012 (Genius template anac/y2012/Phone), profiles Phone-A-prof1.xml (A) and Phone-A-prof2.xml (B). Original reservation values 0.5 (A) / 0.5 (B): the reservation bid is the common bid closest to them (utilities 0.50 / 0.50)."
+}

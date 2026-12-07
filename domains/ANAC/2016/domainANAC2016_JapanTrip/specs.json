@@ -1,0 +1,36 @@
+{
+ "Name": "DomainANAC2016_JapanTrip",
+ "NumberOfBids": 240,
+ "NumberOfIssues": 4,
+ "IssueValues": [
+  5,
+  4,
+  4,
+  3
+ ],
+ "Opposition": 0.1424,
+ "BalanceScore": -0.1494,
+ "ConflictLevel": 0.429,
+ "BalanceValue_A": 0.9545,
+ "BalanceValue_B": 0.865,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.8257,
+ "KalaiSocialWelfare": 1.8196,
+ "Nash_A": 0.9545,
+ "Nash_B": 0.865,
+ "Kalai_A": 0.9545,
+ "Kalai_B": 0.865,
+ "NashBid": "{'Place': 'Tokyo', 'Budget': '1500', 'Days': '3', 'Purpose': 'Activity'}",
+ "KalaiBid": "{'Place': 'Tokyo', 'Budget': '1500', 'Days': '3', 'Purpose': 'Activity'}",
+ "ReservationBid": {
+  "Place": "Tokyo",
+  "Budget": "1500",
+  "Days": "3",
+  "Purpose": "Activity"
+ },
+ "ReservationValueProfileA": 0.9545,
+ "ReservationValueProfileB": 0.865,
+ "MinUtility": 0.2591,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2016 (Genius template ANAC2016/SYAgent); a multilateral (3-party) domain, NegoLog uses the first two profiles, profiles JapanTrip_util1.xml (A) and JapanTrip_util2.xml (B). Original reservation values 0.9 (A) / 0.9 (B): the reservation bid is the common bid closest to them (utilities 0.95 / 0.87). The discount factors 0.9 / 0.9 are not modelled (no discount in NegoLog)."
+}

@@ -1,5 +1,6 @@
-from nenv.logger.AbstractLogger import AbstractLogger, ExcelLog
-from typing import Union
+from nenv.logger.AbstractLogger import AbstractLogger, LogTable
+from nenv.logger.BidSpaceLogger import BidSpaceLogger
+from typing import Union, FrozenSet, Type
 import os
 from nenv.utils.tournament_graphs import draw_heatmap
 from typing import List
@@ -9,17 +10,23 @@ import pandas as pd
 
 class FinalGraphsLogger(AbstractLogger):
     """
-        FinalGraphsLogger draw plots and Confusion Matrix for the evaluation of the Agent performance at the end of the
-        negotiation.
+        FinalGraphsLogger draws the heatmaps of the agents' performance against each other at the end of the
+        tournament.
+
+        **Note**: It requires *BidSpaceLogger* for the Nash distances.
     """
     domain_sep: int
+
+    @staticmethod
+    def dependencies() -> FrozenSet[Type[AbstractLogger]]:
+        return frozenset({BidSpaceLogger})
 
     def __init__(self, log_dir: str, domain_sep: int = 15):
         super().__init__(log_dir)
 
         self.domain_sep = domain_sep
 
-    def on_tournament_end(self, tournament_logs: ExcelLog, agent_names: List[str], domain_names: List[str],
+    def on_tournament_end(self, tournament_logs: LogTable, agent_names: List[str], domain_names: List[str],
                           estimator_names: List[str]):
         tournament_results = tournament_logs.to_data_frame("TournamentResults")
 
@@ -36,7 +43,7 @@ class FinalGraphsLogger(AbstractLogger):
             self.draw_domain_based(tournament_results, agent_names, idx, self.get_path("tournament_graphs/"),
                                    f"({i}_{end})" if len(domain_names) > self.domain_sep else "")
 
-    def draw_opponent_based(self, tournament_results: pd.DataFrame, agent_names: list, directory: str):
+    def draw_opponent_based(self, tournament_results: pd.DataFrame, agent_names: List[str], directory: str):
         data_utility = [[None for j in range(len(agent_names))] for i in range(len(agent_names))]
         data_opp_utility = [[None for j in range(len(agent_names))] for i in range(len(agent_names))]
         data_product_score = [[None for j in range(len(agent_names))] for i in range(len(agent_names))]
@@ -80,12 +87,12 @@ class FinalGraphsLogger(AbstractLogger):
 
                 rows_acceptance = tournament_results.loc[(tournament_results["AgentA"] == agent_name_a) &
                                                          (tournament_results["AgentB"] == agent_name_b) &
-                                                         (tournament_results["Result"] == "Acceptance"),
+                                                         (tournament_results["Result"] == "Agreement"),
                 "Time"].to_list()
 
                 rows_acceptance.extend(tournament_results.loc[(tournament_results["AgentA"] == agent_name_b) &
                                                               (tournament_results["AgentB"] == agent_name_a) &
-                                                              (tournament_results["Result"] == "Acceptance"),
+                                                              (tournament_results["Result"] == "Agreement"),
                 "Time"].to_list())
 
                 if len(rows_utility) == 0:
@@ -103,7 +110,8 @@ class FinalGraphsLogger(AbstractLogger):
 
                     data_nash_distances[i][j] = np.mean(row_nash_distances)
 
-                    data_time[i][j] = np.mean(rows_acceptance)
+                    # Without any acceptance, the acceptance time is missing
+                    data_time[i][j] = np.mean(rows_acceptance) if rows_acceptance else None
 
                     data_acceptance_rate[i][j] = len(rows_acceptance) / len(rows_utility)
 
@@ -143,7 +151,7 @@ class FinalGraphsLogger(AbstractLogger):
         draw_heatmap(sorted_map, sorted_agent_names, sorted_agent_names,
                      os.path.join(directory, "opponent_based_agreement_rate"), "Opponent", "Agent", fmt=".0%")
 
-    def draw_domain_based(self, tournament_results: pd.DataFrame, agent_names: list, domain_names: list, directory: str,
+    def draw_domain_based(self, tournament_results: pd.DataFrame, agent_names: List[str], domain_names: List[str], directory: str,
                           domain_set: str = ""):
         data_utility = [[None for j in range(len(domain_names))] for i in range(len(agent_names))]
         data_opp_utility = [[None for j in range(len(domain_names))] for i in range(len(agent_names))]
@@ -206,19 +214,19 @@ class FinalGraphsLogger(AbstractLogger):
                 rows_acceptance = tournament_results.loc[(tournament_results["AgentA"] == agent_name) &
                                                          (tournament_results["AgentB"] != agent_name) &
                                                          (tournament_results["DomainName"] == domain_name) &
-                                                         (tournament_results["Result"] == "Acceptance"),
+                                                         (tournament_results["Result"] == "Agreement"),
                 "Time"].to_list()
 
                 rows_acceptance.extend(tournament_results.loc[(tournament_results["AgentB"] == agent_name) &
                                                               (tournament_results["AgentA"] != agent_name) &
                                                               (tournament_results["DomainName"] == domain_name) &
-                                                              (tournament_results["Result"] == "Acceptance"),
+                                                              (tournament_results["Result"] == "Agreement"),
                 "Time"].to_list())
 
                 rows_acceptance.extend(tournament_results.loc[(tournament_results["AgentB"] == agent_name) &
                                                               (tournament_results["AgentA"] == agent_name) &
                                                               (tournament_results["DomainName"] == domain_name) &
-                                                              (tournament_results["Result"] == "Acceptance"),
+                                                              (tournament_results["Result"] == "Agreement"),
                 "Time"].to_list())
 
                 if len(rows_utility) == 0:
@@ -289,7 +297,15 @@ def sort_y_axis(labels_y: List[str], labels_x: List[str], map_values: List[List[
         :param descending: Whether the order is descending or not
         :return: Sorted list of y-axis labels and map
     """
-    means = np.array([np.mean([map_values[i][j] for j in range(len(labels_x)) if map_values[i][j] is not None]) for i in range(len(labels_y))])
+    # The rows without any value are placed at the end
+    missing = -np.inf if descending else np.inf
+    means = []
+
+    for i in range(len(labels_y)):
+        values = [map_values[i][j] for j in range(len(labels_x))
+                  if map_values[i][j] is not None and not np.isnan(map_values[i][j])]
+
+        means.append(np.mean(values) if values else missing)
 
     indices = list(range(len(labels_y)))
 

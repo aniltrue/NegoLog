@@ -1,0 +1,42 @@
+{
+ "Name": "DomainL_OppHigh_BalMed_1_RvA",
+ "NumberOfBids": 19200,
+ "NumberOfIssues": 7,
+ "IssueValues": [
+  4,
+  4,
+  5,
+  4,
+  5,
+  3,
+  4
+ ],
+ "Opposition": 0.4554,
+ "BalanceScore": 0.1554,
+ "ConflictLevel": 0.5254,
+ "BalanceValue_A": 0.7743,
+ "BalanceValue_B": 0.5679,
+ "BalanceSimilarity": 0.1057,
+ "Product Score": 0.4597,
+ "KalaiSocialWelfare": 1.3561,
+ "Nash_A": 0.6825,
+ "Nash_B": 0.6735,
+ "Kalai_A": 0.6825,
+ "Kalai_B": 0.6735,
+ "NashBid": "{'IssueA': 'ValueB', 'IssueB': 'ValueA', 'IssueC': 'ValueB', 'IssueD': 'ValueC', 'IssueE': 'ValueE', 'IssueF': 'ValueA', 'IssueG': 'ValueD'}",
+ "KalaiBid": "{'IssueA': 'ValueB', 'IssueB': 'ValueA', 'IssueC': 'ValueB', 'IssueD': 'ValueC', 'IssueE': 'ValueE', 'IssueF': 'ValueA', 'IssueG': 'ValueD'}",
+ "ReservationBid": {
+  "IssueA": "ValueC",
+  "IssueB": "ValueA",
+  "IssueC": "ValueA",
+  "IssueD": "ValueB",
+  "IssueE": "ValueA",
+  "IssueF": "ValueC",
+  "IssueG": "ValueC"
+ },
+ "ReservationValueProfileA": 0.4976,
+ "ReservationValueProfileB": 0.2012,
+ "MinUtility": 0.054,
+ "MaxUtility": 0.9,
+ "Description": "Noise (variance 0.1); large size (10001-30000 bids); high opposition (0.4-0.6); medium balance (abs. balance score 0.1-0.2); reservation favours A (target A 0.50, B 0.20), same profiles as L_OppHigh_BalMed_1; sample 1, seed 82000."
+}

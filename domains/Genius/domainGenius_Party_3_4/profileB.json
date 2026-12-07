@@ -1,0 +1,48 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Food": 0.1905,
+  "Drinks": 0.2381,
+  "Location": 0.0952,
+  "Invitations": 0.0476,
+  "Music": 0.2857,
+  "Cleanup": 0.1429
+ },
+ "issues": {
+  "Food": {
+   "Chips and Nuts": 1.0,
+   "Finger-Food": 0.75,
+   "Handmade Food": 0.5,
+   "Catering": 0.25
+  },
+  "Drinks": {
+   "Non-Alcoholic": 1.0,
+   "Beer Only": 0.75,
+   "Handmade Cocktails": 0.5,
+   "Catering": 0.25
+  },
+  "Location": {
+   "Party Tent": 0.5,
+   "Your Dorm": 0.75,
+   "Party Room": 1.0,
+   "Ballroom": 0.25
+  },
+  "Invitations": {
+   "Plain": 1.0,
+   "Photo": 0.5,
+   "Custom, Handmade": 0.75,
+   "Custom, Printed": 0.25
+  },
+  "Music": {
+   "MP3": 0.6667,
+   "DJ": 1.0,
+   "Band": 0.3333
+  },
+  "Cleanup": {
+   "Water and Soap": 0.25,
+   "Specialized Materials": 0.5,
+   "Special Equiment": 1.0,
+   "Hired Help": 0.75
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Accommodation": 0.3,
+  "Destination": 0.4,
+  "Duration": 0.1,
+  "Season": 0.2
+ },
+ "issues": {
+  "Accommodation": {
+   "Hotel": 0.5,
+   "House": 0.25,
+   "Boat": 1.0,
+   "Tent": 0.75
+  },
+  "Destination": {
+   "Venice": 0.5,
+   "Lisbon": 0.25,
+   "Sydney": 1.0,
+   "Miami": 0.75
+  },
+  "Duration": {
+   "3 Days": 0.5,
+   "1 Week": 0.25,
+   "2 Weeks": 1.0,
+   "3 Weeks": 0.75
+  },
+  "Season": {
+   "Winter": 0.5,
+   "Summer": 0.25,
+   "Spring": 1.0,
+   "Fall": 0.75
+  }
+ }
+}

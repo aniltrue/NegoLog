@@ -1,0 +1,25 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Laptop": 0.4452,
+  "Harddisk": 0.3781,
+  "External Monitor": 0.1767
+ },
+ "issues": {
+  "Laptop": {
+   "Dell": 0.4,
+   "Macintosh": 0.6667,
+   "HP": 1.0
+  },
+  "Harddisk": {
+   "60 Gb": 1.0,
+   "80 Gb": 0.6667,
+   "120 Gb": 0.3
+  },
+  "External Monitor": {
+   "19'' LCD": 1.0,
+   "20'' LCD": 0.3333,
+   "23'' LCD": 0.6667
+  }
+ }
+}

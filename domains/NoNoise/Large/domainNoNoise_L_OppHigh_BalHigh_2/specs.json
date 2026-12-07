@@ -1,0 +1,31 @@
+{
+ "Name": "DomainNoNoise_L_OppHigh_BalHigh_2",
+ "NumberOfBids": 10648,
+ "NumberOfIssues": 4,
+ "IssueValues": [
+  11,
+  11,
+  8,
+  11
+ ],
+ "Opposition": 0.5061,
+ "BalanceScore": -0.2408,
+ "ConflictLevel": 0.85,
+ "BalanceValue_A": 0.5569,
+ "BalanceValue_B": 0.7616,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.4241,
+ "KalaiSocialWelfare": 1.2843,
+ "Nash_A": 0.5569,
+ "Nash_B": 0.7616,
+ "Kalai_A": 0.6424,
+ "Kalai_B": 0.642,
+ "NashBid": "{'IssueA': 'ValueA', 'IssueB': 'ValueC', 'IssueC': 'ValueD', 'IssueD': 'ValueJ'}",
+ "KalaiBid": "{'IssueA': 'ValueJ', 'IssueB': 'ValueC', 'IssueC': 'ValueD', 'IssueD': 'ValueJ'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.0,
+ "MaxUtility": 1.0,
+ "Description": "No noise; large size (10001-30000 bids); high opposition (0.4-0.6); high balance (abs. balance score >= 0.2); no reservation; sample 2, seed 35001."
+}

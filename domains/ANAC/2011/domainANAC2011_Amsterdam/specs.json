@@ -1,0 +1,33 @@
+{
+ "Name": "DomainANAC2011_Amsterdam",
+ "NumberOfBids": 3024,
+ "NumberOfIssues": 6,
+ "IssueValues": [
+  4,
+  3,
+  7,
+  3,
+  3,
+  4
+ ],
+ "Opposition": 0.2229,
+ "BalanceScore": -0.034,
+ "ConflictLevel": 0.6462,
+ "BalanceValue_A": 0.83,
+ "BalanceValue_B": 0.8558,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.7103,
+ "KalaiSocialWelfare": 1.6858,
+ "Nash_A": 0.83,
+ "Nash_B": 0.8558,
+ "Kalai_A": 0.83,
+ "Kalai_B": 0.8558,
+ "NashBid": "{'Venue': 'Shopping', 'Time of arrival': 'Afternoon', 'Day of the week': 'Sunday', 'Duration': 'One week', 'Transportation': 'Public transport', 'Souvenirs': 'Tulips'}",
+ "KalaiBid": "{'Venue': 'Shopping', 'Time of arrival': 'Afternoon', 'Day of the week': 'Sunday', 'Duration': 'One week', 'Transportation': 'Public transport', 'Souvenirs': 'Tulips'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.2625,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2011 (Genius template anac/y2011/Amsterdam), profiles Amsterdam_party1.xml (A) and Amsterdam_party2.xml (B). The same profiles are also used in ANAC 2012 Amsterdam. No reservation value in the original; no reservation bid."
+}

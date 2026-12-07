@@ -8,9 +8,9 @@ from nenv import Action, Bid
 class MICROAgent(nenv.AbstractAgent):
     """
         **MiCRO agent by Dave de Jonge**:
-            MICRO Agent concedes only when the opponent concedes. [deJonge2022]_
+            MiCRO Agent concedes only when the opponent concedes. [deJonge2022]_
 
-        ANAC 2022 individual utility category runner-up.
+        ANAC 2023 (ANL) individual utility runner-up.
 
         .. [deJonge2022] Dave de Jonge. An analysis of the linear bilateral ANAC domains using the MiCRO benchmark strategy. In Luc De Raedt, editor, Proceedings of the Thirty-First International Joint Conference on Artificial Intelligence, IJCAI 2022, Vienna, Austria, 23-29 July 2022, pages 223–229. ijcai.org, 2022.
     """
@@ -46,11 +46,11 @@ class MICROAgent(nenv.AbstractAgent):
         self.my_last_bid = self.preference.bids[self.index - 1]
 
         # AC_Next strategy to decide accepting or not
-        if self.my_last_bid.utility <= self.last_received_bids[-1] >= self.preference.reservation_value:
+        if self.can_accept() and self.my_last_bid.utility <= self.last_received_bids[-1] >= self.preference.reservation_value:
             return self.accept_action
 
         # If the opponent conceded
-        if ready_to_concede and self.my_last_bid.utility > self.preference.reservation_value:
+        if ready_to_concede and self.my_last_bid.utility > self.preference.reservation_value and self.index < len(self.preference.bids):
             # Increase the number of unique proposals made by me
             self.index += self.increase
 

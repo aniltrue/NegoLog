@@ -1,0 +1,44 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "yard_size": 0.046,
+  "windows": 0.099,
+  "architecture_style": 0.0523,
+  "mortgage_needed": 0.3462,
+  "construction_time": 0.0532,
+  "internet_connection": 0.4033
+ },
+ "issues": {
+  "yard_size": {
+   "large": 1.0,
+   "medium": 0.75,
+   "small": 0.5,
+   "none": 0.0
+  },
+  "windows": {
+   "single glazing": 0.8,
+   "double glazing": 1.0
+  },
+  "architecture_style": {
+   "modern": 1.0,
+   "common": 0.8,
+   "old_fashioned": 0.3
+  },
+  "mortgage_needed": {
+   "small": 1.0,
+   "medium": 0.3,
+   "large": 0.0
+  },
+  "construction_time": {
+   "short": 1.0,
+   "medium": 0.8,
+   "long": 0.4
+  },
+  "internet_connection": {
+   "satellite": 0.1,
+   "phone_line": 0.2,
+   "cable": 0.6,
+   "fiberglass": 1.0
+  }
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "reservationBid": {
+  "Maker": "Apple",
+  "Screen Size": "2.4",
+  "Color": "Red",
+  "Carrier": "AT & T Mobility",
+  "OS": "iOS",
+  " Accessory": "Good Battery"
+ },
+ "issueWeights": {
+  "Maker": 0.0593,
+  "Screen Size": 0.067,
+  "Color": 0.2977,
+  "Carrier": 0.2315,
+  "OS": 0.1563,
+  " Accessory": 0.1882
+ },
+ "issues": {
+  "Maker": {
+   "Apple": 1.0,
+   "Samson": 0.14,
+   "Sony": 0.6,
+   "Black Berry": 0.2,
+   "Nokia": 0.04,
+   "HTC": 0.0
+  },
+  "Screen Size": {
+   "2.4": 0.0952,
+   "2.8": 1.0,
+   "3.0": 0.381,
+   "3.2": 0.0317,
+   "3.6": 0.1905
+  },
+  "Color": {
+   "Black": 1.0,
+   "White": 0.5,
+   "Red": 0.04,
+   "Blue": 0.8,
+   "Silver": 0.2
+  },
+  "Carrier": {
+   "Verizon Wireless": 0.3125,
+   "AT & T Mobility": 1.0,
+   "Sprint Nextel": 0.125,
+   "T-Mobile USA": 0.625
+  },
+  "OS": {
+   "Android": 0.2,
+   "iOS": 1.0,
+   "Windows Mobile": 0.1,
+   "Black Berry": 0.3
+  },
+  " Accessory": {
+   "Camera": 1.0,
+   "Blue tooth": 0.4286,
+   "Water Proof": 0.5714,
+   "Infrared communication": 0.1429,
+   "Good Battery": 0.7143
+  }
+ }
+}

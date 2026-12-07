@@ -1,30 +1,33 @@
-from nenv.logger.AbstractLogger import AbstractLogger, Bid, SessionLogs, Session, LogRow
-from typing import Union
+from nenv.logger.AbstractLogger import AbstractLogger, Bid, Session, LogRow
 from nenv.utils.Move import *
 import pandas as pd
+from typing import Any, Dict
 
 
 class MoveAnalyzeLogger(AbstractLogger):
     """
-        MoveAnalyzeLogger logs some move analysis at the end of each negotiation session. These analysis are listed
-        below. These analysis are applied for each agent.
+        MoveAnalyzeLogger analyzes the moves of each agent at the end of each negotiation session: Behavior
+        Sensitivity, Awareness and Move Correlation.
+
+        These analyses are listed below:
 
         - Behavior Sensitivity
         - Awareness
         - Move Correlation
     """
-    def on_offer(self, agent: str, offer: Bid, time: float, session: Union[Session, SessionLogs]) -> LogRow:
+    def on_offer(self, agent: str, offer: Bid, time: float, session: Session) -> LogRow:
         return {"Session": {"Move": self._get_move(session, agent)}}
 
-    def on_session_end(self, final_row: LogRow, session: Union[Session, SessionLogs]) -> LogRow:
+    def on_session_end(self, final_row: LogRow, session: Session) -> LogRow:
         row = {}
 
-        if not any(item.get("Action") == "Offer"
-                   for item in session.session_log.log_rows["Session"]):
+        session_log = session.session_log.to_data_frame("Session").reindex(columns=["Who", "Action", "Move"])
+
+        if not session_log["Action"].eq("Offer").any():
             return {"MoveAnalyze": {}}
 
-        movement_analyse_a = self.analyze_moves("A", session)
-        movement_analyse_b = self.analyze_moves("B", session)
+        movement_analyse_a = self.analyze_moves("A", session_log)
+        movement_analyse_b = self.analyze_moves("B", session_log)
 
         for key, value in movement_analyse_a.items():
             row["%sA" % key] = value
@@ -34,11 +37,9 @@ class MoveAnalyzeLogger(AbstractLogger):
 
         return {"MoveAnalyze": row}
 
-    def analyze_moves(self, agent: str, session: Session) -> dict:
+    def analyze_moves(self, agent: str, session_log: pd.DataFrame) -> Dict[str, Any]:
         opponent = "A" if agent == "B" else "B"
 
-        session_log = pd.DataFrame(session.session_log.log_rows["Session"]).reindex(
-            columns=["Who", "Action", "Move"])
         # Terminal rows have no movement; a zero-offer end has no Move column.
         offers = session_log.loc[session_log["Action"].eq("Offer")
                                  & session_log["Move"].notna()

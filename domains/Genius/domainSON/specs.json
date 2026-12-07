@@ -1,0 +1,31 @@
+{
+ "Name": "DomainSON",
+ "NumberOfBids": 14641,
+ "NumberOfIssues": 4,
+ "IssueValues": [
+  11,
+  11,
+  11,
+  11
+ ],
+ "Opposition": 0.3111,
+ "BalanceScore": -0.0,
+ "ConflictLevel": 0.6386,
+ "BalanceValue_A": 0.815,
+ "BalanceValue_B": 0.765,
+ "BalanceSimilarity": 0.035,
+ "Product Score": 0.6375,
+ "KalaiSocialWelfare": 1.56,
+ "Nash_A": 0.85,
+ "Nash_B": 0.75,
+ "Kalai_A": 0.78,
+ "Kalai_B": 0.78,
+ "NashBid": "{'Price': '0.0', 'Quality': '1.0', 'Time': '1.0', 'Penalty': '0.0'}",
+ "KalaiBid": "{'Price': '0.0', 'Quality': '1.0', 'Time': '1.0', 'Penalty': '0.2'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.0,
+ "MaxUtility": 1.0,
+ "Description": "Source: service-oriented negotiation domain of Faratin, Sierra & Jennings (Robotics and Autonomous Systems 1998), Genius template SON, profiles son_buyer (A) and son_seller (B). The real-valued issues in [0, 1] are discretized into 11 levels (0.0, 0.1, ..., 1.0) with the original linear evaluators. No reservation bid."
+}

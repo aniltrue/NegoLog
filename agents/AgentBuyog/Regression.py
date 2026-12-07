@@ -41,6 +41,10 @@ class Regression:
         x = np.array(x, dtype=np.float32)
         y = np.array(y, dtype=np.float32)
         weights = np.array(weights, dtype=np.float32)
+
+        # The offer at t = 0 is the initial utility, and x^w2 * log(x) is undefined at x = 0
+        x, y, weights = x[x > 0], y[x > 0], weights[x > 0]
+
         weights /= np.sum(weights)
 
         # self.w1 = random.gauss(mu=0., sigma=0.01)
@@ -63,7 +67,7 @@ class Regression:
 
             self.__cost = float(cost)
 
-            grad_base = 2 * (y - y_pred) * weights
+            grad_base = -2 * (y - y_pred) * weights
 
             grad_w1 = np.sum(grad_base * self.__grad_w1(x))
             grad_w2 = np.sum(grad_base * self.__grad_w2(x))

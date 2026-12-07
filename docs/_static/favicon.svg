@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img" aria-labelledby="title">
+  <title id="title">NegoLog</title>
+  <style>
+    .a { stroke: #2563EB; } .b { stroke: #0D9488; } .c { fill: #334155; }
+    @media (prefers-color-scheme: dark) { .a { stroke: #60A5FA; } .b { stroke: #2DD4BF; } .c { fill: #FFFFFF; } }
+  </style>
+  <defs>
+    <mask id="node-cutouts" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="white"/>
+      <circle cx="21" cy="78" r="2.4" fill="black"/>
+      <circle cx="79" cy="22" r="2.4" fill="black"/>
+    </mask>
+  </defs>
+  <g mask="url(#node-cutouts)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path class="a" d="M21 78 V22 L39 40" stroke-width="10"/>
+    <path class="b" d="M79 22 V78 L61 60" stroke-width="10"/>
+    <path class="a" d="M42 42 Q54 37 58 48" stroke-width="4"/>
+    <path class="b" d="M58 58 Q46 63 42 52" stroke-width="4"/>
+  </g>
+  <circle class="c" cx="50" cy="50" r="2.8"/>
+</svg>

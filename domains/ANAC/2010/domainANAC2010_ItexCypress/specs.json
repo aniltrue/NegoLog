@@ -1,0 +1,31 @@
+{
+ "Name": "DomainANAC2010_ItexCypress",
+ "NumberOfBids": 180,
+ "NumberOfIssues": 4,
+ "IssueValues": [
+  5,
+  4,
+  3,
+  3
+ ],
+ "Opposition": 0.4315,
+ "BalanceScore": -0.0771,
+ "ConflictLevel": 0.6566,
+ "BalanceValue_A": 0.6257,
+ "BalanceValue_B": 0.7144,
+ "BalanceSimilarity": 0.0958,
+ "Product Score": 0.4837,
+ "KalaiSocialWelfare": 1.392,
+ "Nash_A": 0.7215,
+ "Nash_B": 0.6705,
+ "Kalai_A": 0.7215,
+ "Kalai_B": 0.6705,
+ "NashBid": "{'Price': '$3.47', 'Delivery': '45 days', 'Payment': '30 days after delivery', 'Returns': '5% spoilage allowed'}",
+ "KalaiBid": "{'Price': '$3.47', 'Delivery': '45 days', 'Payment': '30 days after delivery', 'Returns': '5% spoilage allowed'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.0381,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2010 (Genius template anac/y2010/ItexvsCypress), profiles ItexvsCypress_Itex.xml (A) and ItexvsCypress_Cypress.xml (B). The same profiles are also used in ANAC 2012 ItexvsCypress. No reservation value in the original; no reservation bid."
+}

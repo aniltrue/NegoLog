@@ -1,0 +1,28 @@
+{
+ "Name": "DomainANAC2011_NiceOrDie",
+ "NumberOfBids": 3,
+ "NumberOfIssues": 1,
+ "IssueValues": [
+  3
+ ],
+ "Opposition": 0.9914,
+ "BalanceScore": 0.0,
+ "ConflictLevel": 1.0,
+ "BalanceValue_A": 0.299,
+ "BalanceValue_B": 0.299,
+ "BalanceSimilarity": 0.701,
+ "Product Score": 0.16,
+ "KalaiSocialWelfare": 0.598,
+ "Nash_A": 1.0,
+ "Nash_B": 0.16,
+ "Kalai_A": 0.299,
+ "Kalai_B": 0.299,
+ "NashBid": "{'NiceOrDie': '100_16'}",
+ "KalaiBid": "{'NiceOrDie': '29_29'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.16,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2011 (Genius template anac/y2011/NiceOrDie), profiles NiceOrDie1.xml (A) and NiceOrDie2.xml (B). The same profiles are also used in ANAC 2012 NiceOrDie, ANAC 2013 NiceOrDie. No reservation value in the original; no reservation bid."
+}

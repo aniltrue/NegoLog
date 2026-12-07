@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img" aria-labelledby="title">
+  <title id="title">NegoLog V2 — Neural Orbit (dark)</title>
+  <defs>
+    <mask id="node-cutouts" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="white"/>
+      <circle cx="21" cy="78" r="2.4" fill="black"/>
+      <circle cx="79" cy="22" r="2.4" fill="black"/>
+    </mask>
+  </defs>
+  <g mask="url(#node-cutouts)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 78 V22 L39 40" stroke="#60A5FA" stroke-width="10"/>
+    <path d="M79 22 V78 L61 60" stroke="#2DD4BF" stroke-width="10"/>
+    <path d="M42 42 Q54 37 58 48" stroke="#60A5FA" stroke-width="4"/>
+    <path d="M58 58 Q46 63 42 52" stroke="#2DD4BF" stroke-width="4"/>
+  </g>
+  <circle cx="50" cy="50" r="2.8" fill="#FFFFFF"/>
+</svg>

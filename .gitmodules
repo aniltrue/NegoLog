@@ -1,0 +1,12 @@
+# Optional sources, not downloaded by default (update = none); download one with
+#   git submodule update --init --checkout frontend
+[submodule "frontend"]
+	path = frontend
+	url = https://github.com/aniltrue/NegoLog-frontend.git
+	branch = main
+	update = none
+[submodule "docs_src"]
+	path = docs_src
+	url = https://github.com/aniltrue/NegoLog-docs.git
+	branch = main
+	update = none

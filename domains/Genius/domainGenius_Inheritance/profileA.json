@@ -1,0 +1,49 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "house": 0.2,
+  "law_firm": 0.1,
+  "car": 0.1,
+  "sailboat": 0.1,
+  "land": 0.1,
+  "furniture": 0.2,
+  "garage": 0.2
+ },
+ "issues": {
+  "house": {
+   "Janet": 1.0,
+   "Marty": 0.0556,
+   "unspecified": 0.0556
+  },
+  "law_firm": {
+   "Janet": 1.0,
+   "Marty": 0.0417,
+   "unspecified": 0.0417
+  },
+  "car": {
+   "Janet": 1.0,
+   "Marty": 0.0714,
+   "unspecified": 0.0714
+  },
+  "sailboat": {
+   "Janet": 1.0,
+   "Marty": 0.0909,
+   "unspecified": 0.0909
+  },
+  "land": {
+   "Janet": 1.0,
+   "Marty": 0.0833,
+   "unspecified": 0.0833
+  },
+  "furniture": {
+   "Janet": 1.0,
+   "Marty": 0.0714,
+   "unspecified": 0.0714
+  },
+  "garage": {
+   "Janet": 1.0,
+   "Marty": 0.1429,
+   "unspecified": 0.1429
+  }
+ }
+}

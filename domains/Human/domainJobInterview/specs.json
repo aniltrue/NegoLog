@@ -1,0 +1,31 @@
+{
+ "Name": "DomainJobInterview",
+ "NumberOfBids": 9920,
+ "NumberOfIssues": 4,
+ "IssueValues": [
+  31,
+  5,
+  4,
+  16
+ ],
+ "Opposition": 0.3691,
+ "BalanceScore": -0.0118,
+ "ConflictLevel": 0.5336,
+ "BalanceValue_A": 0.7396,
+ "BalanceValue_B": 0.7384,
+ "BalanceSimilarity": 0.1091,
+ "Product Score": 0.5674,
+ "KalaiSocialWelfare": 1.4779,
+ "Nash_A": 0.6695,
+ "Nash_B": 0.8475,
+ "Kalai_A": 0.7396,
+ "Kalai_B": 0.7384,
+ "NashBid": "{'Salary': '20', 'Weekly holiday': '6', 'Workplace': 'Seoul', 'Company - Position': 'Apple - Designer'}",
+ "KalaiBid": "{'Salary': '24', 'Weekly holiday': '5', 'Workplace': 'Beijing', 'Company - Position': 'Apple - Designer'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.0,
+ "MaxUtility": 1.0,
+ "Description": "Source: job interview negotiation dataset of Yamaguchi, Iwasa & Fujita, \"Dialogue Act-based Breakdown Detection in Negotiation Dialogues\" (EACL 2021). Recruiter (A) and worker (B) negotiate on the salary (20 - 50), weekly holidays (2 - 6), workplace, company and position; each dialogue has random profiles, and those of dialogue 8aa6be8a-1d6e-11e9-8161-6c96cfdf0295 are used (the median opposition of the 2452 completed dialogues with an agreement). Since the position utility depends on the company, they are merged into one issue, which keeps the original utilities. The Employer-Job Candidate domain of Lin et al. (2008) is JobCandidate. No agreement gives 0 utility; no reservation bid."
+}

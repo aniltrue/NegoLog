@@ -9,16 +9,13 @@ from nenv import Bid
 class Atlas3Agent(nenv.AbstractAgent):
     """
     **Atlas3 agent by Akiyuki Mori**:
-        Atlas3 agent uses appropriate searching method based on relative utility for
-        linear utility spaces. Moreover, it applies replacement method based on frequency of opponent’s bidding history.
-        It decides concession value according to the concession function presented by us in Mori and Ito (A compromising
-        strategy based on expected utility of evolutionary stable strategy in bilateral closed bargaining problem, 2015,
-        [Mori2015]_). In Mori and Ito (A compromising strategy based on expected utility of evolutionary stable strategy
-        in bilateral closed bargaining problem, 2015, [Mori2015]_), an estimated expected utility is derived to estimate
-        an appropriate lower limits of concession function. However, Mori and Ito (A compromising strategy based on
-        expected utility of evolutionary stable strategy in bilateral closed bargaining problem, 2015, [Mori2015]_)
-        proposes a concession function for bilateral multi-issue closed bargaining games. Therefore, the concession
-        function is extended for multi-lateral multi-issue closed bargaining games. [Mori2017]_
+        Atlas3 agent searches bids based on relative utility for linear utility spaces, and replaces the issue values
+        based on the frequency of the opponent's bidding history. Its concession function has a lower limit derived
+        from the expected utility of an evolutionary stable strategy. [Mori2017]_
+
+        In [Mori2015]_, an estimated expected utility is derived to estimate an appropriate lower limit of the
+        concession function for bilateral multi-issue closed bargaining games. Atlas3 extends this concession function
+        for multi-lateral multi-issue closed bargaining games.
 
     ANAC 2015 individual utility & nash product category winner.
 
@@ -68,7 +65,7 @@ class Atlas3Agent(nenv.AbstractAgent):
             offered_bid_util = self.preference.get_utility(offeredBid)
 
         if self.CList_index >= len(CList):
-            if offered_bid_util >= self.rv:
+            if self.can_accept() and offered_bid_util >= self.rv:
                 return self.accept_action
 
             return self.OfferAction(t)
@@ -81,7 +78,7 @@ class Atlas3Agent(nenv.AbstractAgent):
             self.negotiatingInfo.updateMyBidHistory(CBid)
 
             return nenv.Offer(CBid)
-        elif offered_bid_util > self.rv:
+        elif self.can_accept() and offered_bid_util > self.rv:
             return self.accept_action
 
         return self.OfferAction(t)

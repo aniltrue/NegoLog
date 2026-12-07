@@ -1,0 +1,32 @@
+{
+ "Name": "DomainGenius_Thompson",
+ "NumberOfBids": 3125,
+ "NumberOfIssues": 5,
+ "IssueValues": [
+  5,
+  5,
+  5,
+  5,
+  5
+ ],
+ "Opposition": 0.3253,
+ "BalanceScore": 0.0,
+ "ConflictLevel": 0.6931,
+ "BalanceValue_A": 0.77,
+ "BalanceValue_B": 0.77,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.5929,
+ "KalaiSocialWelfare": 1.54,
+ "Nash_A": 0.77,
+ "Nash_B": 0.77,
+ "Kalai_A": 0.77,
+ "Kalai_B": 0.77,
+ "NashBid": "{'Signing bonus': '10%', 'Job assignment': 'Division E', 'Moving expense coverage': '100%', 'Insurance coverage': '0%', 'Salary': '$32,000'}",
+ "KalaiBid": "{'Signing bonus': '10%', 'Job assignment': 'Division E', 'Moving expense coverage': '100%', 'Insurance coverage': '0%', 'Salary': '$32,000'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.0,
+ "MaxUtility": 1.0,
+ "Description": "Source: Genius (Lin et al., Computational Intelligence 2014) template thompson (employee vs employer job offer), profiles thompson_employee_utilityspace.xml (A) and thompson_employer_utilityspace.xml (B). No reservation value in the original; no reservation bid."
+}

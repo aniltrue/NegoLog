@@ -1,8 +1,40 @@
 import math
-from typing import List, Union, Optional
+from typing import List, Union, Optional, Tuple
 import numpy as np
+from numba import njit
 from nenv.Preference import Preference
 from nenv.Bid import Bid
+
+
+TIE_DECIMALS: int = 10  #: Utilities are rounded to these decimal places to compare them in the domain metrics
+
+
+@njit(cache=True)
+def count_inversions(ranks: np.ndarray, size: int) -> int:
+    """
+        This method counts the pairs *i < j* with *ranks[i] > ranks[j]* via a Fenwick tree in :math:`O(n \\log n)`.
+
+        :param ranks: Ranks in *[1, size]*
+        :param size: Number of the distinct ranks
+        :return: Number of the inversions
+    """
+    tree = np.zeros(size + 1, dtype=np.int64)
+    inversions = 0
+
+    for i in range(len(ranks) - 1, -1, -1):  # The smaller ranks on the right of each element
+        k = ranks[i] - 1
+
+        while k > 0:
+            inversions += tree[k]
+            k -= k & -k
+
+        k = ranks[i]
+
+        while k <= size:
+            tree[k] += 1
+            k += k & -k
+
+    return inversions
 
 
 class BidPoint:
@@ -208,6 +240,17 @@ class BidSpace:
         self.__pareto = None
 
     @property
+    def vectorized_utilities(self) -> Tuple[np.ndarray, np.ndarray]:
+        """
+            Utility values of all bids (in the order of *prefA.bids*) for both agents via matrix multiplication.
+
+            :return: Utilities of AgentA, Utilities of AgentB
+        """
+        bids = self.prefA.vectorized_bids
+
+        return bids @ self.prefA.weight_vector, bids @ self.prefB.weight_vector
+
+    @property
     def bid_points(self):
         """
             The bid points of the bid space. It is initiated when the first call.
@@ -217,93 +260,90 @@ class BidSpace:
         if len(self.__bids) > 0:
             return self.__bids
 
-        for bid in self.prefA.bids:
-            self.__bids.append(
-                BidPoint(bid.copy_without_utility(), self.prefA.get_utility(bid), self.prefB.get_utility(bid)))
+        utilities_a, utilities_b = self.vectorized_utilities
 
-            if self.__nash_point is None or self.__kalai_point is None:
-                self.__nash_point = BidPoint(bid.copy_without_utility(), self.prefA.get_utility(bid),
-                                             self.prefB.get_utility(bid))
-                self.__kalai_point = BidPoint(bid.copy_without_utility(), self.prefA.get_utility(bid),
-                                              self.prefB.get_utility(bid))
-
-            if self.__nash_point.product_score < self.__bids[-1].product_score:
-                self.__nash_point = BidPoint(bid.copy_without_utility(), self.prefA.get_utility(bid),
-                                             self.prefB.get_utility(bid))
-            if self.__kalai_point.social_welfare < self.__bids[-1].social_welfare:
-                self.__kalai_point = BidPoint(bid.copy_without_utility(), self.prefA.get_utility(bid),
-                                              self.prefB.get_utility(bid))
+        self.__bids = [BidPoint(bid.copy_without_utility(), float(utilities_a[i]), float(utilities_b[i]))
+                       for i, bid in enumerate(self.prefA.bids)]
 
         return self.__bids
 
     @property
     def pareto(self) -> List[BidPoint]:
         """
-            The list of BidPoint on the Pareto-Frontier
+            The list of BidPoint on the Pareto-Frontier. A bid point is on the Pareto-Frontier if there is no other bid
+            point which is at least as good for both agents and better for at least one agent. The list is sorted by
+            the utilities of AgentA and AgentB in ascending order.
 
             :return: List of BidPoint on the Pareto-Frontier
         """
         if self.__pareto is not None:
             return self.__pareto
 
-        bids = self.bid_points
+        utilities_a, utilities_b = self.vectorized_utilities
 
-        pareto_indices = [True for _ in range(len(bids))]
+        # Sort by the utility of AgentA, then AgentB in descending order
+        order = np.lexsort((-utilities_b, -utilities_a))
+        sorted_a, sorted_b = utilities_a[order], utilities_b[order]
 
-        for i in range(len(bids)):
-            point_i = np.array([bids[i].utility_a, bids[i].utility_b])
+        # Bid points with the same utility of AgentA are in the same group
+        is_first = np.append(True, sorted_a[1:] != sorted_a[:-1])
+        group = np.cumsum(is_first) - 1
 
-            if not pareto_indices[i]:
-                continue
+        group_best_b = sorted_b[is_first]  # The highest utility of AgentB in each group
+        best_b = np.append(-math.inf, np.maximum.accumulate(group_best_b)[:-1])  # Among the previous groups
 
-            for j in range(i + 1, len(bids)):
-                if not pareto_indices[i]:
-                    break
+        is_pareto = (sorted_b == group_best_b[group]) & (sorted_b > best_b[group])
 
-                if not pareto_indices[j]:
-                    continue
+        # Ascending order of (AgentA, AgentB) utilities, so that the frontier can be drawn as a line. Ties keep the
+        # bid order since lexsort is stable.
+        indices = np.sort(order[is_pareto])
+        indices = indices[np.lexsort((utilities_b[indices], utilities_a[indices]))]
 
-                point_j = np.array([bids[j].utility_a, bids[j].utility_b])
+        self.__pareto = [BidPoint(self.prefA.bids[i].copy_without_utility(), float(utilities_a[i]),
+                                  float(utilities_b[i])) for i in indices]
 
-                if all(point_j >= point_i) and any(point_j > point_i):
-                    pareto_indices[i] = False
-
-                    break
-
-                if all(point_i >= point_j) and any(point_i > point_j):
-                    pareto_indices[j] = False
-
-        pareto_bids = []
-
-        for index in range(len(bids)):
-            if pareto_indices[index]:
-                pareto_bids.append(bids[index])
-
-        self.__pareto = pareto_bids
-
-        return pareto_bids
+        return self.__pareto
 
     @property
     def nash_point(self) -> BidPoint:
         """
-            The Bid Point which has the highest Nash Product
+            The Bid Point which has the highest Nash Product. If there are multiple such bid points, the closest one to
+            :math:`(1, 1)` is chosen, then the one with the higher utility of AgentA.
 
             :return: Nash point of the bid space as BidPoint
         """
-        if self.__nash_point is None:
-            _ = self.bid_points
+        if self.__nash_point is not None:
+            return self.__nash_point
+
+        utilities_a, utilities_b = self.vectorized_utilities
+
+        # The highest score, then the closest to (1, 1), then the higher utility of AgentA, then the first bid point
+        scores = utilities_a * utilities_b
+        candidates = np.flatnonzero(scores == scores.max())
+        distances = np.sqrt((1. - utilities_a[candidates]) ** 2 + (1. - utilities_b[candidates]) ** 2)
+        i = int(candidates[np.lexsort((candidates, -utilities_a[candidates], distances))[0]])
+
+        self.__nash_point = BidPoint(self.prefA.bids[i].copy_without_utility(), float(utilities_a[i]),
+                                     float(utilities_b[i]))
 
         return self.__nash_point
 
     @property
     def kalai_point(self) -> BidPoint:
         """
-            The Bid Point which has the highest Social Welfare
+            The Bid Point on the Pareto-Frontier which has the lowest asymmetry (i.e., :math:`|u_A - u_B|`), as in
+            Genius. If there are multiple such bid points, the closest one to :math:`(1, 1)` is chosen, then the one with
+            the higher utility of AgentA.
 
             :return: Kalai point of the bid space as BidPoint
         """
         if self.__kalai_point is None:
-            _ = self.bid_points
+            ideal_point = BidPoint(None, 1., 1.)
+
+            # The lowest asymmetry, then the closest to (1, 1), then the higher utility of AgentA, then the first one
+            self.__kalai_point = min(self.pareto, key=lambda bid_point: (abs(bid_point.utility_a - bid_point.utility_b),
+                                                                         bid_point - ideal_point,
+                                                                         -bid_point.utility_a))
 
         return self.__kalai_point
 
@@ -317,9 +357,9 @@ class BidSpace:
         return self.nash_point.product_score
 
     @property
-    def kalai_score(self) -> float:
+    def kalai_social_welfare(self) -> float:
         """
-            The highest Social Welfare
+            Social Welfare of the Kalai point
 
             :return: Social Welfare of the Kalai point
         """
@@ -329,7 +369,7 @@ class BidSpace:
         """
             This method calculates the **opposition** score of this bid space.
 
-        :return: Opposition score
+            :return: Opposition score
         """
         return self.kalai_distance(BidPoint(None, 1., 1.))
 
@@ -337,43 +377,84 @@ class BidSpace:
         """
             This method calculates the **balance score** of this bid space.
 
-        :return: Balance Score
+            :return: Balance Score
         """
+        utilities_a, utilities_b = self.vectorized_utilities
 
-        bids_a = self.prefA.bids
-        bids_b = self.prefB.bids
+        # Difference between the i-th highest utilities of the agents
+        return float(np.mean(np.sort(utilities_a) - np.sort(utilities_b)))
 
-        total_diff = 0.
-
-        for i in range(len(bids_a)):
-            total_diff += bids_a[i].utility - bids_b[i].utility
-
-        return total_diff / len(bids_a)
-
-    def calculate_normalized_balance_score(self) -> float:
+    def calculate_conflict_level(self) -> float:
         """
-            This method calculates the **normalized balance score** of this bid space.
+            This method calculates the **conflict level** of this bid space as in NegMAS [Mohammad2020]_: the ratio of
+            the bid pairs whose utilities change in the opposite directions for the agents, among the pairs that are
+            not equal for both agents. It is 1 for a zero-sum domain and 0 for the same preferences. NegMAS tests at
+            most 10000 pairs in a random order; here, all pairs are counted exactly (i.e., the discordant pairs of
+            Kendall's tau in :math:`O(n \\log n)`), so it is deterministic.
 
-        :return: Normalized Balance Score
+            .. [Mohammad2020] Yasser Mohammad, Shinji Nakadai, and Amy Greenwald. 2021. NegMAS: A Platform for
+               Automated Negotiations. In PRIMA 2020: Principles and Practice of Multi-Agent Systems. Springer, Cham,
+               343-351. <https://doi.org/10.1007/978-3-030-69322-0_23>
+
+            :return: Conflict level in [0, 1]; 1 if no pair can be compared, as in NegMAS
         """
+        utilities_a, utilities_b = self.vectorized_utilities
+        a, b = np.round(utilities_a, TIE_DECIMALS), np.round(utilities_b, TIE_DECIMALS)
+        n = len(a)
 
-        bids_a = self.prefA.bids
-        bids_b = self.prefB.bids
+        # The pairs equal for both agents are skipped
+        _, counts = np.unique(np.stack([a, b], axis=1), axis=0, return_counts=True)
+        pairs = n * (n - 1) // 2 - int(np.sum(counts * (counts - 1) // 2))
 
+        if pairs == 0:
+            return 1.
+
+        # Sorted by the utility of AgentA (ties: AgentB), a discordant pair is an inversion of AgentB's utilities
+        values, ranks = np.unique(b[np.lexsort((b, a))], return_inverse=True)
+
+        return count_inversions(ranks.astype(np.int64) + 1, len(values)) / pairs
+
+    def calculate_balance_values(self) -> Tuple[float, float]:
+        """
+            This method calculates the **balance values** of this bid space as in the MiCRO analysis [deJonge2022]_.
+            :math:`x_i` and :math:`y_i` are the *i*-th highest utilities of the agents, and *b* is the smallest *i*
+            for which the bids with :math:`u_A \\geq x_i` and :math:`u_B \\geq y_i` intersect (i.e., the balance
+            set). The balance values are the minimum utilities of the agents in the balance set; MiCRO never agrees
+            below its balance value against a consistent opponent.
+
+            .. [deJonge2022] Dave de Jonge. 2022. An Analysis of the Linear Bilateral ANAC Domains Using the MiCRO
+               Benchmark Strategy. In Proceedings of the Thirty-First International Joint Conference on Artificial
+               Intelligence (IJCAI-22), 223-229. <https://doi.org/10.24963/ijcai.2022/32>
+
+            :return: Balance value of AgentA, Balance value of AgentB
+        """
+        utilities_a, utilities_b = self.vectorized_utilities
+        a, b = np.round(utilities_a, TIE_DECIMALS), np.round(utilities_b, TIE_DECIMALS)
+        sorted_a, sorted_b = np.sort(a), np.sort(b)
+        n = len(a)
+
+        # A bid is acceptable for an agent from the round 1 + (the number of the bids better for it)
+        rounds = np.maximum(n - np.searchsorted(sorted_a, a, side="right"),
+                            n - np.searchsorted(sorted_b, b, side="right")) + 1
+        b_round = int(np.min(rounds))
+
+        balance_set = (a >= sorted_a[n - b_round]) & (b >= sorted_b[n - b_round])
+
+        return float(np.min(utilities_a[balance_set])), float(np.min(utilities_b[balance_set]))
+
+    def calculate_balance_similarity(self) -> float:
+        """
+            This method calculates the **similarity score** of the MiCRO analysis (de Jonge, 2022; see
+            *calculate_balance_values*), i.e., how close the balance values are to the Nash point:
+            :math:`s = \\max(|x_N - x_\\beta|, |y_N - y_\\beta|)`. The lower it is, the closer MiCRO's thresholds are to
+            the Nash bargaining solution (i.e., the easier the domain is for MiCRO).
+
+            :return: Similarity score
+        """
+        balance_a, balance_b = self.calculate_balance_values()
         nash_point = self.nash_point
 
-        nash_zero = nash_point - BidPoint(None, 0., 0.)
-        if nash_zero == 0:
-            return float("nan")
-
-        total_diff = 0.
-
-        for i in range(len(bids_a)):
-            nash_distance = nash_point - BidPoint(None, bids_a[i].utility, bids_b[i].utility)
-
-            total_diff += (bids_a[i].utility - bids_b[i].utility) * nash_distance / (nash_zero + 1e-12)
-
-        return total_diff
+        return float(max(abs(nash_point.utility_a - balance_a), abs(nash_point.utility_b - balance_b)))
 
     def get_bid_point(self, bid: Bid) -> BidPoint:
         """
@@ -413,6 +494,40 @@ class BidSpace:
         if isinstance(target, Bid):
             return self.get_bid_point(target) - self.kalai_point
 
+    def get_common_bid(self, utility_a: Optional[float], utility_b: Optional[float]) -> BidPoint:
+        """
+            This method finds the common bid whose utilities are the closest to the given target utilities of both
+            agents (i.e., the lowest Euclidean distance to the point :math:`(u_A, u_B)` in the bid space). If the target
+            utility of an agent is *None*, only the target utility of the other agent is considered.
+
+            :Example:
+                Example of finding the common bid for the target utilities
+
+                >>> bid_point = bid_space.get_common_bid(0.8, 0.6)
+                >>> bid = bid_point.bid
+
+            :param utility_a: Target utility value of AgentA, or None
+            :param utility_b: Target utility value of AgentB, or None
+            :return: The closest BidPoint to the target utilities
+        """
+        if utility_a is None and utility_b is None:
+            raise ValueError("At least one target utility must be given.")
+
+        utilities_a, utilities_b = self.vectorized_utilities
+
+        distances = np.zeros(len(utilities_a))
+
+        if utility_a is not None:
+            distances += (utilities_a - utility_a) ** 2
+
+        if utility_b is not None:
+            distances += (utilities_b - utility_b) ** 2
+
+        # The first bid point with the lowest distance
+        i = int(np.argmin(distances))
+
+        return BidPoint(self.prefA.bids[i].copy_without_utility(), float(utilities_a[i]), float(utilities_b[i]))
+
     def __len__(self):
         """
             The number of Bids
@@ -438,4 +553,4 @@ class BidSpace:
 
             :return: List Iterator
         """
-        return iter(self.bid_points)
+        return self.bid_points.__iter__()

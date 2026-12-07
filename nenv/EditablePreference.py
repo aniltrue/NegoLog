@@ -1,11 +1,20 @@
-from typing import Dict
-from .Preference import Preference, Issue
+from typing import Dict, Optional, Union
+import numpy as np
+from .Preference import Preference, Issue, Bid
 
 
 class EditablePreference(Preference):
     def __init__(self, issue_weights: Dict[str, float], issues: Dict[str, Dict[str, float]],
-                 reservation_value: float = 0., generate_bids: bool = True):
+                 reservation_bid: Union[None, Bid, Dict[str, str]] = None, generate_bids: bool = True):
+        """
+            Constructor
 
+            :param issue_weights: Issue weights as IssueName - Weight pairs
+            :param issues: Value weights as IssueName - (ValueName - Weight) pairs
+            :param reservation_bid: Reservation bid as Bid or offer content (i.e., IssueName - ValueName pairs). Without
+                                    a reservation bid (i.e., *None*, by default), the reservation value is 0.
+            :param generate_bids: Automatically generate the bids. *Default Value*: *True*
+        """
         super().__init__(None)
 
         self.profile_json_path = ""
@@ -13,8 +22,6 @@ class EditablePreference(Preference):
         self._issue_weights = {}
         self._value_weights = {}
         self._bids = []
-
-        self._reservation_value = reservation_value
 
         for issue_name in issue_weights.keys():
             issue = Issue(issue_name, list(issues[issue_name].keys()))
@@ -27,12 +34,24 @@ class EditablePreference(Preference):
             for value_name, value_weight in issues[issue_name].items():
                 self._value_weights[issue][value_name] = value_weight
 
+        self._reservation_bid = self._to_reservation_bid(reservation_bid)
+
         # Normalize to ensure that weights and utilities are valid
         self.normalize()
 
         # Generate bids
         if generate_bids:
             _ = self.bids
+
+    @property
+    def weight_vector(self) -> np.ndarray:
+        """
+            Weight vector, i.e., the issue weight multiplied by the value weight for each column. Since the weights can
+            be changed, it is generated on each call.
+
+            :return: Weight vector
+        """
+        return self.generate_weight_vector()
 
     def __getitem__(self, key) -> float:
         """
@@ -110,15 +129,66 @@ class EditablePreference(Preference):
         """
         self._value_weights[issue][value] = weight
 
-    def set_reservation_value(self, value: float):
+    def set_reservation_bid(self, bid: Union[None, Bid, Dict[str, str]]):
         """
-            Change *reservation* value
+            Change *reservation* bid. Without a reservation bid (i.e., *None*), the reservation value is 0.
 
-        :param value: New reservation value
-        :return: Nothing
+            :param bid: New reservation bid as Bid or offer content (i.e., IssueName - ValueName pairs), or None
+            :return: Nothing
         """
+        self._reservation_bid = self._to_reservation_bid(bid)
 
-        self._reservation_value = value
+    @property
+    def reservation_bid(self) -> Optional[Bid]:
+        """
+            The reservation bid with its utility. Since the weights can be changed, its utility is calculated on each
+            call.
+
+            :return: Copy of the reservation bid, or None if it is not defined
+        """
+        if self._reservation_bid is None:
+            return None
+
+        return Bid(self._reservation_bid.content.copy(), self.get_utility(self._reservation_bid))
+
+    @property
+    def reservation_value(self) -> float:
+        """
+            The reservation value, i.e., the utility of the reservation bid. Since the weights can be changed, it is
+            calculated on each call.
+
+            :return: Utility of the reservation bid, or 0 if it is not defined
+        """
+        if self._reservation_bid is None:
+            return 0.
+
+        return self.get_utility(self._reservation_bid)
+
+    def __copy__(self):
+        """
+            A copy of this object. The weights are copied as they are (i.e., without normalization); the domain
+            information (i.e., the issues, the bids and the vectorized bids) is shared since it does not change.
+            Therefore, the utilities of the bids are not updated.
+
+            :return: Copy of EditablePreference object
+        """
+        preference = EditablePreference.__new__(EditablePreference)
+
+        preference.profile_json_path = self.profile_json_path
+        preference._reservation_bid = self._reservation_bid
+
+        # Copy the weights
+        preference._issue_weights = self._issue_weights.copy()
+        preference._value_weights = {issue: values.copy() for issue, values in self._value_weights.items()}
+        preference._weight_vector = None
+
+        # Share the domain information
+        preference._issues = self._issues
+        preference._bids = self._bids
+        preference._columns = self._columns
+        preference._vectorized_bids = self._vectorized_bids
+
+        return preference
 
     def normalize(self):
         """

@@ -3,11 +3,17 @@ from typing import List, Optional
 import agents
 from agents.Caduceus2015.UtilFunctions import *
 import nenv
+from nenv.utils import reservation_floor
 
 
 class Caduceus(nenv.AbstractAgent):
     """
         **Caduceus agent by Taha Güneş**:
+            Caduceus combines a portfolio of negotiation experts (ParsAgent, RandomDance, Kawaii, Atlas3 and
+            Caduceus2015) to decide what to bid and what to accept. It offers its best bid until 0.83 of the time;
+            then, the experts vote by their expertise scores, and one of the suggested bids is picked stochastically
+            (i.e., incremental portfolio). [Gunes2017]_
+
             Inspired from the ideas such as *"algorithm portfolio"*, *"mixture of experts"*, and *"genetic algorithm"*,
             this agent presents two novel negotiation strategies, which combine multiple negotiation experts to decide
             what to bid and what to accept during the negotiation. In the first approach namely incremental portfolio,
@@ -16,7 +22,7 @@ class Caduceus(nenv.AbstractAgent):
             crossover strategy, each expert agent makes a bid suggestion and a majority voting is used on each issue
             value to decide the bid content. The proposed approaches have been evaluated empirically and our
             experimental results showed that the crossover strategy outperformed the top five finalists of the ANAC 2016
-            Negotiation Competition in terms of the obtained average individual utility. [Gunes2017]_
+            Negotiation Competition in terms of the obtained average individual utility.
 
         ANAC 2016 individual utility category winner.
 
@@ -33,7 +39,9 @@ class Caduceus(nenv.AbstractAgent):
         return self.scores[agentIndex]
 
     def initiate(self, opponent_name: Optional[str]):
-        self.random = random.Random()
+        # NOTE: Own Random object as in the original implementation, which also fixed its seed. It is not seeded by the
+        # tournament seed; thus, the sessions of this agent are not exactly reproducible.
+        self.random = random.Random(random.getrandbits(64))
         self.discountFactor = 1.
         self.selfReservationValue = max(0.75, self.preference.reservation_value)
         self.scores = normalize([100, 10, 5, 3, 1])
@@ -54,6 +62,7 @@ class Caduceus(nenv.AbstractAgent):
     def name(self) -> str:
         return "Caduceus"
 
+    @reservation_floor
     def act(self, t: float) -> nenv.Action:
         if self.isBestOfferTime(t):
             return nenv.Offer(self.preference.bids[0])

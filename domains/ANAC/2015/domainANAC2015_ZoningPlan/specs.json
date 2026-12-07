@@ -1,0 +1,31 @@
+{
+ "Name": "DomainANAC2015_ZoningPlan",
+ "NumberOfBids": 448,
+ "NumberOfIssues": 4,
+ "IssueValues": [
+  7,
+  4,
+  4,
+  4
+ ],
+ "Opposition": 0.1752,
+ "BalanceScore": -0.1545,
+ "ConflictLevel": 0.5306,
+ "BalanceValue_A": 0.8102,
+ "BalanceValue_B": 0.9147,
+ "BalanceSimilarity": 0.0897,
+ "Product Score": 0.7705,
+ "KalaiSocialWelfare": 1.7561,
+ "Nash_A": 0.8999,
+ "Nash_B": 0.8562,
+ "Kalai_A": 0.8999,
+ "Kalai_B": 0.8562,
+ "NashBid": "{'Segmentation': 'all to one(cons. comp.)', 'Water Canal': 'Medium', 'Park': 'Big', 'Functionality': 'Commercial'}",
+ "KalaiBid": "{'Segmentation': 'all to one(cons. comp.)', 'Water Canal': 'Medium', 'Park': 'Big', 'Functionality': 'Commercial'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.0552,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2015 (Genius template ANAC2015/group4-zoning_plan); a multilateral (3-party) domain, NegoLog uses the first two profiles, profiles Group4_util2.xml (A) and Group4_util3.xml (B). No reservation value in the original; no reservation bid."
+}

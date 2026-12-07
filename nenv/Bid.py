@@ -13,15 +13,13 @@ class IssueIterator:
     """
     def __init__(self, content: dict):
         self.content = content
-        self.index = 0
+        self.items = iter(content.items())
+
+    def __iter__(self):
+        return self
 
     def __next__(self):
-        if self.index < len(self.content):
-            self.index += 1
-
-            return list(self.content.keys())[self.index - 1], self.content[list(self.content.keys())[self.index - 1]]
-
-        raise StopIteration
+        return next(self.items)
 
 
 class Bid:
@@ -205,10 +203,3 @@ class Bid:
         bid.utility = -1.
 
         return bid
-
-
-# Optional additive evaluation must respect customized iteration, even when a
-# caller changes a base-class method before importing the assessment helper.
-_STANDARD_BID_ITER = Bid.__iter__
-_STANDARD_ISSUE_ITER_INIT = IssueIterator.__init__
-_STANDARD_ISSUE_ITER_NEXT = IssueIterator.__next__

@@ -1,30 +1,31 @@
-import json
 import pandas as pd
-from nenv.logger.AbstractLogger import AbstractLogger, Bid, LogRow, SessionLogs, Session, ExcelLog
-from typing import Union
+from typing import Dict, FrozenSet, List, Tuple, Type
+from nenv.logger.AbstractLogger import AbstractLogger, Bid, LogRow, Session, LogTable
+from nenv.logger.MoveAnalyzeLogger import MoveAnalyzeLogger
 from nenv.utils.Move import *
 from nenv.utils.tournament_graphs import draw_heatmap
 import numpy as np
 import os
 
 
-def _ratio_or_nan(numerator, denominator):
-    """Keep an undefined classification ratio as NaN without dividing by zero."""
-    return numerator / denominator if denominator != 0 else np.nan
-
-
 class EstimatedMoveLogger(AbstractLogger):
     """
-        *EstimatedUtilityLogger* logs estimated move extracted via Estimators. At the end of the tournament, this logger
-        measures the performance of the *Estimators* on the move prediction. Move prediction task can be considered as
-        a move classification task. Thus, some metrics (e.g., Accuracy, F1) which are commonly used for classification
+        *EstimatedMoveLogger* logs the moves estimated via the Estimators. At the end of the tournament, this logger
+        measures the performance of the *Estimators* on the move prediction. The move prediction task can be
+        considered as a move classification task. Thus, some metrics (e.g., Accuracy, F1) which are commonly used for classification
         tasks are applied for the evaluation. Additionally, this logger also creates a Confusion Matrix for each
         estimator.
 
         **Note**: It iterates over all *Estimators* of all agents to extract the necessary log.
+
+        **Note**: It requires *MoveAnalyzeLogger* for the real moves.
     """
 
-    def on_offer(self, agent: str, offer: Bid, time: float, session: Union[Session, SessionLogs]) -> LogRow:
+    @staticmethod
+    def dependencies() -> FrozenSet[Type[AbstractLogger]]:
+        return frozenset({MoveAnalyzeLogger})
+
+    def on_offer(self, agent: str, offer: Bid, time: float, session: Session) -> LogRow:
         row = {}
 
         if len(session.action_history) >= 3:
@@ -63,15 +64,15 @@ class EstimatedMoveLogger(AbstractLogger):
                                                     current_offer))
 
                 log = {
-                    "EstimatedMoveA": estimated_move_a,
-                    "EstimatedMoveB": estimated_move_b,
+                    "AgentAEstimatedMove": estimated_move_a,
+                    "AgentBEstimatedMove": estimated_move_b,
                 }
 
                 row[session.agentA.estimators[estimator_id].name] = log
 
         return row
 
-    def on_tournament_end(self, tournament_logs: ExcelLog, agent_names: List[str], domain_names: List[str], estimator_names: List[str]):
+    def on_tournament_end(self, tournament_logs: LogTable, agent_names: List[str], domain_names: List[str], estimator_names: List[str]):
         if len(estimator_names) == 0:
             return
 
@@ -105,8 +106,7 @@ class EstimatedMoveLogger(AbstractLogger):
 
         df.to_excel(self.get_path("opponent model/estimator_move_performance.xlsx"), sheet_name="Move Classification")
 
-    def get_accuracy_and_confusion_matrix(self, tournament_logs: ExcelLog, estimator_names: List[str]) -> (
-                                          List[float], List[np.ndarray]):
+    def get_accuracy_and_confusion_matrix(self, tournament_logs: LogTable, estimator_names: List[str]) ->             Tuple[List[float], List[np.ndarray]]:
 
         moves = self.get_move_list()
 
@@ -114,42 +114,47 @@ class EstimatedMoveLogger(AbstractLogger):
                               range(len(estimator_names))]
         accuracy = [0. for _ in range(len(estimator_names))]
 
-        for row in tournament_logs.log_rows["TournamentResults"]:
-            session_path = self.get_session_path(row)
-            session_log = ExcelLog(file_path=session_path)
+        for row in tournament_logs.to_data_frame("TournamentResults").to_dict("records"):
+            session_log = self.load_session_log(row)
+
+            real_moves = session_log.to_data_frame("Session").reindex(columns=["Move"])["Move"]
+            real_codes = self.move_codes(real_moves, moves)  # -1 for "-" and missing moves
 
             for i in range(len(estimator_names)):
-                if estimator_names[i] not in session_log.log_rows:
+                if estimator_names[i] not in session_log:
                     break
 
-                for row_index, session_row in enumerate(session_log.log_rows[estimator_names[i]]):
-                    real_move = session_log.log_rows["Session"][row_index]["Move"]
+                estimator_log = session_log.to_data_frame(estimator_names[i]).reindex(
+                    columns=["AgentAEstimatedMove", "AgentBEstimatedMove"])
 
-                    if real_move == "-" or real_move is None or str(real_move) == "nan":
-                        continue
+                for column in estimator_log.columns:
+                    estimated_codes = self.move_codes(estimator_log[column], moves)
+                    valid = (real_codes >= 0) & (estimated_codes >= 0)
 
-                    estimated_move = session_row["EstimatedMoveA"]
+                    np.add.at(confusion_matrices[i], (real_codes[valid], estimated_codes[valid]), 1)
 
-                    confusion_matrices[i][moves.index(real_move)][moves.index(estimated_move)] += 1
-
-                    if real_move == estimated_move:
-                        accuracy[i] += 1
-
-                    estimated_move = session_row["EstimatedMoveB"]
-
-                    confusion_matrices[i][moves.index(real_move)][moves.index(estimated_move)] += 1
-
-                    if real_move == estimated_move:
-                        accuracy[i] += 1
+                    accuracy[i] += int(np.sum(real_codes[valid] == estimated_codes[valid]))
 
         for estimator_id in range(len(estimator_names)):
-            accuracy[estimator_id] = _ratio_or_nan(accuracy[estimator_id], np.sum(confusion_matrices[estimator_id]))
+            accuracy[estimator_id] = self.ratio(accuracy[estimator_id], np.sum(confusion_matrices[estimator_id]))
 
         return accuracy, confusion_matrices
 
+    @staticmethod
+    def move_codes(values: pd.Series, moves: List[str]) -> np.ndarray:
+        """
+            This method encodes the moves by their indices in the move list, and the other values (e.g., "-" and
+            missing moves) as -1.
+
+            :param values: Moves
+            :param moves: Move list
+            :return: Codes of the moves
+        """
+        return values.map({move: code for code, move in enumerate(moves)}).fillna(-1).astype(int).to_numpy()
+
     def calculate(self, confusion_matrices: List[np.ndarray], estimator_names: List[str]) -> \
-            (List[Dict[str, int]], List[Dict[str, int]], List[Dict[str, int]],
-             List[Dict[str, float]], List[Dict[str, float]], List[Dict[str, float]]):
+            Tuple[List[Dict[str, int]], List[Dict[str, int]], List[Dict[str, int]],
+                  List[Dict[str, float]], List[Dict[str, float]], List[Dict[str, float]]]:
 
         moves = self.get_move_list()
 
@@ -168,14 +173,28 @@ class EstimatedMoveLogger(AbstractLogger):
                     fn[estimator_id][moves[i]] += confusion_matrices[estimator_id][i][j]
                     fp[estimator_id][moves[i]] += confusion_matrices[estimator_id][j][i]
 
-        recall = [{move: _ratio_or_nan(tp[i][move], tp[i][move] + fn[i][move]) for move in moves} for i in
+        recall = [{move: self.ratio(tp[i][move], tp[i][move] + fn[i][move]) for move in moves} for i in
                   range(len(estimator_names))]
-        precision = [{move: _ratio_or_nan(tp[i][move], tp[i][move] + fp[i][move]) for move in moves} for i in
+        precision = [{move: self.ratio(tp[i][move], tp[i][move] + fp[i][move]) for move in moves} for i in
                      range(len(estimator_names))]
-        f1 = [{move: _ratio_or_nan(2 * recall[i][move] * precision[i][move], recall[i][move] + precision[i][move]) for move in
+        f1 = [{move: self.ratio(2 * recall[i][move] * precision[i][move], recall[i][move] + precision[i][move]) for move in
                moves} for i in range(len(estimator_names))]
 
         return tp, fp, fn, recall, precision, f1
+
+    @staticmethod
+    def ratio(numerator: float, denominator: float) -> float:
+        """
+            This method calculates the ratio. If the denominator is zero, the ratio is undefined (i.e., NaN).
+
+            :param numerator: Numerator
+            :param denominator: Denominator
+            :return: Ratio or NaN
+        """
+        if denominator == 0:
+            return np.nan
+
+        return numerator / denominator
 
     @staticmethod
     def get_move_list() -> List[str]:

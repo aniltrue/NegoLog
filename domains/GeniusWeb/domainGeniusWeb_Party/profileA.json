@@ -1,0 +1,55 @@
+{
+ "reservationBid": {
+  "Food": "Chips and Nuts",
+  "Drinks": "Catering",
+  "Location": "Ballroom",
+  "Invitations": "Custom, Printed",
+  "Music": "Band",
+  "Cleanup": "Special Equiment"
+ },
+ "issueWeights": {
+  "Food": 0.19,
+  "Drinks": 0.28,
+  "Location": 0.19,
+  "Invitations": 0.05,
+  "Music": 0.19,
+  "Cleanup": 0.1
+ },
+ "issues": {
+  "Food": {
+   "Chips and Nuts": 0.75,
+   "Finger-Food": 0.52,
+   "Handmade Food": 0.51,
+   "Catering": 0.25
+  },
+  "Drinks": {
+   "Non-Alcoholic": 0.263,
+   "Beer Only": 0.98,
+   "Handmade Cocktails": 0.672,
+   "Catering": 0.334
+  },
+  "Location": {
+   "Party Tent": 0.52,
+   "Your Dorm": 0.23,
+   "Party Room": 0.99,
+   "Ballroom": 0.77
+  },
+  "Invitations": {
+   "Plain": 0.24,
+   "Photo": 0.74,
+   "Custom, Handmade": 1.0,
+   "Custom, Printed": 0.48
+  },
+  "Music": {
+   "MP3": 0.65,
+   "DJ": 0.99,
+   "Band": 0.35
+  },
+  "Cleanup": {
+   "Water and Soap": 0.65,
+   "Specialized Materials": 0.96,
+   "Special Equiment": 0.32,
+   "Hired Help": 0.31
+  }
+ }
+}

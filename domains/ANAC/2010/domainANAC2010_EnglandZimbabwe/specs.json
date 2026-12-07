@@ -1,0 +1,32 @@
+{
+ "Name": "DomainANAC2010_EnglandZimbabwe",
+ "NumberOfBids": 576,
+ "NumberOfIssues": 5,
+ "IssueValues": [
+  4,
+  4,
+  3,
+  3,
+  4
+ ],
+ "Opposition": 0.2777,
+ "BalanceScore": -0.0047,
+ "ConflictLevel": 0.3825,
+ "BalanceValue_A": 0.8224,
+ "BalanceValue_B": 0.7866,
+ "BalanceSimilarity": 0.0886,
+ "Product Score": 0.668,
+ "KalaiSocialWelfare": 1.609,
+ "Nash_A": 0.911,
+ "Nash_B": 0.7333,
+ "Kalai_A": 0.8224,
+ "Kalai_B": 0.7866,
+ "NashBid": "{'Size of Fund': '$10 billion', 'Impact on Other Aid': 'Reduction equal to fund size', 'Zimbabwe Trade Policy': 'Zimbabwe will increase tariffs on imports', 'England Trade Policy': 'England will increase imports', 'Forum on Other Health Issues': 'Creation of committee to discuss creation of fund'}",
+ "KalaiBid": "{'Size of Fund': '$10 billion', 'Impact on Other Aid': 'Reduction equal to fund size', 'Zimbabwe Trade Policy': 'Zimbabwe will increase tariffs on imports', 'England Trade Policy': 'England will increase imports', 'Forum on Other Health Issues': 'Creation of fund'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.099,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2010 (Genius template anac/y2010/EnglandZimbabwe); originally the England-Zimbabwe (tobacco convention) domain of Lin et al. (AIJ 2008), profiles England.xml (A) and Zimbabwe.xml (B). The same profiles are also used in ANAC 2012 EnglandvsZimbabwe. No reservation value in the original; no reservation bid."
+}

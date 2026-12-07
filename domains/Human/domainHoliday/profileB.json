@@ -1,0 +1,38 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Accommodation": 0.2,
+  "Destination": 0.1,
+  "Transportation": 0.4,
+  "Season": 0.3
+ },
+ "issues": {
+  "Accommodation": {
+   "Caravan": 0.4,
+   "Hotel": 0.2,
+   "House": 0.6,
+   "Hostel": 1.0,
+   "Tent": 0.8
+  },
+  "Destination": {
+   "London": 0.4,
+   "Berlin": 0.2,
+   "Tokyo": 0.6,
+   "Paris": 1.0,
+   "Istanbul": 0.8
+  },
+  "Transportation": {
+   "Subway": 0.4,
+   "Bus": 0.2,
+   "Taxi": 0.6,
+   "Car": 1.0,
+   "Bike": 0.8
+  },
+  "Season": {
+   "Winter": 0.5,
+   "Summer": 0.25,
+   "Spring": 1.0,
+   "Autumn": 0.75
+  }
+ }
+}

@@ -1,11 +1,14 @@
 import math
+import warnings
 from typing import List, Optional, Tuple
 
 import numpy as np
 from scipy.special import erf as scipy_erf
+from sklearn.exceptions import ConvergenceWarning
 from sklearn.gaussian_process import GaussianProcessRegressor, kernels
 
 import nenv
+from nenv.utils import reservation_floor
 
 
 class IAMhaggler(nenv.AbstractAgent):
@@ -25,9 +28,9 @@ class IAMhaggler(nenv.AbstractAgent):
 
     MAXIMUM_ASPIRATION: float = 0.9                 #: For the acceptance strategy
     acceptMultiplier: float = 1.02                  #: For the acceptance strategy
-    # Preserve the attribute name used by the existing strategy and extensions.
-    lastTimeSlot: int  # noqa: N815
-    discounting_factor: float                 #: Discount factor
+    NUMBER_OF_TIME_WINDOWS: int = 36                #: Number of time windows (10s windows in 360s in the original paper)
+    lastTimeSlot: int = -1                          #: Last time slot
+    discounting_factor: float = 1.0                 #: Discount factor
 
     utilitySamples: np.ndarray                      #: Column vector (m, 1)
     timeSamples: np.ndarray                         #: Row vector (1, n+1)
@@ -47,18 +50,11 @@ class IAMhaggler(nenv.AbstractAgent):
     maxOfferedUtility: float                        #: Max. offered utility to opponent
     minOfferedUtility: float                        #: Min. offered utility to opponent
 
-    def __init__(self, preference: nenv.Preference, session_time: int,
-                 estimators: List[nenv.OpponentModel.AbstractOpponentModel]):
-        super().__init__(preference, session_time, estimators)
-        self.session_time = session_time
-
     @property
     def name(self) -> str:
         return "IAMhaggler"
 
     def initiate(self, opponent_name: Optional[str]):
-        self.discounting_factor = 1.0
-
         m = 100
         utility_samples_array = np.array([1.0 - (i + 0.5) / (m + 1.0) for i in range(m)])
         self.utilitySamples = utility_samples_array.reshape(m, 1)
@@ -71,10 +67,9 @@ class IAMhaggler(nenv.AbstractAgent):
         risk = self.generateRiskFunction(self.RISK_PARAMETER)
         self.utility = risk * discounting
 
+        # Gaussian Process with Matern covariance function and linear mean function (i.e., matrixTimeSamplesAdjust)
         kernel = kernels.Matern(nu=1.5) + kernels.WhiteKernel()
         self.gp = GaussianProcessRegressor(kernel, alpha=1e-6, normalize_y=False)
-        self._gp_X = []
-        self._gp_y = []
 
         self.maxUtility = 0.0
         self.previousTargetUtility = 1.0
@@ -93,8 +88,9 @@ class IAMhaggler(nenv.AbstractAgent):
         self.minOfferedUtility = float('inf')
 
     def receive_offer(self, bid: nenv.Bid, t: float):
-        self.last_received_bids.append(bid)
+        pass
 
+    @reservation_floor
     def act(self, t: float) -> nenv.Action:
         if not self.can_accept():
             max_bid = self.preference.bids[0]
@@ -115,8 +111,11 @@ class IAMhaggler(nenv.AbstractAgent):
 
         self.previousTargetUtility = target_utility
 
-        planned_bid = self.preference.get_random_bid(
-            target_utility - 0.025, target_utility + 0.025)
+        # Offer the reservation bid itself when the target window is below the reservation value
+        if self.preference.reservation_bid is not None and target_utility + 0.025 <= self.preference.reservation_value:
+            planned_bid = self.preference.reservation_bid
+        else:
+            planned_bid = self.preference.get_random_bid(target_utility - 0.025, target_utility + 0.025)
 
         if opponent_utility * self.acceptMultiplier >= self.previousTargetUtility:
             return self.accept_action
@@ -130,27 +129,30 @@ class IAMhaggler(nenv.AbstractAgent):
         return nenv.Offer(planned_bid)
 
     def getTarget(self, opponent_utility: float, time: float) -> float:
+        """
+            This method calculates the target utility. The maximum utility received in each time window is used to
+            predict the opponent's future concession via Gaussian Process.
+
+            :param opponent_utility: Utility of the last received bid
+            :param time: Current negotiation time
+            :return: Target utility
+        """
         self.maxOfferedUtility = max(self.maxOfferedUtility, opponent_utility)
         self.minOfferedUtility = min(self.minOfferedUtility, opponent_utility)
 
-        time_slot = int(math.floor(time * 36))
+        time_slot = int(math.floor(time * self.NUMBER_OF_TIME_WINDOWS))
 
         regression_update_required = False
-        if self.lastTimeSlot == -1:
-            regression_update_required = True
 
         if time_slot != self.lastTimeSlot:
-            if self.lastTimeSlot != -1:
-                slot_time = (self.lastTimeSlot + 0.5) / 36.0
-                self.opponentTimes.append(slot_time)
+            if self.lastTimeSlot != -1:     # The last time window is completed
+                self.opponentTimes.append((self.lastTimeSlot + 0.5) / self.NUMBER_OF_TIME_WINDOWS)
 
-                if len(self.opponentUtilities) == 0:
+                if len(self.opponentUtilities) == 0:    # Linear mean function is determined by the first time window
                     self.intercept = max(0.5, self.maxUtilityInTimeSlot)
                     gradient = 0.9 - self.intercept
-                    # Create matrixTimeSamplesAdjust ONCE
-                    time_adjust = np.array([self.intercept + gradient * t
-                                            for t in self.timeSamples.flatten()])
-                    self.matrixTimeSamplesAdjust = time_adjust.reshape(-1, 1)
+
+                    self.matrixTimeSamplesAdjust = (self.intercept + gradient * self.timeSamples).reshape(-1, 1)
 
                 self.opponentUtilities.append(self.maxUtilityInTimeSlot)
                 regression_update_required = True
@@ -160,48 +162,34 @@ class IAMhaggler(nenv.AbstractAgent):
 
         self.maxUtilityInTimeSlot = max(self.maxUtilityInTimeSlot, opponent_utility)
 
-        # The first opponent offer can arrive after slot zero (for example,
-        # when opening a short round-based session). Wait for an observed slot
-        # to close before fitting a model from its completed-slot history.
+        # Time-Based strategy until the first time window is completed (e.g., short round-based sessions)
         if time_slot == 0 or not self.opponentTimes:
             return 1.0 - time / 2.0
 
         if regression_update_required:
             gradient = 0.9 - self.intercept
 
-            if self.lastTimeSlot == -1:
-                self.means = self.matrixTimeSamplesAdjust.copy()
-                self.variances = np.zeros_like(self.means)
-            else:
-                x = self.opponentTimes[-1]
-                y = self.opponentUtilities[-1]
+            x = np.array(self.opponentTimes).reshape(-1, 1)
+            y = np.array(self.opponentUtilities) - self.intercept - gradient * x.ravel()
 
-                y_adjusted = y - self.intercept - (gradient * x)
+            with warnings.catch_warnings():  # Hyperparameter optimization may hit the bounds
+                warnings.simplefilter("ignore", category=ConvergenceWarning)
+                self.gp.fit(x, y)
 
-                self._gp_X.append([x])
-                self._gp_y.append(y_adjusted)
+            mu, sigma = self.gp.predict(self.timeSamples.T, return_std=True)
 
-                X_train = np.array(self._gp_X)
-                y_train = np.array(self._gp_y).ravel()
-                self.gp.fit(X_train, y_train)
+            self.means = mu.reshape(-1, 1) + self.matrixTimeSamplesAdjust
+            self.variances = (sigma ** 2).reshape(-1, 1)
 
-                time_samples_col = self.timeSamples.T
-                mu, sigma = self.gp.predict(time_samples_col, return_std=True)
-
-                self.means = (mu.reshape(-1, 1) + self.matrixTimeSamplesAdjust)
-                self.variances = (sigma ** 2).reshape(-1, 1)
-
-        prob_accept, cum_accept = self.generateProbabilityAccept(
-            self.means, self.variances, time)
+        prob_accept, cum_accept = self.generateProbabilityAccept(self.means, self.variances, time)
 
         prob_expected_utility = prob_accept * self.utility
         cum_expected_utility = cum_accept * self.utility
 
-        best_time, best_utility = self.getExpectedBestAgreement(
-            prob_expected_utility, cum_expected_utility, time)
+        best_time, best_utility = self.getExpectedBestAgreement(prob_expected_utility, cum_expected_utility, time)
 
-        target_utility = self.lastRegressionUtility + \
-                         ((time - self.lastRegressionTime) *
+        # Concede linearly from the last target to the best agreement
+        target_utility = self.lastRegressionUtility +                          ((time - self.lastRegressionTime) *
                           (best_utility - self.lastRegressionUtility) /
                           (best_time - self.lastRegressionTime))
 

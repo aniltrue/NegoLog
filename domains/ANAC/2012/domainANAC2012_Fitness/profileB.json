@@ -1,0 +1,56 @@
+{
+ "reservationBid": {
+  "kind of fitness": "aerobics",
+  "time to do": "30minutes",
+  "distance": "~40km",
+  "intensity": "light",
+  "Price($)": "5"
+ },
+ "issueWeights": {
+  "kind of fitness": 0.3038,
+  "time to do": 0.0981,
+  "distance": 0.2011,
+  "intensity": 0.098,
+  "Price($)": 0.299
+ },
+ "issues": {
+  "kind of fitness": {
+   "swimming": 1.0,
+   "yoga": 0.6,
+   "aerobics": 0.4,
+   "running": 0.2,
+   "tennis": 0.8
+  },
+  "time to do": {
+   "30minutes": 0.25,
+   "1hour": 0.75,
+   "3hour": 1.0,
+   "5hour": 0.5
+  },
+  "distance": {
+   "0km": 1.0,
+   "~1km": 0.75,
+   "~40km": 0.5,
+   "~80km": 0.25
+  },
+  "intensity": {
+   "light": 1.0,
+   "moderate": 0.75,
+   "as training": 0.5,
+   "as boot-camp": 0.25
+  },
+  "Price($)": {
+   "0": 0.0,
+   "1": 0.1,
+   "2": 0.2,
+   "3": 0.3,
+   "4": 0.4,
+   "5": 0.5,
+   "6": 0.6,
+   "7": 0.7,
+   "8": 0.8,
+   "9": 0.9,
+   "10": 1.0
+  }
+ }
+}

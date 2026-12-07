@@ -1,0 +1,36 @@
+{
+ "Name": "DomainNoNoise_M_OppMed_BalMed_1_RvEq",
+ "NumberOfBids": 2160,
+ "NumberOfIssues": 4,
+ "IssueValues": [
+  5,
+  8,
+  6,
+  9
+ ],
+ "Opposition": 0.3192,
+ "BalanceScore": -0.149,
+ "ConflictLevel": 0.5308,
+ "BalanceValue_A": 0.6947,
+ "BalanceValue_B": 0.8653,
+ "BalanceSimilarity": 0.0501,
+ "Product Score": 0.6098,
+ "KalaiSocialWelfare": 1.5486,
+ "Nash_A": 0.7449,
+ "Nash_B": 0.8186,
+ "Kalai_A": 0.7747,
+ "Kalai_B": 0.7739,
+ "NashBid": "{'IssueA': 'ValueB', 'IssueB': 'ValueA', 'IssueC': 'ValueB', 'IssueD': 'ValueE'}",
+ "KalaiBid": "{'IssueA': 'ValueA', 'IssueB': 'ValueA', 'IssueC': 'ValueB', 'IssueD': 'ValueE'}",
+ "ReservationBid": {
+  "IssueA": "ValueC",
+  "IssueB": "ValueH",
+  "IssueC": "ValueB",
+  "IssueD": "ValueA"
+ },
+ "ReservationValueProfileA": 0.3447,
+ "ReservationValueProfileB": 0.3459,
+ "MinUtility": 0.0,
+ "MaxUtility": 1.0,
+ "Description": "No noise; medium size (2000-10000 bids); medium opposition (0.2-0.4); medium balance (abs. balance score 0.1-0.2); equal reservation values (target A 0.35, B 0.35), same profiles as NoNoise_M_OppMed_BalMed_1; sample 1, seed 18000."
+}

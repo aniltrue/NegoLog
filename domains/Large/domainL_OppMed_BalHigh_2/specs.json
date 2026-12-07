@@ -1,0 +1,32 @@
+{
+ "Name": "DomainL_OppMed_BalHigh_2",
+ "NumberOfBids": 13608,
+ "NumberOfIssues": 5,
+ "IssueValues": [
+  7,
+  6,
+  6,
+  6,
+  9
+ ],
+ "Opposition": 0.2461,
+ "BalanceScore": 0.2225,
+ "ConflictLevel": 0.5275,
+ "BalanceValue_A": 0.8842,
+ "BalanceValue_B": 0.7625,
+ "BalanceSimilarity": 0.1089,
+ "Product Score": 0.6865,
+ "KalaiSocialWelfare": 1.6521,
+ "Nash_A": 0.7878,
+ "Nash_B": 0.8715,
+ "Kalai_A": 0.8203,
+ "Kalai_B": 0.8318,
+ "NashBid": "{'IssueA': 'ValueA', 'IssueB': 'ValueE', 'IssueC': 'ValueF', 'IssueD': 'ValueC', 'IssueE': 'ValueB'}",
+ "KalaiBid": "{'IssueA': 'ValueA', 'IssueB': 'ValueE', 'IssueC': 'ValueF', 'IssueD': 'ValueE', 'IssueE': 'ValueB'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.0,
+ "MaxUtility": 1.0,
+ "Description": "Noise (variance 0.1); large size (10001-30000 bids); medium opposition (0.2-0.4); high balance (abs. balance score >= 0.2); no reservation; sample 2, seed 79001."
+}

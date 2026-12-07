@@ -1,0 +1,25 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Records": 0.72,
+  "Lamps": 0.24,
+  "Painting": 0.04
+ },
+ "issues": {
+  "Records": {
+   "0": 0.0,
+   "1": 0.3333,
+   "2": 0.6667,
+   "3": 1.0
+  },
+  "Lamps": {
+   "0": 0.0,
+   "1": 0.5,
+   "2": 1.0
+  },
+  "Painting": {
+   "0": 0.0,
+   "1": 1.0
+  }
+ }
+}

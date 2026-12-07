@@ -1,0 +1,33 @@
+{
+ "reservationBid": {
+  "price": "5gm",
+  "CookingOil": "4ml",
+  "Sugar": "10gm"
+ },
+ "issueWeights": {
+  "price": 0.36,
+  "CookingOil": 0.32,
+  "Sugar": 0.32
+ },
+ "issues": {
+  "price": {
+   "3gm": 1.0,
+   "4gm": 0.75,
+   "5gm": 0.5,
+   "6gm": 0.25
+  },
+  "CookingOil": {
+   "4ml": 1.0,
+   "5ml": 0.8,
+   "6ml": 0.6,
+   "7ml": 0.4,
+   "8ml": 0.2
+  },
+  "Sugar": {
+   "4gm": 1.0,
+   "6gm": 0.75,
+   "8gm": 0.5,
+   "10gm": 0.25
+  }
+ }
+}

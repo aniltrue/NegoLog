@@ -3,6 +3,7 @@ import random
 from typing import Dict, List, Set, Optional
 import nenv
 from nenv import Action, Bid
+from nenv.utils import reservation_floor
 
 
 class IssueData:
@@ -132,15 +133,18 @@ class PlayerDataLib:
 class RandomDance(nenv.AbstractAgent):
     """
         **RandomDance agent by Shinji Kakimoto**:
+            RandomDance agent estimates the opponent's utility function by simple weighted functions counting the
+            opponent's issue values, and randomly selects which weighted function to use in each round. [Kakimoto2017]_
+
             In multi-lateral negotiations, agents need to simultaneously estimate the utility functions of more than two
             agents. RandomDance agent proposes an estimating method that uses simple weighted functions by counting the
             opponent’s evaluation value for each issue. For multi-lateral negotiations, RandomDance agent considers some
             utility functions as the `single` utility function by weighted-summing them. RandomDance agent needs to
             judge which weighted function is effective and the types of the opponents. However, they depend on the
             domains, agents’ strategies and so on. RandomDance agent selects the weighted function and opponent’s
-            weighting, randomly. [Kakimoto2017]_
+            weighting, randomly.
 
-        ANAC 2015 individual utility category finalist.
+        ANAC 2015 individual utility category third place.
 
         .. [Kakimoto2017] Kakimoto, S., Fujita, K. (2017). RandomDance: Compromising Strategy Considering Interdependencies of Issues with Randomness. In: Fujita, K., et al. Modern Approaches to Agent-based Complex Automated Negotiation. Studies in Computational Intelligence, vol 674. Springer, Cham. <https://doi.org/10.1007/978-3-319-51563-2_13>
     """
@@ -188,6 +192,7 @@ class RandomDance(nenv.AbstractAgent):
 
         self.utilityDatas[sender].AddBid(self.olderBid)
 
+    @reservation_floor
     def act(self, t: float) -> Action:
         utilityMap = {s: self.utilityDatas[s].getRandomPlayerData() for s in self.utilityDatas.keys()}
         utilityMap["my"] = self.myData

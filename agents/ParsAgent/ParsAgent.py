@@ -2,6 +2,7 @@ import math
 import random
 from typing import Dict, List, Optional
 import nenv
+from nenv.utils import reservation_floor
 
 
 class BidUtility:
@@ -33,10 +34,10 @@ class ParsAgent(nenv.AbstractAgent):
     """
         **Pars agent by Zahra Khosravimehr**:
             Pars agent uses a hybrid bidding strategy that combines behaviors of time-dependent, random and
-            frequency-based strategies to propose a high utility offer close to the opponents bids and to increase the
+            frequency-based strategies to propose a high utility offer close to the opponent's bids and to increase the
             possibility of early agreement. [Khosravimehr2017]_
 
-        ANAC 2015 individual utility category finalist.
+        ANAC 2015 individual utility category runner-up.
 
         .. [Khosravimehr2017] Khosravimehr, Z., Nassiri-Mofakham, F. (2017). Pars Agent: Hybrid Time-Dependent, Random and Frequency-Based Bidding and Acceptance Strategies in Multilateral Negotiations. In: Fujita, K., et al. Modern Approaches to Agent-based Complex Automated Negotiation. Studies in Computational Intelligence, vol 674. Springer, Cham. <https://doi.org/10.1007/978-3-319-51563-2_12>
     """
@@ -68,6 +69,7 @@ class ParsAgent(nenv.AbstractAgent):
     def name(self) -> str:
         return "ParsAgent"
 
+    @reservation_floor
     def act(self, t: float) -> nenv.Action:
         if self.lastBid is None:
             self.Imfirst = True

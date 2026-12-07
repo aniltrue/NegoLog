@@ -1,0 +1,46 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Study": 0.2297,
+  "Faculty": 0.1945,
+  "Job Prospect": 0.3195,
+  "Housing": 0.1452,
+  "Partime Job": 0.1111
+ },
+ "issues": {
+  "Study": {
+   "TI": 0.2,
+   "TW": 0.4,
+   "EE": 0.6,
+   "TBM": 0.8,
+   "WB": 1.0
+  },
+  "Faculty": {
+   "EWI": 0.3333,
+   "3ME": 0.6667,
+   "TPM": 1.0
+  },
+  "Job Prospect": {
+   "Manager": 0.2,
+   "Developer": 0.4,
+   "Jobless": 0.6,
+   "Engineer": 0.8,
+   "CEO": 1.0
+  },
+  "Housing": {
+   "House": 0.1667,
+   "Under the bridge": 0.3333,
+   "Single Room": 0.5,
+   "Studio": 0.6667,
+   "Parents": 0.8333,
+   "Cave": 1.0
+  },
+  "Partime Job": {
+   "None": 0.2,
+   "Supermarket": 0.4,
+   "Catering": 0.6,
+   "Fastfood Restaurant": 0.8,
+   "Restaurant": 1.0
+  }
+ }
+}

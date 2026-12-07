@@ -1,0 +1,44 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Location": 0.2244,
+  "Travel": 0.3304,
+  "Duration (weeks)": 0.1611,
+  "Activities": 0.083,
+  "Sleeping": 0.2011
+ },
+ "issues": {
+  "Location": {
+   "Paris": 0.2,
+   "Rome": 0.4,
+   "London": 1.0,
+   "Istanbul": 0.6,
+   "Dubai": 0.8
+  },
+  "Travel": {
+   "Car": 0.5,
+   "Boat": 1.0,
+   "Train": 0.25,
+   "Airplane": 0.75
+  },
+  "Duration (weeks)": {
+   "1": 0.3,
+   "2": 0.5333,
+   "3": 0.7667,
+   "4": 1.0
+  },
+  "Activities": {
+   "Walking": 0.75,
+   "Sightseeing": 0.25,
+   "Beach": 0.5,
+   "Nothing": 1.0
+  },
+  "Sleeping": {
+   "Hotel": 0.8,
+   "Appartment": 1.0,
+   "Hostel": 0.6,
+   "Cabin": 0.4,
+   "Camping": 0.2
+  }
+ }
+}

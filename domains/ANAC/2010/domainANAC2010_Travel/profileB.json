@@ -1,0 +1,69 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Atmosphere": 0.2122,
+  "Amusement": 0.0373,
+  "Culinary": 0.2611,
+  "Shopping": 0.0431,
+  "Culture": 0.047,
+  "Sport": 0.028,
+  "Environment": 0.3713
+ },
+ "issues": {
+  "Atmosphere": {
+   "Cultural heritage": 0.1088,
+   "Local traditions": 0.1088,
+   "Political stability": 0.0879,
+   "Security (personal)": 0.0879,
+   "Liveliness": 0.1213,
+   "Turistic activities": 1.0,
+   "Hospitality": 0.5774
+  },
+  "Amusement": {
+   "Nightlife and entertainment": 1.0,
+   "Nightclubs": 0.5758,
+   "Excursion": 0.0874,
+   "Casinos": 0.0977,
+   "Zoo": 0.1105,
+   "Festivals": 0.5758,
+   "Amusement park": 0.1208
+  },
+  "Culinary": {
+   "Local cuisine": 0.7082,
+   "Lunch facilities": 1.0,
+   "International cuisine": 1.0,
+   "Cooking workshops": 0.119
+  },
+  "Shopping": {
+   "Shopping malls": 0.7087,
+   "Markets": 1.0,
+   "Streets": 0.1201,
+   "Small boutiques": 0.1378
+  },
+  "Culture": {
+   "Museum": 0.1204,
+   "Music hall": 0.7094,
+   "Theater": 0.1099,
+   "Art gallery": 0.5785,
+   "Cinema": 1.0,
+   "Congress center": 0.0995
+  },
+  "Sport": {
+   "Bike tours": 1.0,
+   "Hiking": 0.1102,
+   "Indoor activities": 0.1372,
+   "Outdoor activities": 0.7089,
+   "Adventure": 0.1206
+  },
+  "Environment": {
+   "Parks and Gardens": 0.0985,
+   "Square": 1.0,
+   "Historical places": 0.7083,
+   "See, river, etc.": 0.5758,
+   "Monuments": 0.7083,
+   "Special streets": 0.0833,
+   "Palace": 0.1098,
+   "Landscape and nature": 0.5
+  }
+ }
+}

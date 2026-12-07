@@ -1,0 +1,36 @@
+{
+ "Name": "DomainANAC2016_DomainAce",
+ "NumberOfBids": 320,
+ "NumberOfIssues": 4,
+ "IssueValues": [
+  5,
+  4,
+  4,
+  4
+ ],
+ "Opposition": 0.4237,
+ "BalanceScore": 0.0089,
+ "ConflictLevel": 0.5301,
+ "BalanceValue_A": 0.7094,
+ "BalanceValue_B": 0.6916,
+ "BalanceSimilarity": 0.0425,
+ "Product Score": 0.4908,
+ "KalaiSocialWelfare": 1.401,
+ "Nash_A": 0.752,
+ "Nash_B": 0.6528,
+ "Kalai_A": 0.7094,
+ "Kalai_B": 0.6916,
+ "NashBid": "{'a': 'a1', 'b': 'b2', 'c': 'c2', 'd': 'd2'}",
+ "KalaiBid": "{'a': 'a1', 'b': 'b3', 'c': 'c2', 'd': 'd2'}",
+ "ReservationBid": {
+  "a": "a4",
+  "b": "b1",
+  "c": "c4",
+  "d": "d1"
+ },
+ "ReservationValueProfileA": 0.2969,
+ "ReservationValueProfileB": 0.3068,
+ "MinUtility": 0.2297,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2016 (Genius template ANAC2016/AgentSmith); a multilateral (3-party) domain, NegoLog uses the first two profiles, profiles DomainAce_util1.xml (A) and DomainAce_util2.xml (B). Original reservation values 0.3 (A) / 0.3 (B): the reservation bid is the common bid closest to them (utilities 0.30 / 0.31). The discount factors 0.2 / 0.2 are not modelled (no discount in NegoLog)."
+}

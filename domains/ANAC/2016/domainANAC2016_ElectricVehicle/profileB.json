@@ -1,0 +1,22 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "EnergyConsumption": 0.25,
+  "EnginePower": 0.25,
+  "Price": 0.5
+ },
+ "issues": {
+  "EnergyConsumption": {
+   "Low": 1.0,
+   "High": 0.3333
+  },
+  "EnginePower": {
+   "Low": 0.3333,
+   "High": 1.0
+  },
+  "Price": {
+   "Low": 1.0,
+   "High": 0.25
+  }
+ }
+}

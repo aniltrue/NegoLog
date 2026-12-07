@@ -1,0 +1,56 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Electric Vehicle": 0.3053,
+  "Battery Capacity": 0.2394,
+  "Charging Speed": 0.2752,
+  "Weather Condition": 0.1801
+ },
+ "issues": {
+  "Electric Vehicle": {
+   "Tesla Model S P90D ": 0.28,
+   "Honda Fit EV": 0.26,
+   "Nissan Leaf": 0.08,
+   "Toyota RAV4 EV": 0.28,
+   "Mitsubishi i-MiEV": 0.4,
+   "Ford Focus Electric": 0.14,
+   "Fiat 500e": 0.14,
+   "Kia Soul EV": 0.04,
+   "BMW i3": 1.0,
+   "Chevrolet Spark EV": 0.54
+  },
+  "Battery Capacity": {
+   "20KW/KG": 0.4143,
+   "30KW/KG": 0.4286,
+   "60KW/KG": 0.5714,
+   "70KW/KG": 0.7143,
+   "100KW/KG": 1.0
+  },
+  "Charging Speed": {
+   "1": 0.4,
+   "2": 0.4375,
+   "3": 0.475,
+   "4": 0.5125,
+   "5": 0.55,
+   "6": 0.5875,
+   "7": 0.625,
+   "8": 0.6625,
+   "9": 0.7,
+   "10": 0.7375,
+   "11": 0.775,
+   "12": 0.8125,
+   "13": 0.85,
+   "14": 0.8875,
+   "15": 0.925,
+   "16": 0.9625,
+   "17": 1.0
+  },
+  "Weather Condition": {
+   "Sunny": 0.6,
+   "Partly Sunny": 0.6,
+   "Windy": 1.0,
+   "Rainy": 0.2,
+   "Isolated T-Storms": 0.2
+  }
+ }
+}

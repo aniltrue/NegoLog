@@ -1,0 +1,33 @@
+{
+ "Name": "DomainANAC2013_Kitchen",
+ "NumberOfBids": 15625,
+ "NumberOfIssues": 6,
+ "IssueValues": [
+  5,
+  5,
+  5,
+  5,
+  5,
+  5
+ ],
+ "Opposition": 0.063,
+ "BalanceScore": 0.1427,
+ "ConflictLevel": 0.6571,
+ "BalanceValue_A": 0.9549,
+ "BalanceValue_B": 0.956,
+ "BalanceSimilarity": 0.0203,
+ "Product Score": 0.9258,
+ "KalaiSocialWelfare": 1.9109,
+ "Nash_A": 0.9483,
+ "Nash_B": 0.9763,
+ "Kalai_A": 0.9549,
+ "Kalai_B": 0.956,
+ "NashBid": "{'Stoves': 'Gas', 'Refrigerator': 'Four-door French-door', 'Cabinets': 'Maple', 'Countertops': 'Limestone', 'Lighting spots': '10', 'Equipment': 'Oven'}",
+ "KalaiBid": "{'Stoves': 'Gas', 'Refrigerator': 'French-door', 'Cabinets': 'Maple', 'Countertops': 'Limestone', 'Lighting spots': '10', 'Equipment': 'Oven'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.01,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2013 (Genius template anac/y2013/Kitchen), profiles Kitchen-husband.xml (A) and Kitchen-wife.xml (B). No reservation value in the original; no reservation bid. The discount factors 0.8 / 0.8 are not modelled (no discount in NegoLog)."
+}

@@ -1,0 +1,24 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Roles": 0.5001,
+  "Escape Plan": 0.3024,
+  "Money Split": 0.1975
+ },
+ "issues": {
+  "Roles": {
+   "Driver": 1.0,
+   "Hostage Taker": 0.125,
+   "Money Grabber": 0.125
+  },
+  "Escape Plan": {
+   "Car": 1.0,
+   "Hellicopter": 0.3333,
+   "Horse": 0.3333
+  },
+  "Money Split": {
+   "Proportional to Performance": 1.0,
+   "Equally": 0.25
+  }
+ }
+}

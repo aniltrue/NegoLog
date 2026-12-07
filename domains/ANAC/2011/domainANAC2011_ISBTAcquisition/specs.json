@@ -1,0 +1,32 @@
+{
+ "Name": "DomainANAC2011_ISBTAcquisition",
+ "NumberOfBids": 384,
+ "NumberOfIssues": 5,
+ "IssueValues": [
+  4,
+  3,
+  4,
+  4,
+  2
+ ],
+ "Opposition": 0.1249,
+ "BalanceScore": -0.0355,
+ "ConflictLevel": 0.5209,
+ "BalanceValue_A": 0.9029,
+ "BalanceValue_B": 0.92,
+ "BalanceSimilarity": 0.0371,
+ "Product Score": 0.8435,
+ "KalaiSocialWelfare": 1.8233,
+ "Nash_A": 0.94,
+ "Nash_B": 0.8973,
+ "Kalai_A": 0.91,
+ "Kalai_B": 0.9133,
+ "NashBid": "{'Price': '8 million $', 'IP': 'IS receives all IP', 'Stocks': 'BI-Tech founders get 2% + jobs at IS', 'EmployeeAgreements': 'private contracts', 'Legal Liability': 'past activities remains with Bi-Tech'}",
+ "KalaiBid": "{'Price': '8 million $', 'IP': 'BI-Tech founders maintain all IP', 'Stocks': 'BI-Tech founders get 2% + jobs at IS', 'EmployeeAgreements': 'private contracts', 'Legal Liability': 'past activities remains with Bi-Tech'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.5814,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2011 (Genius template anac/y2011/IS_BT_Acquisition), profiles IS_BT_Acquisition_IS_prof.xml (A) and IS_BT_Acquisition_BT_prof.xml (B). The same profiles are also used in ANAC 2012 Acquisition, ANAC 2013 Acquisition. No reservation value in the original; no reservation bid. The discount factors 0.69 / 0.69 are not modelled (no discount in NegoLog)."
+}

@@ -1,0 +1,30 @@
+{
+ "Name": "DomainGenius_AuctionWarsIntegrative",
+ "NumberOfBids": 24,
+ "NumberOfIssues": 3,
+ "IssueValues": [
+  4,
+  3,
+  2
+ ],
+ "Opposition": 0.408,
+ "BalanceScore": -0.0,
+ "ConflictLevel": 0.721,
+ "BalanceValue_A": 0.7647,
+ "BalanceValue_B": 0.6667,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.5098,
+ "KalaiSocialWelfare": 1.4314,
+ "Nash_A": 0.7647,
+ "Nash_B": 0.6667,
+ "Kalai_A": 0.7647,
+ "Kalai_B": 0.6667,
+ "NashBid": "{'Records': '3', 'Lamps': '0', 'Painting': '1'}",
+ "KalaiBid": "{'Records': '3', 'Lamps': '0', 'Painting': '1'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.0,
+ "MaxUtility": 1.0,
+ "Description": "Source: Genius (Lin et al., Computational Intelligence 2014) template auctionwars, profiles auctionwars_integrative_A (A) and auctionwars_integrative_B (B). 3 records, 2 lamps and 1 painting are divided; a value is the number of items of A. The integrative variant: A prefers the records and B prefers the lamps, so both can gain by trading them. No reservation value in the original; no reservation bid."
+}

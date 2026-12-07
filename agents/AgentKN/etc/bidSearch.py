@@ -111,12 +111,17 @@ class bidSearch:
         targetBids = []
         target_bid_util = 0.
         p: float
-        randomnr = random.Random()
+        # NOTE: Own Random object as in the original implementation, which also fixed its seed. It is not seeded by the
+        # tournament seed; thus, the sessions of this agent are not exactly reproducible.
+        randomnr = random.Random(random.getrandbits(64))
 
         currentTempreature = self.START_TEMPERATURE
         newCost = 1.0
         current_cost = 1.0
         issues = self.pref.issues.copy()
+
+        # The utility of the best bid is kept instead of calculating it in each step (same result)
+        max_bid_utility = None if self.maxBid is None else self.pref.get_utility(self.maxBid)
 
         while currentTempreature > self.END_TEMPERATURE:
             next_bid = current_bid.copy()
@@ -127,8 +132,9 @@ class bidSearch:
                 next_bid[issue] = value
                 next_bid_utility = self.pref.get_utility(next_bid)
 
-                if self.maxBid == None or next_bid_utility >= self.pref.get_utility(self.maxBid):
+                if self.maxBid is None or next_bid_utility >= max_bid_utility:
                     self.maxBid = next_bid.copy()
+                    max_bid_utility = next_bid_utility
 
             newCost = abs(threhold - next_bid_utility)
             current_cost = abs(threhold - current_bid_util)
@@ -142,11 +148,11 @@ class bidSearch:
             if current_bid_util >= threhold:
                 if len(targetBids) == 0:
                     targetBids.append(current_bid.copy())
-                    target_bid_util = self.pref.get_utility(current_bid)
+                    target_bid_util = current_bid_util
                 else:
                     if current_bid_util < target_bid_util:
                         targetBids = [current_bid.copy()]
-                        target_bid_util = self.pref.get_utility(current_bid)
+                        target_bid_util = current_bid_util
                     elif current_bid_util == target_bid_util:
                         targetBids.append(current_bid.copy())
 

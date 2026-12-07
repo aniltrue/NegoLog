@@ -1,0 +1,31 @@
+{
+ "Name": "DomainGeniusWeb_JapanTrip",
+ "NumberOfBids": 192,
+ "NumberOfIssues": 4,
+ "IssueValues": [
+  4,
+  4,
+  4,
+  3
+ ],
+ "Opposition": 0.2159,
+ "BalanceScore": -0.1561,
+ "ConflictLevel": 0.4417,
+ "BalanceValue_A": 0.792,
+ "BalanceValue_B": 0.86,
+ "BalanceSimilarity": 0.05,
+ "Product Score": 0.7207,
+ "KalaiSocialWelfare": 1.695,
+ "Nash_A": 0.792,
+ "Nash_B": 0.91,
+ "Kalai_A": 0.855,
+ "Kalai_B": 0.84,
+ "NashBid": "{'place': 'Tokyo', 'budget': '300', 'days': '5', 'purpose': 'Activity'}",
+ "KalaiBid": "{'place': 'Tokyo', 'budget': '900', 'days': '5', 'purpose': 'Activity'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.16,
+ "MaxUtility": 1.0,
+ "Description": "Source: GeniusWeb (Delft University of Technology) example domain japantrip, profiles japantrip1 (A) and japantrip2 (B), as distributed with NegMAS. The profiles have their own reservation bids, with reservation values 0.20 (A) and 0.17 (B), and a NegoLog domain has one reservation bid: not modelled, since no common bid is close to them (the closest has utilities 0.33 / 0.27); no reservation bid."
+}

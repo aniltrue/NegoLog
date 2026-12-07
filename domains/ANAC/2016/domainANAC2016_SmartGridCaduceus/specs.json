@@ -1,0 +1,30 @@
+{
+ "Name": "DomainANAC2016_SmartGridCaduceus",
+ "NumberOfBids": 80,
+ "NumberOfIssues": 3,
+ "IssueValues": [
+  5,
+  4,
+  4
+ ],
+ "Opposition": 0.2942,
+ "BalanceScore": -0.016,
+ "ConflictLevel": 0.756,
+ "BalanceValue_A": 0.7776,
+ "BalanceValue_B": 0.8074,
+ "BalanceSimilarity": 0.1201,
+ "Product Score": 0.6389,
+ "KalaiSocialWelfare": 1.585,
+ "Nash_A": 0.6888,
+ "Nash_B": 0.9275,
+ "Kalai_A": 0.7776,
+ "Kalai_B": 0.8074,
+ "NashBid": "{'Price': '10-20 cent', 'Amount': '0-50 kw', 'Time': '18-00'}",
+ "KalaiBid": "{'Price': '10-20 cent', 'Amount': '0-50 kw', 'Time': '00-06'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.3333,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2016 (Genius template ANAC2016/Caduceus); a multilateral (3-party) domain, NegoLog uses the first two profiles, profiles Smart_Grid_util1.xml (A) and Smart_Grid_util2.xml (B). No reservation value in the original; no reservation bid."
+}

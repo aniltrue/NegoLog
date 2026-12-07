@@ -4,33 +4,36 @@ from agents.AgentKN.etc.negotiatingInfo import negotiatingInfo
 from agents.AgentKN.etc.bidSearch import bidSearch
 from agents.AgentKN.etc.negotiationStrategy import strategy
 from nenv import Bid
+from nenv.utils import reservation_floor
 
 
 class AgentKN(nenv.AbstractAgent):
-    """
+    r"""
         **AgentKN by Keita Nakamura**:
-            AgentKN searches 10 bids that maximize self utility value while randomly shifting the initial bid. In
-            bidding strategy, it decides the bid according to the self utility value and frequency that opponents have
-            offered. First, it searches 10 bids that maximize self utility. Next, it sorts 10 bids by self utility and
-            issue values, frequency, and offers. In searching the local-optimal bids, it uses Simulated Annealing, and
-            searches 10 bids that maximize self utility value while randomly shifting the initial bid. It sorts by the
-            following scores: ::math:: `(utility)+ 0.1^(log10frequency+1)*frequency*utility` is the individual utility,
-            frequency is the sum of the number of values of issues opponents offered in the previous rounds. In
-            acceptance strategy, it accepts when the utility value of the opponents bid exceeded the threshold at that
-            time. The threshold is decided as the following equation: :math: `threshold(t) = 1 − (1 − emax(t))∗tα` (
-            emax(t) is the estimated the opponent’s maximum utility, and α(¿1) is the parameter of conseccing to the
-            emax(t). It estimates max utility value that opponents may offer:
+            AgentKN searches 10 bids that maximize its own utility via Simulated Annealing, and offers the one with the
+            best score, which combines its own utility with how frequently the opponent has offered the values of the
+            bid. It accepts an offer whose utility exceeds a threshold that concedes over time towards the estimated
+            maximum utility that the opponent may offer. [Aydogan2021]_
+
+            In searching the local-optimal bids, it searches 10 bids that maximize its own utility while randomly
+            shifting the initial bid. Then, it sorts these bids by the following score:
+            :math:`utility + 0.1^{\log_{10} frequency + 1} \cdot frequency \cdot utility`, where *utility* is its own
+            utility and *frequency* is the sum of the number of times the opponent offered the issue values of the bid
+            in the previous rounds. The acceptance threshold is :math:`threshold(t) = 1 - (1 - e_{max}(t)) \cdot
+            t^{\alpha}`, where :math:`e_{max}(t)` is the estimated maximum utility of the opponent's offers and
+            :math:`\alpha > 1` is the concession parameter towards :math:`e_{max}(t)`. It estimates the maximum utility
+            that the opponent may offer as follows:
 
             .. math::
-                emax(t)=µ(t)+(1 − \mu(t))d(t)
+                e_{max}(t) = \mu(t) + (1 - \mu(t)) d(t)
 
-                d(t)= (\sqrt{3}\sigma(t)) / (\sqrt{\mu(t)(1 − \mu(t)})
+                d(t) = \frac{\sqrt{3} \sigma(t)}{\sqrt{\mu(t) (1 - \mu(t))}}
 
-            (µ(t): Average of utility values that the opponent have offered, d(t):Estimated width of the bid range of
-            the opponent, which uses the concession strategy, σ(t): Standard deviation of utility value that the
-            opponent has offered) [Aydogan2021]_
+            where :math:`\mu(t)` is the average utility of the opponent's offers, :math:`d(t)` is the estimated width
+            of the bid range of the opponent, which uses the concession strategy, and :math:`\sigma(t)` is the standard
+            deviation of the utilities of the opponent's offers.
 
-        ANAC 2017 Nash product category finalist.
+        ANAC 2017 Nash product category runner-up.
 
         .. [Aydogan2021] Reyhan Aydoğan, Katsuhide Fujita, Tim Baarslag, Catholijn M. Jonker, and Takayuki Ito. ANAC 2017: Repeated multilateral negotiation league. In Advances in Auto- mated Negotiations, pages 101–115, Singapore, 2021. Springer Singapore.
     """
@@ -57,6 +60,7 @@ class AgentKN(nenv.AbstractAgent):
         self.history = []
         self.negotiatingInfo.updateOpponentsNum(1)
 
+    @reservation_floor
     def act(self, t: float) -> nenv.Action:
         self.negotiatingInfo.updateTimeScale(t)
 

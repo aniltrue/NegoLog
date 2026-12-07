@@ -1,0 +1,60 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Social Security": 0.1373,
+  "Labor tax": 0.0521,
+  "Environmental tax": 0.052,
+  "Usage of army": 0.0922,
+  "Immigration policy": 0.2583,
+  "Stay or leave EU": 0.228,
+  "National or globalized economy": 0.06,
+  "Drug policy": 0.1201
+ },
+ "issues": {
+  "Social Security": {
+   "no welfare and no health insurance": 0.375,
+   "welfare and no health insurance": 0.125,
+   "no welfare and health insurance": 1.0,
+   "welfare and health insurance": 0.375
+  },
+  "Labor tax": {
+   "Low labor tax": 1.0,
+   "Medium labor tax": 0.375,
+   "High labor tax": 0.125
+  },
+  "Environmental tax": {
+   "Low tax": 1.0,
+   "Medium tax": 0.3,
+   "High tax": 0.0
+  },
+  "Usage of army": {
+   "No army": 0.1429,
+   "Army just for defence": 0.7143,
+   "Army for peace mission": 0.2857,
+   "Army for offencive missions": 1.0
+  },
+  "Immigration policy": {
+   "Closed borders": 1.0,
+   "Just refugees": 0.2,
+   "Just people from the EU": 0.1,
+   "People from the EU and refugees": 0.1,
+   "Open borders": 0.0
+  },
+  "Stay or leave EU": {
+   "stay": 0.0,
+   "leave": 1.0
+  },
+  "National or globalized economy": {
+   "Only dependent on national products": 1.0,
+   "Mostly dependent on national products, but some export": 0.2,
+   "somewhat dependent on export": 0.1,
+   "mostly dependent on export": 0.0
+  },
+  "Drug policy": {
+   "All drugs legal": 0.0,
+   "Softdrugs legal": 0.1,
+   "Softdrugs tolerated": 0.1,
+   "All drugs illegal": 1.0
+  }
+ }
+}

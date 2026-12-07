@@ -1,0 +1,31 @@
+{
+ "Name": "DomainANAC2015_Car",
+ "NumberOfBids": 240,
+ "NumberOfIssues": 4,
+ "IssueValues": [
+  4,
+  4,
+  5,
+  3
+ ],
+ "Opposition": 0.2343,
+ "BalanceScore": -0.0388,
+ "ConflictLevel": 0.3702,
+ "BalanceValue_A": 0.8901,
+ "BalanceValue_B": 0.8086,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.7197,
+ "KalaiSocialWelfare": 1.672,
+ "Nash_A": 0.8901,
+ "Nash_B": 0.8086,
+ "Kalai_A": 0.8124,
+ "Kalai_B": 0.8596,
+ "NashBid": "{'Brand': 'Kia', 'Car Type': 'SUV', 'Colour': 'Green', 'Additional Features': 'Luxury'}",
+ "KalaiBid": "{'Brand': 'Kia', 'Car Type': 'Station Wagon', 'Colour': 'Black', 'Additional Features': 'Luxury'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.1668,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2015 (Genius template ANAC2015/group5-car_domain); a multilateral (3-party) domain, NegoLog uses the first two profiles, profiles car-Profile1.xml (A) and car-Profile2.xml (B). No reservation value in the original; no reservation bid."
+}

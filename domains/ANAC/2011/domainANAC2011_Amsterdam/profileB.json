@@ -1,0 +1,49 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Venue": 0.15,
+  "Time of arrival": 0.12,
+  "Day of the week": 0.21,
+  "Duration": 0.32,
+  "Transportation": 0.13,
+  "Souvenirs": 0.07
+ },
+ "issues": {
+  "Venue": {
+   "Shopping": 1.0,
+   "Museum": 0.25,
+   "Dancing": 0.5,
+   "Diner": 0.75
+  },
+  "Time of arrival": {
+   "Morning": 0.3333,
+   "Afternoon": 0.6667,
+   "Evening": 1.0
+  },
+  "Day of the week": {
+   "Monday": 0.1667,
+   "Tuesday": 0.3333,
+   "Wednesday": 0.5,
+   "Thursday": 0.6667,
+   "Friday": 0.6667,
+   "Saturday": 1.0,
+   "Sunday": 1.0
+  },
+  "Duration": {
+   "One day": 0.3333,
+   "One night": 0.6667,
+   "One week": 1.0
+  },
+  "Transportation": {
+   "Public transport": 0.3333,
+   "Car": 1.0,
+   "Combination": 0.6667
+  },
+  "Souvenirs": {
+   "None": 0.25,
+   "Tulips": 0.75,
+   "Cheese": 0.0,
+   "Waterpipe": 1.0
+  }
+ }
+}

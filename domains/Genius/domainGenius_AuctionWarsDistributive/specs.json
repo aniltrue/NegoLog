@@ -1,0 +1,30 @@
+{
+ "Name": "DomainGenius_AuctionWarsDistributive",
+ "NumberOfBids": 24,
+ "NumberOfIssues": 3,
+ "IssueValues": [
+  4,
+  3,
+  2
+ ],
+ "Opposition": 0.6931,
+ "BalanceScore": -0.0,
+ "ConflictLevel": 0.9457,
+ "BalanceValue_A": 0.52,
+ "BalanceValue_B": 0.5,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.26,
+ "KalaiSocialWelfare": 1.02,
+ "Nash_A": 0.52,
+ "Nash_B": 0.5,
+ "Kalai_A": 0.52,
+ "Kalai_B": 0.5,
+ "NashBid": "{'Records': '1', 'Lamps': '2', 'Painting': '1'}",
+ "KalaiBid": "{'Records': '1', 'Lamps': '2', 'Painting': '1'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.0,
+ "MaxUtility": 1.0,
+ "Description": "Source: Genius (Lin et al., Computational Intelligence 2014) template auctionwars, profiles auctionwars_distributive_A (A) and auctionwars_distributive_B (B). 3 records, 2 lamps and 1 painting are divided; a value is the number of items of A. The distributive variant: both value the records and lamps in the same order, so the gain of one is the loss of the other. No reservation value in the original; no reservation bid."
+}

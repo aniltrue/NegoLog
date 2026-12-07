@@ -1,0 +1,38 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Segmentation": 0.3996,
+  "Water Canal": 0.2012,
+  "Park": 0.1001,
+  "Functionality": 0.2991
+ },
+ "issues": {
+  "Segmentation": {
+   "all to one(farmer)": 0.0,
+   "all to one(cons. comp.)": 1.0,
+   "all to one(municipality)": 0.0,
+   "all to two(farmer & mun.)": 0.0,
+   "all to two(farmer & cons. comp.)": 0.5,
+   "all to two(mun. & cons. comp.)": 0.5,
+   "33%,33%,33%": 0.3
+  },
+  "Water Canal": {
+   "Big": 0.2,
+   "Medium": 1.0,
+   "Small": 0.8,
+   "None": 0.4
+  },
+  "Park": {
+   "Big": 0.0,
+   "Medium": 0.3,
+   "Small": 0.6,
+   "None": 1.0
+  },
+  "Functionality": {
+   "Farming": 0.05,
+   "Commercial": 1.0,
+   "Housing": 0.8,
+   "Industrial": 0.7
+  }
+ }
+}

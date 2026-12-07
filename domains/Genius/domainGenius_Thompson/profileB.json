@@ -1,0 +1,47 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Signing bonus": 0.17,
+  "Job assignment": 0.08,
+  "Moving expense coverage": 0.06,
+  "Insurance coverage": 0.28,
+  "Salary": 0.41
+ },
+ "issues": {
+  "Signing bonus": {
+   "10%": 0.0,
+   "8%": 0.25,
+   "6%": 0.5,
+   "4%": 0.75,
+   "2%": 1.0
+  },
+  "Job assignment": {
+   "Division A": 0.0,
+   "Division B": 0.25,
+   "Division C": 0.5,
+   "Division D": 0.75,
+   "Division E": 1.0
+  },
+  "Moving expense coverage": {
+   "100%": 0.0,
+   "90%": 0.25,
+   "80%": 0.5,
+   "70%": 0.75,
+   "60%": 1.0
+  },
+  "Insurance coverage": {
+   "100%": 0.0,
+   "80%": 0.25,
+   "60%": 0.5,
+   "20%": 0.75,
+   "0%": 1.0
+  },
+  "Salary": {
+   "$40,000": 0.0,
+   "$38,000": 0.25,
+   "$36,000": 0.5,
+   "$34,000": 0.75,
+   "$32,000": 1.0
+  }
+ }
+}

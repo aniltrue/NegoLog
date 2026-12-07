@@ -1,0 +1,30 @@
+{
+ "Name": "DomainANAC2015_BankRobbery",
+ "NumberOfBids": 18,
+ "NumberOfIssues": 3,
+ "IssueValues": [
+  3,
+  3,
+  2
+ ],
+ "Opposition": 0.2152,
+ "BalanceScore": -0.2785,
+ "ConflictLevel": 0.4183,
+ "BalanceValue_A": 0.7984,
+ "BalanceValue_B": 0.9246,
+ "BalanceSimilarity": 0.2016,
+ "Product Score": 0.8255,
+ "KalaiSocialWelfare": 1.723,
+ "Nash_A": 1.0,
+ "Nash_B": 0.8255,
+ "Kalai_A": 0.7984,
+ "Kalai_B": 0.9246,
+ "NashBid": "{'Roles': 'Driver', 'Escape Plan': 'Car', 'Money Split': 'Proportional to Performance'}",
+ "KalaiBid": "{'Roles': 'Driver', 'Escape Plan': 'Hellicopter', 'Money Split': 'Proportional to Performance'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.2127,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2015 (Genius template ANAC2015/group3-bank_robbery); a multilateral (3-party) domain, NegoLog uses the first two profiles, profiles Bank_Robbery_util1.xml (A) and Bank_Robbery_util2.xml (B). Original reservation values 0.2 (A) / 0.2 (B): not modelled, since no common bid is close to them (the closest has utilities 0.21 / 0.59); no reservation bid."
+}

@@ -1,6 +1,6 @@
 # Run from the repository root:
 #   python run.py tournament_configurations/quickstart.yaml
-# Two role-swapped sessions on a bundled 27-bid domain.
+# Two role-swapped sessions on a bundled 252-bid domain.
 deadline_time: null
 deadline_round: 20
 
@@ -8,7 +8,7 @@ agents:
   - BoulwareAgent
   - ConcederAgent
 domains:
-  - "0"
+  - "NoNoise_S_OppMed_BalZero_2"
 
 # BidSpaceLogger supplies the distance columns used by TournamentSummaryLogger.
 loggers:
@@ -17,8 +17,9 @@ loggers:
   - EstimatorMetricLogger
 estimators:
   - BayesianOpponentModel
-  - CUHKFrequencyOpponentModel
+  - CUHKOpponentModel
 
+pairing_scheme: RoundRobin
 self_negotiation: false
 repeat: 1
 # A new run replaces this directory. Change it to retain an earlier run.
@@ -26,3 +27,4 @@ result_dir: results/quickstart
 seed: 1234
 shuffle: false
 drawing_format: matplotlib-PNG
+log_format: CSV

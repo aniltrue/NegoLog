@@ -1,0 +1,32 @@
+{
+ "Name": "DomainANAC2015_NewSportHall",
+ "NumberOfBids": 243,
+ "NumberOfIssues": 5,
+ "IssueValues": [
+  3,
+  3,
+  3,
+  3,
+  3
+ ],
+ "Opposition": 0.0352,
+ "BalanceScore": -0.0098,
+ "ConflictLevel": 0.1379,
+ "BalanceValue_A": 0.9648,
+ "BalanceValue_B": 1.0,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.9647,
+ "KalaiSocialWelfare": 1.9647,
+ "Nash_A": 0.9648,
+ "Nash_B": 1.0,
+ "Kalai_A": 0.9648,
+ "Kalai_B": 1.0,
+ "NashBid": "{'grandstand': 'normal grandstand', 'Floor': 'Wood', 'Sports bar': 'Big bar', 'Budget for aparatusses': '\u20ac10,000', 'Amount of dressing rooms': '6'}",
+ "KalaiBid": "{'grandstand': 'normal grandstand', 'Floor': 'Wood', 'Sports bar': 'Big bar', 'Budget for aparatusses': '\u20ac10,000', 'Amount of dressing rooms': '6'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.1085,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2015 (Genius template ANAC2015/group2-new_sporthal); a multilateral (3-party) domain, NegoLog uses the first two profiles, profiles New_sporthal_util1.xml (A) and New_sporthal_util2.xml (B). No reservation value in the original; no reservation bid."
+}

@@ -1,2 +1,2 @@
-# Keep the hashed, vendored public source identical across checkout platforms.
-agents/CBOM/** text eol=lf
+# Shell scripts must keep LF endings to run on macOS, Linux and Git Bash.
+*.sh text eol=lf

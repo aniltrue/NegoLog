@@ -1,0 +1,47 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Location": 0.0501,
+  "Morning Slot": 0.2553,
+  "Afternoon Slot": 0.1412,
+  "Evening Slot": 0.4354,
+  "Drinks": 0.0931,
+  "Date": 0.0249
+ },
+ "issues": {
+  "Location": {
+   "Tu Delft": 0.25,
+   "Erasumus": 0.5,
+   "TU Eindhoven": 0.75,
+   "TU Twente": 1.0
+  },
+  "Morning Slot": {
+   "Mr. Bidarra": 0.25,
+   "Mr. Eisemann": 0.5,
+   "Mr. Bossos": 0.75,
+   "Mr. Goedeovergeburen": 1.0
+  },
+  "Afternoon Slot": {
+   "Mr. Talkolot": 0.3333,
+   "Mr. Ahuff": 0.6667,
+   "Miss. Getbizzy": 1.0
+  },
+  "Evening Slot": {
+   "Mr. Gates": 0.25,
+   "Mr. Umbertotan": 0.5,
+   "Mr. Han": 0.75,
+   "Mr. LeeLoo": 1.0
+  },
+  "Drinks": {
+   "Coffee & Thee": 0.3333,
+   "Alcoholic beverages": 0.6667,
+   "non-Alcoholic beverages": 1.0
+  },
+  "Date": {
+   "September": 0.25,
+   "October": 0.5,
+   "November": 0.75,
+   "December": 1.0
+  }
+ }
+}

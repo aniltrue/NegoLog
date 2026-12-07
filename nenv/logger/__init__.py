@@ -23,3 +23,7 @@ from nenv.logger.BidSpaceLogger import BidSpaceLogger
 from nenv.logger.EstimatorOnlyFinalMetricLogger import EstimatorOnlyFinalMetricLogger
 from nenv.logger.EstimatedBidSpaceLogger import EstimatedBidSpaceLogger
 from nenv.logger.EstimatedParetoLogger import EstimatedParetoLogger
+from nenv.logger.StatisticalTestLogger import StatisticalTestLogger
+from nenv.logger.EstimatorStatisticalTestLogger import EstimatorStatisticalTestLogger
+from nenv.logger.DomainCorrelationLogger import DomainCorrelationLogger
+from nenv.logger.EstimatorDomainCorrelationLogger import EstimatorDomainCorrelationLogger

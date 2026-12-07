@@ -1,0 +1,857 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Running NegoLog from Python" href="python_api.html"><link rel="prev" title="Analyzing the Logs" href="log_analysis.html">
+        <link rel="prefetch" href="../_static/negolog-light.svg" as="image">
+        <link rel="prefetch" href="../_static/negolog-dark.svg" as="image">
+
+    <link rel="shortcut icon" href="../_static/favicon.svg"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>Generating Domains - NegoLog 2.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=50264194" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f0f0f0;
+  --color-code-foreground: black;
+  --color-brand-primary: #125b80;
+  --color-brand-content: #125b80;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  --color-brand-primary: #6cb8e0;
+  --color-brand-content: #6cb8e0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  --color-brand-primary: #6cb8e0;
+  --color-brand-content: #6cb8e0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">NegoLog 2.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/negolog-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/negolog-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">NegoLog 2.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/concepts.html">Core Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../user_guide/configuration.html">Tournament Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_guide/results.html">Results and Logs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_guide/components.html">Built-in Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_guide/domains.html">Negotiation Domains</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_guide/web_ui.html">Web UI</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="first_agent.html">Your First Agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="agent_with_opponent_model.html">Using an Opponent Model in an Agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="learning_agent.html">Learning Across Sessions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="opponent_model.html">Your First Opponent Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="logger.html">Your First Logger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pairing_scheme.html">Custom Pairing Schemes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="log_analysis.html">Analyzing the Logs</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Generating Domains</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python_api.html">Running NegoLog from Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../api/index.html">API Reference</a><input aria-label="Toggle navigation of API Reference" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/core.html">Core (nenv)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/opponent_models.html">Opponent Models (opponent_models)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/loggers.html">Loggers (nenv.logger)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/pairing_schemes.html">Pairing Schemes (nenv.PairingScheme)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/utils.html">Utilities (nenv.utils)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/agents.html">Agents (agents)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/domain_generator.html">Domain Generator (domain_generator)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/aniltrue/NegoLog/blob/master/tutorials/domain_generation.rst?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/aniltrue/NegoLog/edit/master/tutorials/domain_generation.rst" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="generating-domains">
+<h1>Generating Domains<a class="headerlink" href="#generating-domains" title="Link to this heading">¶</a></h1>
+<p>NegoLog can generate negotiation domains with the desired size, opposition and balance score. This tutorial shows
+how to generate domains via the Web UI and Python, how to create a domain from your own profiles, and how to use the
+generated domains in a tournament. See <a class="reference internal" href="../user_guide/domains.html"><span class="doc">Negotiation Domains</span></a> for the structure of a domain.</p>
+<section id="what-you-can-control">
+<h2>What you can control<a class="headerlink" href="#what-you-can-control" title="Link to this heading">¶</a></h2>
+<p>A random domain is described by a <strong>request</strong>. All fields have defaults:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 15.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DomainName</span></code></p></td>
+<td></td>
+<td><p>Domain name, i.e., <code class="docutils literal notranslate"><span class="pre">X</span></code> of <code class="docutils literal notranslate"><span class="pre">domains/domainX/</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Namespace</span></code></p></td>
+<td><p>None</p></td>
+<td><p>Optional namespace of the domain, i.e., <code class="docutils literal notranslate"><span class="pre">domains/&lt;namespace&gt;/domainX/</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">A/B</span></code>). The Web UI, the
+API and the domain bundles use it; in Python, give it to <code class="docutils literal notranslate"><span class="pre">CatalogManager.add(...,</span> <span class="pre">namespace=...)</span></code>. See
+<a class="reference internal" href="#namespaces"><span class="std std-ref">Namespaces</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MinIssues</span></code>, <code class="docutils literal notranslate"><span class="pre">MaxIssues</span></code></p></td>
+<td><p>3, 6</p></td>
+<td><p>Range of the number of issues (1 - 26). Each sample draws the number of issues from it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MinValues</span></code>, <code class="docutils literal notranslate"><span class="pre">MaxValues</span></code></p></td>
+<td><p>3, 6</p></td>
+<td><p>Range of the number of values of each issue (1 - 26).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MinSize</span></code>, <code class="docutils literal notranslate"><span class="pre">MaxSize</span></code></p></td>
+<td><p>0, 100000</p></td>
+<td><p>Range of the domain size (number of bids). A sample whose size is out of the range is rejected.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ReservationProfileA</span></code>, <code class="docutils literal notranslate"><span class="pre">ReservationProfileB</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Target reservation values of the profiles in [0, 1]. After the profiles are found, the reservation bid of the
+domain is the bid whose utilities are the closest to them (<code class="docutils literal notranslate"><span class="pre">BidSpace.get_common_bid</span></code>). A <code class="docutils literal notranslate"><span class="pre">None</span></code> value is
+ignored; if both are <code class="docutils literal notranslate"><span class="pre">None</span></code>, the domain has no reservation bid (i.e., the reservation values are 0).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MinOpposition</span></code>, <code class="docutils literal notranslate"><span class="pre">MaxOpposition</span></code></p></td>
+<td><p>0.0, 1.0</p></td>
+<td><p>Range of the opposition. A higher opposition means a more competitive domain.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MinBalance</span></code>, <code class="docutils literal notranslate"><span class="pre">MaxBalance</span></code></p></td>
+<td><p>0.0, 0.05</p></td>
+<td><p>Range of the absolute balance score. A balance score close to 0 means the domain does not favor any side.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MinUtility</span></code>, <code class="docutils literal notranslate"><span class="pre">MaxUtility</span></code></p></td>
+<td><p>None, None</p></td>
+<td><p>If both are given, the value utilities of each issue are rescaled into [<code class="docutils literal notranslate"><span class="pre">MinUtility</span></code>, <code class="docutils literal notranslate"><span class="pre">MaxUtility</span></code>];
+otherwise, the best value of each issue has the utility 1.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ApplyNoise</span></code></p></td>
+<td><p>True</p></td>
+<td><p>Add random (Gaussian) noise to the profiles for more diverse domains. Without noise, both profiles are the
+same.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MaxSamples</span></code></p></td>
+<td><p>1000</p></td>
+<td><p>Maximum number of samples (at most 100000). The generation fails if none of them satisfies the constraints.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Decimals</span></code></p></td>
+<td><p>4</p></td>
+<td><p>Decimal places of the issue weights and value utilities (the issue weights still sum to 1). The constraints
+are checked on the rounded profiles. The created and edited domains are also rounded to 4 decimal places.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Description</span></code></p></td>
+<td><p>None</p></td>
+<td><p>Description of the domain, saved in <code class="docutils literal notranslate"><span class="pre">specs.json</span></code> and as the last column of the catalog.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Seed</span></code></p></td>
+<td><p>None</p></td>
+<td><p>Random seed. The same request with the same seed generates the same domain; the reservation values do not
+change the profiles, so they can vary with the same seed. The generator uses its own random generator, so the
+global <code class="docutils literal notranslate"><span class="pre">random</span></code> and NumPy generators are not changed.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The generator draws the number of issues and values and the profiles at random until they satisfy the size,
+opposition and balance score ranges. It stops as soon as it finds one. Each rejected sample slightly widens the
+range it violates (the size by 1 bid, the opposition and the balance score by 0.00001), so the ranges are relaxed
+gradually; if no domain satisfies them within <code class="docutils literal notranslate"><span class="pre">MaxSamples</span></code> samples, the generation fails. The generated domains mostly have a low opposition (below 0.2); a
+higher opposition is rarely or never reached.</p>
+<section id="generator-settings">
+<h3>Generator settings<a class="headerlink" href="#generator-settings" title="Link to this heading">¶</a></h3>
+<p>The settings that apply to all generated, created and edited domains are in <code class="docutils literal notranslate"><span class="pre">domain_generator/config.yaml</span></code>:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">metric_decimals</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span><span class="w">     </span><span class="c1"># Decimal places of the domain information in specs.json and the catalog</span>
+<span class="nt">bid_space_dpi</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">200</span><span class="w">     </span><span class="c1"># Resolution of bid_space.jpg</span>
+<span class="nt">bid_space_quality</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">90</span><span class="w">  </span><span class="c1"># JPEG quality of bid_space.jpg (1 - 95)</span>
+</pre></div>
+</div>
+<p>A missing setting takes its default value, and an invalid one raises an error. The file is read once when
+<code class="docutils literal notranslate"><span class="pre">domain_generator</span></code> is imported, so restart the Web UI after changing it.</p>
+</section>
+</section>
+<section id="generating-via-the-web-ui">
+<h2>Generating via the Web UI<a class="headerlink" href="#generating-via-the-web-ui" title="Link to this heading">¶</a></h2>
+<p>Start the Web UI (<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">app.py</span></code>) and open <strong>Domains &gt; Generate</strong>:</p>
+<ol class="arabic simple">
+<li><p>Give the domain name and the <strong>number of domains</strong>. For several domains, the name becomes a prefix: <code class="docutils literal notranslate"><span class="pre">Test</span></code>
+with 3 domains creates <code class="docutils literal notranslate"><span class="pre">Test1</span></code>, <code class="docutils literal notranslate"><span class="pre">Test2</span></code> and <code class="docutils literal notranslate"><span class="pre">Test3</span></code>.</p></li>
+<li><p>Optionally, give a namespace (e.g., <code class="docutils literal notranslate"><span class="pre">Bundles/Small</span></code>) and a description of the domains (shown in the domain
+list). The namespace is created if it does not exist.</p></li>
+<li><p>Give the ranges of the number of issues, the number of values and the size, the optional reservation values and
+the opposition and balance score ranges. The
+<span class="guilabel">?</span> icons explain each field.</p></li>
+<li><p>Optionally, open <strong>Advanced</strong> to give a seed for reproducible domains (each domain uses <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">+</span> <span class="pre">index</span></code>), the
+decimal places of the profiles, or the maximum number of samples.</p></li>
+<li><p>Click <strong>Generate</strong>. The generated domains are saved into <code class="docutils literal notranslate"><span class="pre">domains/</span></code> and added to the catalog,
+<code class="docutils literal notranslate"><span class="pre">domains/catalog.xlsx</span></code>.</p></li>
+</ol>
+<p>Then, open <strong>Domains &gt; Show</strong> to see the bid space and the profiles of the generated domains, or to edit them.</p>
+</section>
+<section id="generating-via-python">
+<h2>Generating via Python<a class="headerlink" href="#generating-via-python" title="Link to this heading">¶</a></h2>
+<p>Create a <a class="reference internal" href="../api/domain_generator.html#domain_generator.RequestModel.RequestModel" title="domain_generator.RequestModel.RequestModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">RequestModel</span></code></a> and give it to
+<a class="reference internal" href="../api/domain_generator.html#domain_generator.DomainGenerator.generate_random_domain" title="domain_generator.DomainGenerator.generate_random_domain"><code class="xref py py-func docutils literal notranslate"><span class="pre">generate_random_domain()</span></code></a> via
+<a class="reference internal" href="../api/domain_generator.html#domain_generator.CatalogManager.CatalogManager.add" title="domain_generator.CatalogManager.CatalogManager.add"><code class="xref py py-meth docutils literal notranslate"><span class="pre">CatalogManager.add</span></code></a>, which saves the domain and adds it
+to the catalog:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">domain_generator</span><span class="w"> </span><span class="kn">import</span> <span class="n">CatalogManager</span><span class="p">,</span> <span class="n">RequestModel</span><span class="p">,</span> <span class="n">generate_random_domain</span>
+
+<span class="n">request</span> <span class="o">=</span> <span class="n">RequestModel</span><span class="p">(</span><span class="n">DomainName</span><span class="o">=</span><span class="s2">"Tutorial"</span><span class="p">,</span> <span class="n">MinIssues</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">MaxIssues</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">MinValues</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">MaxValues</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+                       <span class="n">MaxSize</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">ReservationProfileA</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">ReservationProfileB</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
+                       <span class="n">MinOpposition</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">MaxOpposition</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
+                       <span class="n">MinBalance</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">MaxBalance</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
+                       <span class="n">Description</span><span class="o">=</span><span class="s2">"Balanced domain."</span><span class="p">,</span>
+                       <span class="n">Seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+
+<span class="n">row</span> <span class="o">=</span> <span class="n">CatalogManager</span><span class="p">()</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">generate_random_domain</span><span class="p">,</span> <span class="n">request</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"Size"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"IssueValues"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"Opposition"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"BalanceScore"</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>The returned row is the catalog row of the domain (size, number of values of each issue, opposition, balance score,
+Nash &amp; Kalai points, etc.). It also reports the conflict level of NegMAS (<code class="docutils literal notranslate"><span class="pre">ConflictLevel</span></code>) and the balance values
+of the MiCRO analysis (<code class="docutils literal notranslate"><span class="pre">BalanceValueA</span></code>, <code class="docutils literal notranslate"><span class="pre">BalanceValueB</span></code> and their distance to the Nash point,
+<code class="docutils literal notranslate"><span class="pre">BalanceSimilarity</span></code>); these are only measured, not generator constraints (see
+<a class="reference internal" href="../user_guide/domains.html"><span class="doc">Negotiation Domains</span></a>). The domain is saved into <code class="docutils literal notranslate"><span class="pre">domains/domainTutorial/</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>domains/domainTutorial/
+├── profileA.json
+├── profileB.json
+├── specs.json       ← The same information as the catalog row
+└── bid_space.jpg    ← Bid space with the Pareto frontier, Nash and Kalai points
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">generate_random_domain(request)</span></code> alone only saves the domain folder. A domain must be in the catalog to be used
+in a tournament, so prefer <code class="docutils literal notranslate"><span class="pre">CatalogManager().add</span></code>. A domain with the same name is replaced.</p>
+</div>
+<p>The field names are the same as in the Web UI and the API (e.g., <code class="docutils literal notranslate"><span class="pre">MaxSize</span></code>, not <code class="docutils literal notranslate"><span class="pre">max_size</span></code>), so a request can also be
+loaded from a JSON or YAML file via <code class="docutils literal notranslate"><span class="pre">RequestModel(**data)</span></code>. An unknown field is refused.</p>
+<section id="generating-a-bundle-of-domains">
+<h3>Generating a bundle of domains<a class="headerlink" href="#generating-a-bundle-of-domains" title="Link to this heading">¶</a></h3>
+<p>A <a class="reference internal" href="../api/domain_generator.html#domain_generator.BundleModel.BundleModel" title="domain_generator.BundleModel.BundleModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">BundleModel</span></code></a> generates one domain for each combination of the given size ranges,
+opposition ranges, balance score ranges and value utility ranges, <code class="docutils literal notranslate"><span class="pre">repeat</span></code> times each. The domains are named as the
+optional <code class="docutils literal notranslate"><span class="pre">prefix</span></code> followed by their order (e.g., <code class="docutils literal notranslate"><span class="pre">Bundle1</span></code>, <code class="docutils literal notranslate"><span class="pre">Bundle2</span></code>, … or <code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">2</span></code>, … without a
+prefix), continuing from the last number of the prefix in the catalog, so the existing domains are kept. They are
+placed into the optional <code class="docutils literal notranslate"><span class="pre">namespace</span></code>:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 20.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prefix</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>Prefix of the domain names; empty for numbered names only.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">namespace</span></code></p></td>
+<td><p>None</p></td>
+<td><p>Namespace of the domains (e.g., <code class="docutils literal notranslate"><span class="pre">Bundles/Small</span></code>), created if it does not exist. <code class="docutils literal notranslate"><span class="pre">null</span></code> places them
+directly into <code class="docutils literal notranslate"><span class="pre">domains/</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">size_ranges</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[[0,</span> <span class="pre">100000]]</span></code></p></td>
+<td><p>Domain size (number of bids) ranges as <code class="docutils literal notranslate"><span class="pre">[minimum,</span> <span class="pre">maximum]</span></code> pairs.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">opposition_ranges</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[[0.0,</span> <span class="pre">1.0]]</span></code></p></td>
+<td><p>Opposition ranges as <code class="docutils literal notranslate"><span class="pre">[minimum,</span> <span class="pre">maximum]</span></code> pairs in [0, 1].</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">balance_ranges</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[[0.0,</span> <span class="pre">0.05]]</span></code></p></td>
+<td><p>Absolute balance score ranges as <code class="docutils literal notranslate"><span class="pre">[minimum,</span> <span class="pre">maximum]</span></code> pairs in [0, 1].</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">utility_ranges</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[null]</span></code></p></td>
+<td><p>Value utility ranges as <code class="docutils literal notranslate"><span class="pre">[minimum,</span> <span class="pre">maximum]</span></code> pairs in [0, 1] (the minimum must be less than the maximum), or
+<code class="docutils literal notranslate"><span class="pre">null</span></code> for no rescaling.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">repeat</span></code></p></td>
+<td><p>1</p></td>
+<td><p>Number of domains for each combination.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_try</span></code></p></td>
+<td><p>3</p></td>
+<td><p>Maximum number of attempts for each domain. A domain that does not satisfy its constraints is tried again
+with another seed.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">seed</span></code></p></td>
+<td><p>None</p></td>
+<td><p>Random seed. The i-th domain (starting from 0) gets <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">+</span> <span class="pre">i</span></code> in its first attempt and <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">+</span> <span class="pre">i</span> <span class="pre">+</span> <span class="pre">k</span> <span class="pre">*</span> <span class="pre">N</span></code>
+in its k-th retry, where <code class="docutils literal notranslate"><span class="pre">N</span></code> is the number of domains; so all seeds are distinct, and adding retries does not
+change the domains generated in the first attempt. Without a seed, each attempt is random.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">settings</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{}</span></code></p></td>
+<td><p>Other fields of the request shared by all domains, with the same keys as above (e.g., <code class="docutils literal notranslate"><span class="pre">ReservationProfileA</span></code>,
+<code class="docutils literal notranslate"><span class="pre">MinIssues</span></code>, <code class="docutils literal notranslate"><span class="pre">MaxValues</span></code>, <code class="docutils literal notranslate"><span class="pre">MaxSamples</span></code>). The fields determined by the bundle (e.g., <code class="docutils literal notranslate"><span class="pre">MaxSize</span></code>, <code class="docutils literal notranslate"><span class="pre">Namespace</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Seed</span></code>) are not allowed. Each domain describes its combination unless a <code class="docutils literal notranslate"><span class="pre">Description</span></code> is given.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The bundle is validated before any domain is generated. Then, the domains are generated in order and added to the
+catalog; a domain with the same name is replaced. A domain that does not satisfy its constraints (i.e.,
+<code class="docutils literal notranslate"><span class="pre">DomainGenerationError</span></code>) is tried again with another seed; after <code class="docutils literal notranslate"><span class="pre">max_try</span></code> attempts, it is skipped (its name is
+left unused) and the others are still generated. The names of the skipped domains are reported at the end, and the
+script exits with code 1 if any domain is skipped. A conflict between a domain name and a namespace (i.e.,
+<code class="docutils literal notranslate"><span class="pre">NamespaceConflictError</span></code>) stops the generation.</p>
+<p>Write the bundle as a YAML file (see <code class="docutils literal notranslate"><span class="pre">domain_generator/bundle_example.yaml</span></code>):</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">prefix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Example</span>
+<span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Examples/Bundle</span><span class="w">   </span><span class="c1"># Optional</span>
+<span class="nt">size_ranges</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1000</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1000</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">10000</span><span class="p p-Indicator">]</span>
+<span class="nt">opposition_ranges</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.1</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.2</span><span class="p p-Indicator">]</span>
+<span class="nt">repeat</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<span class="nt">max_try</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="nt">seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">42</span>
+<span class="nt">settings</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">MinIssues</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="w">  </span><span class="nt">MaxIssues</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6</span>
+<span class="w">  </span><span class="nt">ReservationProfileA</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.2</span>
+<span class="w">  </span><span class="nt">ReservationProfileB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.2</span>
+</pre></div>
+</div>
+<p>and run it from the repository root. The arguments override the values in the file, and a bundle can also be given
+only via the arguments:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>python<span class="w"> </span>generate_domains.py<span class="w"> </span>domain_generator/bundle_example.yaml
+<span class="gp">$ </span>python<span class="w"> </span>generate_domains.py<span class="w"> </span>domain_generator/bundle_example.yaml<span class="w"> </span>--size-ranges<span class="w"> </span><span class="o">[</span><span class="m">0</span>,500<span class="o">]</span><span class="w"> </span>--opposition-ranges<span class="w"> </span><span class="o">[</span><span class="m">0</span>.0,0.1<span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="m">0</span>.1,0.2<span class="o">]</span>
+<span class="gp">$ </span>python<span class="w"> </span>generate_domains.py<span class="w"> </span>--prefix<span class="w"> </span>Small<span class="w"> </span>--namespace<span class="w"> </span>Bundles/Small<span class="w"> </span>--size-ranges<span class="w"> </span><span class="o">[</span><span class="m">0</span>,50<span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="m">50</span>,100<span class="o">]</span><span class="w"> </span>--settings<span class="w"> </span><span class="s2">"{MaxIssues: 3, Decimals: 3}"</span>
+</pre></div>
+</div>
+<p>Each list item is parsed as in YAML (e.g., <code class="docutils literal notranslate"><span class="pre">[0.1,0.2]</span></code>, without spaces). <code class="docutils literal notranslate"><span class="pre">--root</span></code> changes the domain directory
+(<code class="docutils literal notranslate"><span class="pre">domains</span></code> by default), and <code class="docutils literal notranslate"><span class="pre">--help</span></code> lists all arguments. The same bundle can be generated via Python:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">domain_generator</span><span class="w"> </span><span class="kn">import</span> <span class="n">BundleModel</span><span class="p">,</span> <span class="n">generate_domain_bundle</span><span class="p">,</span> <span class="n">load_domain_bundle</span>
+
+<span class="n">bundle</span> <span class="o">=</span> <span class="n">BundleModel</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"Example"</span><span class="p">,</span> <span class="n">namespace</span><span class="o">=</span><span class="s2">"Examples/Bundle"</span><span class="p">,</span> <span class="n">size_ranges</span><span class="o">=</span><span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">),</span> <span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">10000</span><span class="p">)],</span>
+                     <span class="n">opposition_ranges</span><span class="o">=</span><span class="p">[(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">)],</span> <span class="n">repeat</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="c1"># or: bundle = load_domain_bundle("domain_generator/bundle_example.yaml")</span>
+
+<span class="n">rows</span><span class="p">,</span> <span class="n">failed</span> <span class="o">=</span> <span class="n">generate_domain_bundle</span><span class="p">(</span><span class="n">bundle</span><span class="p">)</span>  <span class="c1"># Catalog rows, names of the skipped domains</span>
+</pre></div>
+</div>
+<p>The output shows the progress of each domain:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[1/8] Example1: Size=450, Opposition=0.0, BalanceScore=-0.037
+[2/8] Example2: Size=900, Opposition=0.0591, BalanceScore=0.0357
+...
+Generated domains: 8 (in 'domains').
+</pre></div>
+</div>
+<p>A failed attempt is reported with its seed and the reason before the next attempt:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[&lt;i&gt;/&lt;n&gt;] &lt;name&gt; failed (attempt &lt;k&gt;/&lt;max_try&gt;, seed &lt;seed&gt;): No domain satisfies the size, opposition and
+balance score constraints in 1000 samples (the lowest error: &lt;error&gt;).
+</pre></div>
+</div>
+<p>The same bundle can also be generated via the Web UI: open <strong>Domains &gt; Generate bundle</strong>, give the optional prefix,
+namespace and description, and add a row for each size and range. The number of domains (at most 100) is shown next
+to <strong>Generate</strong>, and the shared settings (reservation values, noise and the <strong>Advanced</strong> parameters) apply to all
+domains. The skipped domains are reported after the generation.</p>
+</section>
+<section id="if-the-generation-fails">
+<h3>If the generation fails<a class="headerlink" href="#if-the-generation-fails" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">DomainGenerationError</span></code> is raised when no domain satisfies the constraints within the maximum number of
+samples; its <code class="docutils literal notranslate"><span class="pre">best_error</span></code> is the lowest error reached (the distance of the opposition and absolute balance score to
+their requested ranges; infinite if no sample has a size in the range). In that case:</p>
+<ul class="simple">
+<li><p>Widen the opposition or balance score range, or lower the opposition: an opposition above 0.2 is rarely reached.</p></li>
+<li><p>Check that the size range can be reached with the ranges of the number of issues and values.</p></li>
+<li><p>Increase <code class="docutils literal notranslate"><span class="pre">MaxSamples</span></code>.</p></li>
+<li><p>Try another seed, or enable the noise (<code class="docutils literal notranslate"><span class="pre">ApplyNoise=True</span></code>); without noise, both profiles are the same, so the
+opposition is 0. A domain bundle tries other seeds itself (<code class="docutils literal notranslate"><span class="pre">max_try</span></code>).</p></li>
+<li><p>Check whether the ranges are reasonable for the size: a very small domain has only a few possible outcomes, so
+extreme opposition values may not be reachable.</p></li>
+</ul>
+<p>A <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> (<code class="docutils literal notranslate"><span class="pre">pydantic.ValidationError</span></code>) is raised for an invalid request, e.g., a minimum greater than its
+maximum.</p>
+</section>
+</section>
+<section id="creating-a-domain-from-your-own-profiles">
+<h2>Creating a domain from your own profiles<a class="headerlink" href="#creating-a-domain-from-your-own-profiles" title="Link to this heading">¶</a></h2>
+<p>To define the profiles yourself, e.g., to reproduce a domain from a paper, use
+<a class="reference internal" href="../api/domain_generator.html#domain_generator.DomainGenerator.generate_domain" title="domain_generator.DomainGenerator.generate_domain"><code class="xref py py-func docutils literal notranslate"><span class="pre">generate_domain()</span></code></a> with the issue weights and the value utilities of both
+profiles. Both profiles must have the same issues and values:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">domain_generator</span><span class="w"> </span><span class="kn">import</span> <span class="n">CatalogManager</span><span class="p">,</span> <span class="n">generate_domain</span>
+
+<span class="n">issue_weights_a</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Price"</span><span class="p">:</span> <span class="mf">0.6</span><span class="p">,</span> <span class="s2">"Delivery"</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">}</span>
+<span class="n">issue_weights_b</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Price"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span> <span class="s2">"Delivery"</span><span class="p">:</span> <span class="mf">0.7</span><span class="p">}</span>
+
+<span class="n">issues_a</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Price"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"Low"</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">,</span> <span class="s2">"Medium"</span><span class="p">:</span> <span class="mf">0.6</span><span class="p">,</span> <span class="s2">"High"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">},</span>
+            <span class="s2">"Delivery"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"Fast"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span> <span class="s2">"Slow"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">}}</span>
+<span class="n">issues_b</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Price"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"Low"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">"Medium"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">"High"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">},</span>
+            <span class="s2">"Delivery"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"Fast"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">"Slow"</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">}}</span>
+
+<span class="n">row</span> <span class="o">=</span> <span class="n">CatalogManager</span><span class="p">()</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">generate_domain</span><span class="p">,</span> <span class="s2">"Shop"</span><span class="p">,</span> <span class="n">issue_weights_a</span><span class="p">,</span> <span class="n">issue_weights_b</span><span class="p">,</span> <span class="n">issues_a</span><span class="p">,</span> <span class="n">issues_b</span><span class="p">,</span>
+                           <span class="n">reservation_bid</span><span class="o">=</span><span class="p">{</span><span class="s2">"Price"</span><span class="p">:</span> <span class="s2">"Medium"</span><span class="p">,</span> <span class="s2">"Delivery"</span><span class="p">:</span> <span class="s2">"Slow"</span><span class="p">})</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"Opposition"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"BalanceScore"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"ReservationValueA"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"ReservationValueB"</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>The weights are normalized while loading the profiles, i.e., the issue weights sum to 1. The reservation bid is
+optional; without it, the reservation values are 0. The same can be done in the Web UI via <strong>Domains &gt; Create
+manually</strong>, which previews the bid space before saving.</p>
+</section>
+<section id="using-the-generated-domains">
+<h2>Using the generated domains<a class="headerlink" href="#using-the-generated-domains" title="Link to this heading">¶</a></h2>
+<p>Refer to a generated domain by its name in the tournament configuration:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">domains</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"Tutorial"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"Shop"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"Example1"</span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+<p>or on the command line:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>run.py<span class="w"> </span>--agents<span class="w"> </span>BoulwareAgent<span class="w"> </span>ConcederAgent<span class="w"> </span>--domains<span class="w"> </span>Tutorial<span class="w"> </span>Shop<span class="w"> </span>--deadline-round<span class="w"> </span><span class="m">100</span>
+</pre></div>
+</div>
+<p>To inspect a domain in Python:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">nenv</span><span class="w"> </span><span class="kn">import</span> <span class="n">BidSpace</span><span class="p">,</span> <span class="n">domain_loader</span>
+
+<span class="n">preference_a</span><span class="p">,</span> <span class="n">preference_b</span> <span class="o">=</span> <span class="n">domain_loader</span><span class="p">(</span><span class="s2">"Tutorial"</span><span class="p">)</span>
+<span class="n">bid_space</span> <span class="o">=</span> <span class="n">BidSpace</span><span class="p">(</span><span class="n">preference_a</span><span class="p">,</span> <span class="n">preference_b</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">bid_space</span><span class="p">),</span> <span class="n">bid_space</span><span class="o">.</span><span class="n">calculate_opposition</span><span class="p">(),</span> <span class="n">bid_space</span><span class="o">.</span><span class="n">nash_point</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="converting-domains-to-other-platforms">
+<span id="converting-domains"></span><h2>Converting domains to other platforms<a class="headerlink" href="#converting-domains-to-other-platforms" title="Link to this heading">¶</a></h2>
+<p>The domain generator is not limited to NegoLog (the previous version could only write the domains for Genius): the
+generated (or bundled) domains can be used in Genius, GeniusWeb, NegMAS and NEGOTIATOR. <code class="docutils literal notranslate"><span class="pre">--platforms</span></code> of
+<code class="docutils literal notranslate"><span class="pre">generate_domains.py</span></code> generates the bundle in a temporary directory and converts each domain into
+<code class="docutils literal notranslate"><span class="pre">&lt;output&gt;/&lt;platform&gt;/&lt;name&gt;/</span></code>; <code class="docutils literal notranslate"><span class="pre">negolog</span></code> also keeps the domains in the catalog. <code class="docutils literal notranslate"><span class="pre">convert_domains.py</span></code> converts
+domains (or whole namespaces) that are already in the catalog:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>python<span class="w"> </span>generate_domains.py<span class="w"> </span>domain_generator/bundle_example.yaml<span class="w"> </span>--platforms<span class="w"> </span>genius<span class="w"> </span>geniusweb<span class="w"> </span>negmas<span class="w"> </span>negotiator
+<span class="gp">$ </span>python<span class="w"> </span>generate_domains.py<span class="w"> </span>--prefix<span class="w"> </span>Small<span class="w"> </span>--size-ranges<span class="w"> </span><span class="o">[</span><span class="m">0</span>,100<span class="o">]</span><span class="w"> </span>--platforms<span class="w"> </span>negolog<span class="w"> </span>genius<span class="w"> </span>--output<span class="w"> </span>converted_domains
+<span class="gp">$ </span>python<span class="w"> </span>convert_domains.py<span class="w"> </span>Small<span class="w"> </span>Human/NEGOTIATOR<span class="w"> </span>--platforms<span class="w"> </span>geniusweb<span class="w"> </span>negotiator
+</pre></div>
+</div>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 35.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Platform</p></th>
+<th class="head"><p>Files</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">genius</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;name&gt;.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_profileA.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_profileB.xml</span></code></p></td>
+<td><p>Genius XML (domain template and additive utility spaces). Genius divides the evaluations of each issue by
+their maximum, so the evaluations are the value utilities divided by their maximum, and the issue weights are
+multiplied by it; the issue weights sum to the maximum utility of the profile (1 only if each issue has a value
+with utility 1). The reservation value is the utility of the reservation bid; no discount. Add the domain to
+Genius’ <code class="docutils literal notranslate"><span class="pre">domainrepository.xml</span></code> (or via the GUI) to use it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">geniusweb</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;name&gt;.json</span></code>, <code class="docutils literal notranslate"><span class="pre">profileA.json</span></code>, <code class="docutils literal notranslate"><span class="pre">profileB.json</span></code>, <code class="docutils literal notranslate"><span class="pre">specials.json</span></code></p></td>
+<td><p>GeniusWeb JSON as in the profiles server and the ANL templates: <code class="docutils literal notranslate"><span class="pre">LinearAdditiveUtilitySpace</span></code> profiles with
+the domain and the reservation bid; <code class="docutils literal notranslate"><span class="pre">specials.json</span></code> has the size, opposition, Nash and Kalai bids and the
+Pareto frontier as in the ANL domains. <code class="docutils literal notranslate"><span class="pre">--geniusweb-value-key</span> <span class="pre">discreteutils</span></code> writes the value utilities with the
+key that NegMAS reads (<code class="docutils literal notranslate"><span class="pre">DiscreteValueSetUtilities</span></code> by default, as in GeniusWeb Python).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">negmas</span></code></p></td>
+<td><p>Same as <code class="docutils literal notranslate"><span class="pre">genius</span></code></p></td>
+<td><p>NegMAS loads the folder via <code class="docutils literal notranslate"><span class="pre">negmas.inout.Scenario.load(folder)</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">negotiator</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">domain.json</span></code>, <code class="docutils literal notranslate"><span class="pre">profileA.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">profileB.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">study.json</span></code></p></td>
+<td><p>NEGOTIATOR domain JSON, importable domain XML with a complete profile, and a study configuration with the
+assigned human and agent profiles (<code class="docutils literal notranslate"><span class="pre">--human-profile</span></code>: the human gets profile <code class="docutils literal notranslate"><span class="pre">A</span></code> by default).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All platforms calculate the same utilities and reservation values as NegoLog. GeniusWeb and NEGOTIATOR require the
+issue weights to sum to 1, which holds for the generated domains. The same can be done via Python:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">domain_generator</span><span class="w"> </span><span class="kn">import</span> <span class="n">BundleModel</span><span class="p">,</span> <span class="n">convert_domain</span><span class="p">,</span> <span class="n">generate_converted_bundle</span>
+
+<span class="n">rows</span><span class="p">,</span> <span class="n">failed</span> <span class="o">=</span> <span class="n">generate_converted_bundle</span><span class="p">(</span><span class="n">BundleModel</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"Example"</span><span class="p">,</span> <span class="n">size_ranges</span><span class="o">=</span><span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">)]),</span> <span class="p">[</span><span class="s2">"genius"</span><span class="p">,</span> <span class="s2">"geniusweb"</span><span class="p">],</span>
+                                         <span class="s2">"converted_domains"</span><span class="p">)</span>
+<span class="n">convert_domain</span><span class="p">(</span><span class="s2">"domains/Human/NEGOTIATOR/domainNEGOTIATOR_HolidayA"</span><span class="p">,</span> <span class="s2">"negmas"</span><span class="p">,</span> <span class="s2">"converted_domains"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="managing-the-catalog">
+<h2>Managing the catalog<a class="headerlink" href="#managing-the-catalog" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="../api/domain_generator.html#domain_generator.CatalogManager.CatalogManager" title="domain_generator.CatalogManager.CatalogManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">CatalogManager</span></code></a> lists and removes the domains together with their folders:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">domain_generator</span><span class="w"> </span><span class="kn">import</span> <span class="n">CatalogManager</span>
+
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">CatalogManager</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">names</span><span class="p">)</span>                 <span class="c1"># Domain names</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>         <span class="c1"># Catalog as a pandas DataFrame</span>
+
+<span class="n">catalog</span><span class="o">.</span><span class="n">remove</span><span class="p">([</span><span class="s2">"Tutorial"</span><span class="p">,</span> <span class="s2">"Shop"</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>Each change keeps the domain folders and the catalog consistent: if a step fails, the previous domains and catalog
+are kept.</p>
+<section id="namespaces">
+<span id="id1"></span><h3>Namespaces<a class="headerlink" href="#namespaces" title="Link to this heading">¶</a></h3>
+<p>A <strong>namespace</strong> groups the domains into a folder, i.e., <code class="docutils literal notranslate"><span class="pre">domains/&lt;namespace&gt;/domainX/</span></code>. A namespace can have
+several levels separated by <code class="docutils literal notranslate"><span class="pre">/</span></code>, e.g., <code class="docutils literal notranslate"><span class="pre">Bundles/Small</span></code> is the <code class="docutils literal notranslate"><span class="pre">Small</span></code> branch of <code class="docutils literal notranslate"><span class="pre">Bundles</span></code>. The namespace of
+each domain is the <code class="docutils literal notranslate"><span class="pre">Namespace</span></code> column of the catalog (empty for the domains directly in <code class="docutils literal notranslate"><span class="pre">domains/</span></code>).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">domain_generator</span><span class="w"> </span><span class="kn">import</span> <span class="n">CatalogManager</span><span class="p">,</span> <span class="n">RequestModel</span><span class="p">,</span> <span class="n">generate_random_domain</span>
+
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">CatalogManager</span><span class="p">()</span>
+<span class="n">request</span> <span class="o">=</span> <span class="n">RequestModel</span><span class="p">(</span><span class="n">DomainName</span><span class="o">=</span><span class="s2">"Small1"</span><span class="p">,</span> <span class="n">MaxSize</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">Seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="n">catalog</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">generate_random_domain</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">namespace</span><span class="o">=</span><span class="s2">"Bundles/Small"</span><span class="p">)</span>  <span class="c1"># domains/Bundles/Small/domainSmall1/</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">namespace</span><span class="p">(</span><span class="s2">"Small1"</span><span class="p">))</span>    <span class="c1"># Bundles/Small</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">namespaces</span><span class="p">())</span>           <span class="c1"># ['Bundles', 'Bundles/Small'], including the parents</span>
+</pre></div>
+</div>
+<p>The namespace is created if it does not exist; otherwise, the domain is added into it. Replacing a domain with
+another namespace moves it, and a namespace without any domain is removed. The catalog manager checks the names
+before any change:</p>
+<ul class="simple">
+<li><p>The domain names are unique in all namespaces, so a domain is still referred to by its name alone.</p></li>
+<li><p>A domain name cannot be the same as a namespace or one of its parents (e.g., a domain <code class="docutils literal notranslate"><span class="pre">Bundles</span></code> and the namespace
+<code class="docutils literal notranslate"><span class="pre">Bundles/Small</span></code>), compared case-insensitively. Otherwise, <code class="docutils literal notranslate"><span class="pre">NamespaceConflictError</span></code> is raised and nothing is
+changed.</p></li>
+</ul>
+<p>A tournament can be given a namespace instead of listing its domains, e.g., <code class="docutils literal notranslate"><span class="pre">domains:</span> <span class="pre">[&quot;Bundles&quot;]</span></code> adds all domains
+of <code class="docutils literal notranslate"><span class="pre">Bundles</span></code> and <code class="docutils literal notranslate"><span class="pre">Bundles/Small</span></code>. See <a class="reference internal" href="../user_guide/domains.html#using-a-domain-in-a-tournament"><span class="std std-ref">Using a domain in a tournament</span></a>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>NegoLog enumerates all bids of a domain. Domains with more than several hundred thousand bids make the analysis
+(e.g., Pareto frontier and opponent model evaluation) slow. The Web UI limits the size to 100,000 bids.</p>
+</div>
+</section>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="python_api.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Running NegoLog from Python</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="log_analysis.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Analyzing the Logs</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2024-2026, Anıl Doğru, Mehmet Onur Keskin &amp; Reyhan Aydoğan
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            <div class="icons">
+              <a class="muted-link " href="https://github.com/aniltrue/NegoLog" aria-label="GitHub"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a>
+              
+            </div>
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Generating Domains</a><ul>
+<li><a class="reference internal" href="#what-you-can-control">What you can control</a><ul>
+<li><a class="reference internal" href="#generator-settings">Generator settings</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#generating-via-the-web-ui">Generating via the Web UI</a></li>
+<li><a class="reference internal" href="#generating-via-python">Generating via Python</a><ul>
+<li><a class="reference internal" href="#generating-a-bundle-of-domains">Generating a bundle of domains</a></li>
+<li><a class="reference internal" href="#if-the-generation-fails">If the generation fails</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#creating-a-domain-from-your-own-profiles">Creating a domain from your own profiles</a></li>
+<li><a class="reference internal" href="#using-the-generated-domains">Using the generated domains</a></li>
+<li><a class="reference internal" href="#converting-domains-to-other-platforms">Converting domains to other platforms</a></li>
+<li><a class="reference internal" href="#managing-the-catalog">Managing the catalog</a><ul>
+<li><a class="reference internal" href="#namespaces">Namespaces</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=51b770b3"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=ad52b534"></script>
+    </body>
+</html>

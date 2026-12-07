@@ -1,0 +1,33 @@
+{
+ "Name": "DomainANAC2011_Car",
+ "NumberOfBids": 15625,
+ "NumberOfIssues": 6,
+ "IssueValues": [
+  5,
+  5,
+  5,
+  5,
+  5,
+  5
+ ],
+ "Opposition": 0.0954,
+ "BalanceScore": 0.0056,
+ "ConflictLevel": 0.6582,
+ "BalanceValue_A": 0.9267,
+ "BalanceValue_B": 0.9336,
+ "BalanceSimilarity": 0.0136,
+ "Product Score": 0.8741,
+ "KalaiSocialWelfare": 1.8651,
+ "Nash_A": 0.9403,
+ "Nash_B": 0.9296,
+ "Kalai_A": 0.9335,
+ "Kalai_B": 0.9316,
+ "NashBid": "{'CD player': 'standard', 'Extra speakers': 'standard', 'Airconditioning': 'standard', 'Tow hedge': 'meager', 'Tow hedge2': 'fairly good', 'Tow hedge3': 'fairly good'}",
+ "KalaiBid": "{'CD player': 'standard', 'Extra speakers': 'standard', 'Airconditioning': 'standard', 'Tow hedge': 'meager', 'Tow hedge2': 'standard', 'Tow hedge3': 'fairly good'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.0,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2011 (Genius template anac/y2011/Car), profiles adg_deal.xml (A) and adg_deal2.xml (B). The same profiles are also used in ANAC 2012 Car. No reservation value in the original; no reservation bid."
+}

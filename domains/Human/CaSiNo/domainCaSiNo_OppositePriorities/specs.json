@@ -1,0 +1,30 @@
+{
+ "Name": "DomainCaSiNo_OppositePriorities",
+ "NumberOfBids": 64,
+ "NumberOfIssues": 3,
+ "IssueValues": [
+  4,
+  4,
+  4
+ ],
+ "Opposition": 0.5944,
+ "BalanceScore": 0.0,
+ "ConflictLevel": 0.8456,
+ "BalanceValue_A": 0.5278,
+ "BalanceValue_B": 0.5278,
+ "BalanceSimilarity": 0.1111,
+ "Product Score": 0.3372,
+ "KalaiSocialWelfare": 1.1667,
+ "Nash_A": 0.6389,
+ "Nash_B": 0.5278,
+ "Kalai_A": 0.6389,
+ "Kalai_B": 0.5278,
+ "NashBid": "{'Food': '3', 'Water': '2', 'Firewood': '0'}",
+ "KalaiBid": "{'Food': '3', 'Water': '2', 'Firewood': '0'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.0,
+ "MaxUtility": 1.0,
+ "Description": "Source: CaSiNo campsite negotiation dataset (Chawla et al., NAACL 2021). Three packages each of Food, Water and Firewood are divided; a value is the number of packages of A. Each package gives 5 / 4 / 3 points for the high / medium / low priority item (max. 36 points, utility = points / 36). A: Food high, Water medium, Firewood low; B: Food low, Water medium, Firewood high; opposite priorities (395 of 1030 dialogues have different highest and lowest priorities (incl. this one)). The walk-away payoff is 5 points each (0.14): not modelled, since no common bid is close to them (the closest has utilities 0.47 / 0.36); no reservation bid."
+}

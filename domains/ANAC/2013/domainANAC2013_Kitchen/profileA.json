@@ -1,0 +1,55 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Stoves": 0.3039,
+  "Refrigerator": 0.1664,
+  "Cabinets": 0.0482,
+  "Countertops": 0.1963,
+  "Lighting spots": 0.0701,
+  "Equipment": 0.2151
+ },
+ "issues": {
+  "Stoves": {
+   "Ceramic": 0.8,
+   "Electrical": 0.7,
+   "Induction": 1.0,
+   "Gas": 0.95,
+   "Hybrid": 0.98
+  },
+  "Refrigerator": {
+   "Traditional": 0.72,
+   "Side-by-side": 0.85,
+   "Top-refrigerator/bottom freezer": 1.0,
+   "French-door": 0.97,
+   "Four-door French-door": 0.93
+  },
+  "Cabinets": {
+   "Pine": 0.69,
+   "Maple": 0.87,
+   "Oak": 0.92,
+   "Cherry": 0.95,
+   "Mahogany": 1.0
+  },
+  "Countertops": {
+   "Granite": 0.99,
+   "Limestone": 0.96,
+   "Marble": 0.8,
+   "Inox": 1.0,
+   "Acrylic": 0.76
+  },
+  "Lighting spots": {
+   "3": 0.82,
+   "5": 0.97,
+   "10": 1.0,
+   "15": 0.94,
+   "20": 0.75
+  },
+  "Equipment": {
+   "Dishwasher": 1.0,
+   "Coffee machine": 0.73,
+   "Microwave": 0.98,
+   "Water Boiler": 0.79,
+   "Oven": 0.95
+  }
+ }
+}

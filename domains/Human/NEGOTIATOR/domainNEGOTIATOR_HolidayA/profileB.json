@@ -1,0 +1,35 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Accommodation": 0.3,
+  "Destination": 0.4,
+  "Events": 0.1,
+  "Season": 0.2
+ },
+ "issues": {
+  "Accommodation": {
+   "Caravan": 0.5,
+   "Hotel": 0.25,
+   "House": 1.0,
+   "Boat": 0.75
+  },
+  "Destination": {
+   "Barcelona": 0.5,
+   "Rome": 0.25,
+   "London": 1.0,
+   "Boston": 0.75
+  },
+  "Events": {
+   "Show": 0.5,
+   "Shopping": 0.25,
+   "Museum": 1.0,
+   "Sports": 0.75
+  },
+  "Season": {
+   "Winter": 0.5,
+   "Summer": 0.25,
+   "Spring": 1.0,
+   "Fall": 0.75
+  }
+ }
+}

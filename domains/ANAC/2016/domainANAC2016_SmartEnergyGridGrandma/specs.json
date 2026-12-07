@@ -1,0 +1,30 @@
+{
+ "Name": "DomainANAC2016_SmartEnergyGridGrandma",
+ "NumberOfBids": 984,
+ "NumberOfIssues": 3,
+ "IssueValues": [
+  41,
+  4,
+  6
+ ],
+ "Opposition": 0.1784,
+ "BalanceScore": 0.0373,
+ "ConflictLevel": 0.455,
+ "BalanceValue_A": 0.8425,
+ "BalanceValue_B": 0.882,
+ "BalanceSimilarity": 0.1041,
+ "Product Score": 0.8025,
+ "KalaiSocialWelfare": 1.7478,
+ "Nash_A": 0.9466,
+ "Nash_B": 0.8478,
+ "Kalai_A": 0.8772,
+ "Kalai_B": 0.8706,
+ "NashBid": "{'Energy Price': '50', 'Energy cost distribution over day': 'Morning', 'Energy source': 'Solar'}",
+ "KalaiBid": "{'Energy Price': '44', 'Energy cost distribution over day': 'Morning', 'Energy source': 'Solar'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.1448,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2016 (Genius template ANAC2016/Grandma); a multilateral (3-party) domain, NegoLog uses the first two profiles, profiles Smart_Energy_Grid_util1.xml (A) and Smart_Energy_Grid_util2.xml (B). No reservation value in the original; no reservation bid."
+}

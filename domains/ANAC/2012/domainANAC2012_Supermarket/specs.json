@@ -1,0 +1,40 @@
+{
+ "Name": "DomainANAC2012_Supermarket",
+ "NumberOfBids": 112896,
+ "NumberOfIssues": 6,
+ "IssueValues": [
+  4,
+  8,
+  7,
+  8,
+  7,
+  9
+ ],
+ "Opposition": 0.3466,
+ "BalanceScore": 0.0289,
+ "ConflictLevel": 0.4782,
+ "BalanceValue_A": 0.77,
+ "BalanceValue_B": 0.715,
+ "BalanceSimilarity": 0.085,
+ "Product Score": 0.5814,
+ "KalaiSocialWelfare": 1.51,
+ "Nash_A": 0.855,
+ "Nash_B": 0.68,
+ "Kalai_A": 0.75,
+ "Kalai_B": 0.76,
+ "NashBid": "{'Bread type': 'Baguette', 'Fruit': 'Strawberries', 'Snacks': 'Chocolate bars', 'Spreads': 'Egg Salad', 'Vegetables': 'Tomatos', 'Drinks': 'Energy Drinks'}",
+ "KalaiBid": "{'Bread type': 'Plain bread', 'Fruit': 'Strawberries', 'Snacks': 'Popcorn', 'Spreads': 'Egg Salad', 'Vegetables': 'Tomatos', 'Drinks': 'Energy Drinks'}",
+ "ReservationBid": {
+  "Bread type": "Plain bread",
+  "Fruit": "Melons",
+  "Snacks": "Cookies",
+  "Spreads": "Sandwichspread",
+  "Vegetables": "Broccoli",
+  "Drinks": "Coca Cola"
+ },
+ "ReservationValueProfileA": 0.5,
+ "ReservationValueProfileB": 0.5,
+ "MinUtility": 0.1,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2012 (Genius template anac/y2012/Supermarket), profiles Supermarket-A-prof1.xml (A) and Supermarket-A-prof2.xml (B). Original reservation values 0.5 (A) / 0.5 (B): the reservation bid is the common bid closest to them (utilities 0.50 / 0.50). The discount factors 0.75 / 0.75 are not modelled (no discount in NegoLog)."
+}

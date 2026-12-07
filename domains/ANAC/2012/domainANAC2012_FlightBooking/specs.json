@@ -1,0 +1,34 @@
+{
+ "Name": "DomainANAC2012_FlightBooking",
+ "NumberOfBids": 36,
+ "NumberOfIssues": 3,
+ "IssueValues": [
+  4,
+  3,
+  3
+ ],
+ "Opposition": 0.326,
+ "BalanceScore": 0.0146,
+ "ConflictLevel": 0.7159,
+ "BalanceValue_A": 0.7375,
+ "BalanceValue_B": 0.9,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.6638,
+ "KalaiSocialWelfare": 1.55,
+ "Nash_A": 0.7375,
+ "Nash_B": 0.9,
+ "Kalai_A": 0.825,
+ "Kalai_B": 0.725,
+ "NashBid": "{'price': '150000yen', 'DepartureAirPort': 'Narita', 'DepartureDate': 'Sep3_2011'}",
+ "KalaiBid": "{'price': '200000yen', 'DepartureAirPort': 'Narita', 'DepartureDate': 'Sep3_2011'}",
+ "ReservationBid": {
+  "price": "300000yen",
+  "DepartureAirPort": "Kansai",
+  "DepartureDate": "Sep2_2011"
+ },
+ "ReservationValueProfileA": 0.5666,
+ "ReservationValueProfileB": 0.475,
+ "MinUtility": 0.275,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2012 (Genius template anac/y2012/FlightBooking), profiles FlightBooking-A-prof1.xml (A) and FlightBooking-A-prof2.xml (B). The same profiles are also used in the GeniusWeb example domain flightbooking (with renamed values). Original reservation values 0.5 (A) / 0.5 (B): the reservation bid is the common bid closest to them (utilities 0.57 / 0.47). The discount factors 1 / 0.5 are not modelled (no discount in NegoLog)."
+}

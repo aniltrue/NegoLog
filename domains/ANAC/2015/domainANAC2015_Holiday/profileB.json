@@ -1,0 +1,42 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Destination": 0.3847,
+  "Duration": 0.3541,
+  "Budget": 0.0861,
+  "Activities": 0.0881,
+  "Transportation": 0.087
+ },
+ "issues": {
+  "Destination": {
+   "London": 1.0,
+   "Paris": 0.25,
+   "Amsterdam": 0.5,
+   "Miami": 0.75
+  },
+  "Duration": {
+   "3": 1.0,
+   "7": 0.25,
+   "10": 0.5,
+   "14": 0.75
+  },
+  "Budget": {
+   "400": 0.25,
+   "700": 0.5,
+   "1000": 0.75,
+   "1500": 1.0
+  },
+  "Activities": {
+   "Museum": 0.25,
+   "Sport": 0.5,
+   "Restaurant": 0.75,
+   "Historical Places": 1.0
+  },
+  "Transportation": {
+   "Car": 0.25,
+   "Bus": 0.5,
+   "Train": 0.75,
+   "Air Plane": 1.0
+  }
+ }
+}

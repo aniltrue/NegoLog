@@ -1,56 +1,43 @@
 import warnings
 from nenv.Preference import domain_loader
 from nenv.BidSpace import BidSpace, BidPoint
-from nenv.logger.AbstractLogger import AbstractLogger, SessionLogs, Session, LogRow, ExcelLog
-from typing import Union, Optional
-from nenv.utils.tournament_graphs import plt, DRAWING_FORMAT
-from typing import List
+from nenv.logger.AbstractLogger import AbstractLogger, Session, LogRow, LogTable
+from nenv.utils.tournament_graphs import plt, MATPLOTLIB_STYLE, PNG_DPI, SURFACE_COLOR, TEXT_PRIMARY, \
+    TEXT_SECONDARY, series_style
+from typing import List, Optional, Tuple
+from matplotlib.colors import to_rgba
 import numpy as np
+import pandas as pd
 import os
-import matplotlib
-matplotlib.use('Agg')  # Agg backend for file-based rendering
 
 
 class UtilityDistributionLogger(AbstractLogger):
     """
-        UtilityDistributionLogger logs the offered utility distribution and draws them.
+        UtilityDistributionLogger logs the offered utility distribution and draws it.
     """
-    def on_session_end(self, final_row: LogRow, session: Union[Session, SessionLogs]) -> LogRow:
-        # Collect utility values
-        utility_a, utility_b = [], []
-        opp_utility_a, opp_utility_b = [], []
+    def on_session_end(self, final_row: LogRow, session: Session) -> LogRow:
+        offers = session.session_log.to_data_frame("Session").reindex(
+            columns=["Who", "Action", "AgentAUtility", "AgentBUtility"])
+        offers = offers.loc[offers["Action"].eq("Offer")]
 
-        for log_row in session.session_log.log_rows["Session"]:
-            if log_row["Action"] != "Offer":
-                continue
+        # Utility values of the offers of each agent, and the opponent utility values of these offers
+        values = {
+            ("A", ""): offers.loc[offers["Who"].eq("A"), "AgentAUtility"].to_numpy(dtype=float),
+            ("B", ""): offers.loc[offers["Who"].ne("A"), "AgentBUtility"].to_numpy(dtype=float),
+            ("A", "Opponent"): offers.loc[offers["Who"].eq("A"), "AgentBUtility"].to_numpy(dtype=float),
+            ("B", "Opponent"): offers.loc[offers["Who"].ne("A"), "AgentAUtility"].to_numpy(dtype=float),
+        }
 
-            if log_row["Who"] == 'A':
-                utility_a.append(log_row["AgentAUtility"])
-                opp_utility_a.append(log_row["AgentBUtility"])
-            else:
-                utility_b.append(log_row["AgentBUtility"])
-                opp_utility_b.append(log_row["AgentAUtility"])
+        row = {}
 
-        return {"UtilityDist": {
-            "MeanAgentUtilityA": np.mean(utility_a) if len(utility_a) > 0 else 0.,
-            "MeanAgentUtilityB": np.mean(utility_b) if len(utility_b) > 0 else 0.,
-            "MeanOpponentUtilityA": np.mean(opp_utility_a) if len(opp_utility_a) > 0 else 0.,
-            "MeanOpponentUtilityB": np.mean(opp_utility_b) if len(opp_utility_b) > 0 else 0.,
-            "StdAgentUtilityA": np.std(utility_a) if len(utility_a) > 0 else 0.,
-            "StdAgentUtilityB": np.std(utility_b) if len(utility_b) > 0 else 0.,
-            "StdOpponentUtilityA": np.std(opp_utility_a) if len(opp_utility_a) > 0 else 0.,
-            "StdOpponentUtilityB": np.std(opp_utility_b) if len(opp_utility_b) > 0 else 0.,
-            "MaxAgentUtilityA": np.max(utility_a) if len(utility_a) > 0 else 0.,
-            "MaxAgentUtilityB": np.max(utility_b) if len(utility_b) > 0 else 0.,
-            "MaxOpponentUtilityA": np.max(opp_utility_a) if len(opp_utility_a) > 0 else 0.,
-            "MaxOpponentUtilityB": np.max(opp_utility_b) if len(opp_utility_b) > 0 else 0.,
-            "MinAgentUtilityA": np.min(utility_a) if len(utility_a) > 0 else 0.,
-            "MinAgentUtilityB": np.min(utility_b) if len(utility_b) > 0 else 0.,
-            "MinOpponentUtilityA": np.min(opp_utility_a) if len(opp_utility_a) > 0 else 0.,
-            "MinOpponentUtilityB": np.min(opp_utility_b) if len(opp_utility_b) > 0 else 0.,
-        }}
+        for statistic, function in [("Mean", np.mean), ("Std", np.std), ("Max", np.max), ("Min", np.min)]:
+            for (agent, opponent), utilities in values.items():
+                row[f"Agent{agent}{statistic}{opponent}Utility"] = float(function(utilities)) if len(utilities) > 0 \
+                    else 0.
 
-    def on_tournament_end(self, tournament_logs: ExcelLog, agent_names: List[str], domain_names: List[str],
+        return {"UtilityDist": row}
+
+    def on_tournament_end(self, tournament_logs: LogTable, agent_names: List[str], domain_names: List[str],
                           estimator_names: List[str]):
 
         self.draw_agent_opponent_utility(tournament_logs, agent_names, self.log_dir, False)
@@ -67,66 +54,40 @@ class UtilityDistributionLogger(AbstractLogger):
 
             self.draw_agent_opponent_utility(tournament_logs, agent_names, domain_dir, True, domain)
 
-    def draw_agent_opponent_utility(self, tournament_logs: ExcelLog, agent_names: list, directory: str,
+    def draw_agent_opponent_utility(self, tournament_logs: LogTable, agent_names: List[str], directory: str,
                                     draw_pareto: bool, target_domain_id: Optional[str] = None):
-        agent_mean_utilities = {}
-        opponent_mean_utilities = {}
-
-        agent_min_utilities = {}
-        opponent_min_utilities = {}
-
-        agent_max_utilities = {}
-        opponent_max_utilities = {}
-
         csv_infos = []
+        points = []
 
-        domain_id = -1
+        logs = tournament_logs.merge(["TournamentResults", "UtilityDist"])
+
+        if target_domain_id is not None:
+            logs = logs.loc[logs["TournamentResults.DomainName"].astype(str) == str(target_domain_id)]
+
+        # Each session gives a row for both AgentA and AgentB
+        columns = ["MeanUtility", "MeanOpponentUtility", "MinUtility", "MinOpponentUtility", "MaxUtility",
+                   "MaxOpponentUtility"]
+
+        agent_logs = pd.concat([
+            pd.DataFrame({"AgentName": logs[f"TournamentResults.Agent{agent}"],
+                          **{column: logs[f"UtilityDist.Agent{agent}{column}"] for column in columns}})
+            for agent in "AB"])
+
+        utilities = agent_logs.groupby("AgentName").agg(
+            MeanUtility=("MeanUtility", "mean"), MeanOpponentUtility=("MeanOpponentUtility", "mean"),
+            MinUtility=("MinUtility", "min"), MinOpponentUtility=("MinOpponentUtility", "min"),
+            MaxUtility=("MaxUtility", "max"), MaxOpponentUtility=("MaxOpponentUtility", "max"))
 
         for agent_name in agent_names:
-            agent_mean_utilities[agent_name] = []
-            opponent_mean_utilities[agent_name] = []
-
-            agent_min_utilities[agent_name] = []
-            opponent_min_utilities[agent_name] = []
-
-            agent_max_utilities[agent_name] = []
-            opponent_max_utilities[agent_name] = []
-
-        for i, row in enumerate(tournament_logs.log_rows["UtilityDist"]):
-            domain_id = tournament_logs.log_rows["TournamentResults"][i]["DomainName"]
-
-            if target_domain_id is not None and domain_id != target_domain_id:
+            if agent_name not in utilities.index:  # The agent has no session in the domain
                 continue
 
-            agent_a = tournament_logs.log_rows["TournamentResults"][i]["AgentA"]
-            agent_b = tournament_logs.log_rows["TournamentResults"][i]["AgentB"]
+            utility = utilities.loc[agent_name]
 
-            agent_mean_utilities[agent_a].append(row["MeanAgentUtilityA"])
-            agent_mean_utilities[agent_b].append(row["MeanAgentUtilityB"])
-
-            opponent_mean_utilities[agent_a].append(row["MeanOpponentUtilityA"])
-            opponent_mean_utilities[agent_b].append(row["MeanOpponentUtilityB"])
-
-            agent_min_utilities[agent_a].append(row["MinAgentUtilityA"])
-            agent_min_utilities[agent_b].append(row["MinAgentUtilityB"])
-
-            opponent_min_utilities[agent_a].append(row["MinOpponentUtilityA"])
-            opponent_min_utilities[agent_b].append(row["MinOpponentUtilityB"])
-
-            agent_max_utilities[agent_a].append(row["MaxAgentUtilityA"])
-            agent_max_utilities[agent_b].append(row["MaxAgentUtilityB"])
-
-            opponent_max_utilities[agent_a].append(row["MaxOpponentUtilityA"])
-            opponent_max_utilities[agent_b].append(row["MaxOpponentUtilityB"])
-
-        for agent_name in opponent_mean_utilities:
-            x = np.mean(opponent_mean_utilities[agent_name])
-            y = np.mean(agent_mean_utilities[agent_name])
-            x_err = [[abs(x - np.min(opponent_min_utilities[agent_name]))],
-                     [abs(np.max(opponent_max_utilities[agent_name]) - x)]]
-
-            y_err = [[abs(y - np.min(agent_min_utilities[agent_name]))],
-                     [abs(np.max(agent_max_utilities[agent_name]) - y)]]
+            x = utility["MeanOpponentUtility"]
+            y = utility["MeanUtility"]
+            x_err = [[abs(x - utility["MinOpponentUtility"])], [abs(utility["MaxOpponentUtility"] - x)]]
+            y_err = [[abs(y - utility["MinUtility"])], [abs(utility["MaxUtility"] - y)]]
 
             csv_infos.append({
                 "AgentName": agent_name,
@@ -138,43 +99,10 @@ class UtilityDistributionLogger(AbstractLogger):
                 "AgentMaxUtility": y_err[1][0],
             })
 
-            plt.errorbar(x, y, xerr=np.array(x_err), yerr=np.array(y_err), label=agent_name, marker='o', markersize=5.)
+            points.append((agent_name, x, y, x_err, y_err))
 
-        if draw_pareto:
-            pareto, nash_point, kalai_point = self.get_pareto_nash_kalai(domain_id)
-
-            nash = [nash_point.utility_a, nash_point.utility_b]
-            kalai = [kalai_point.utility_a, kalai_point.utility_b]
-
-            plt.plot(pareto[:, 0], pareto[:, 1], "-*k", label="Pareto")
-            plt.scatter(nash[0], nash[1], c="r", marker="^", label="Nash", s=75)
-            plt.scatter(kalai[0], kalai[1], c="r", marker="o", label="Kalai", s=100)
-
-        plt.xlabel("Opponent Utility", fontsize=18)
-        plt.ylabel("Agent Utility", fontsize=18)
-
-        plt.title("Utility Distribution", fontsize=20)
-
-        plt.legend()
-
-        fig = plt.gcf()
-        fig.set_size_inches(18.5, 10.5)
-
-        plt.tight_layout()
-
-        global DRAWING_FORMAT
-        DRAWING_FORMAT = os.getenv('DRAWING_FORMAT', "matplotlib-PNG")
-
-        if DRAWING_FORMAT == "matplotlib-PNG":
-            plt.savefig(os.path.join(directory, "utility_distribution.png"), dpi=1200)
-        elif DRAWING_FORMAT == "matplotlib-SVG":
-            plt.savefig(os.path.join(directory, "utility_distribution.svg"), dpi=1200)
-        else:
-            warnings.warn("UtilityDistributionLogger does not support `plotly` format in this version. " +
-                          "Format for utility distribution is set as `matplotlib-SVG`", UserWarning)
-
-            plt.savefig(os.path.join(directory, "utility_distribution.png"), dpi=1200)
-        plt.close()
+        self.draw_utility_distribution(points, directory,
+                                       self.get_pareto_nash_kalai(target_domain_id) if draw_pareto else None)
 
         # To CSV
         with open(os.path.join(directory, "utility_distribution.csv"), "w") as f:
@@ -191,7 +119,63 @@ class UtilityDistributionLogger(AbstractLogger):
                 f.write(str(info_row["AgentMaxUtility"]) + ";\n")
 
     @staticmethod
-    def get_pareto_nash_kalai(domain_no: str) -> (np.ndarray, BidPoint, BidPoint):
+    def draw_utility_distribution(points: List[Tuple[str, float, float, List[List[float]], List[List[float]]]],
+                                  directory: str,
+                                  pareto_nash_kalai: Optional[Tuple[np.ndarray, BidPoint, BidPoint]] = None):
+        """
+            Draw the mean utility of each agent against the mean utility of its opponents, with min-max ranges as
+            error bars. The Pareto frontier, Nash and Kalai points are drawn if *pareto_nash_kalai* is provided.
+        """
+        with plt.rc_context(MATPLOTLIB_STYLE):
+            fig, ax = plt.subplots(figsize=(11, 7))
+
+            for i, (agent_name, x, y, x_err, y_err) in enumerate(points):
+                color, marker_index = series_style(i)
+
+                # Faded min-max ranges keep the mean markers readable when many agents overlap
+                ax.errorbar(x, y, xerr=np.array(x_err), yerr=np.array(y_err), label=agent_name, color=color,
+                            ecolor=to_rgba(color, 0.45), linestyle="none", marker=["o", "s", "D", "^"][marker_index],
+                            markersize=8, markeredgecolor=SURFACE_COLOR, markeredgewidth=1.5, elinewidth=1.2,
+                            capsize=3, zorder=3)
+
+            if pareto_nash_kalai is not None:
+                pareto, nash_point, kalai_point = pareto_nash_kalai
+
+                ax.plot(pareto[:, 0], pareto[:, 1], color=TEXT_SECONDARY, linewidth=1.2, marker=".", markersize=4,
+                        label="Pareto", zorder=2)
+                ax.scatter(nash_point.utility_a, nash_point.utility_b, color=TEXT_PRIMARY, marker="*", s=180,
+                           edgecolors=SURFACE_COLOR, linewidths=1.5, label="Nash", zorder=4)
+                ax.scatter(kalai_point.utility_a, kalai_point.utility_b, color=TEXT_PRIMARY, marker="P", s=110,
+                           edgecolors=SURFACE_COLOR, linewidths=1.5, label="Kalai", zorder=4)
+
+            ax.grid(True)
+            ax.set_axisbelow(True)
+            ax.tick_params(length=0, pad=6)
+
+            ax.set_xlabel("Opponent Utility")
+            ax.set_ylabel("Agent Utility")
+            ax.set_title("Utility Distribution")
+
+            # Legend next to the plot, so that it never hides the points
+            ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.), borderaxespad=0., ncol=1 if len(points) <= 25 else 2)
+
+            fig.tight_layout()
+
+            drawing_format = os.getenv('DRAWING_FORMAT', "matplotlib-PNG")
+
+            if drawing_format == "matplotlib-SVG":
+                fig.savefig(os.path.join(directory, "utility_distribution.svg"))
+            else:
+                if drawing_format != "matplotlib-PNG":
+                    warnings.warn("UtilityDistributionLogger does not support `plotly` format in this version. " +
+                                  "Format for utility distribution is set as `matplotlib-PNG`", UserWarning)
+
+                fig.savefig(os.path.join(directory, "utility_distribution.png"), dpi=PNG_DPI)
+
+            plt.close(fig)
+
+    @staticmethod
+    def get_pareto_nash_kalai(domain_no: str) -> Tuple[np.ndarray, BidPoint, BidPoint]:
         preference_A, preference_B = domain_loader(domain_no)
 
         bid_space = BidSpace(preference_A, preference_B)

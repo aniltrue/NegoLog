@@ -1,0 +1,38 @@
+{
+ "Name": "DomainGeniusWeb_Fitness",
+ "NumberOfBids": 1280,
+ "NumberOfIssues": 5,
+ "IssueValues": [
+  5,
+  4,
+  4,
+  4,
+  4
+ ],
+ "Opposition": 0.2829,
+ "BalanceScore": -0.0329,
+ "ConflictLevel": 0.4823,
+ "BalanceValue_A": 0.795,
+ "BalanceValue_B": 0.805,
+ "BalanceSimilarity": 0.06,
+ "Product Score": 0.6487,
+ "KalaiSocialWelfare": 1.6,
+ "Nash_A": 0.75,
+ "Nash_B": 0.865,
+ "Kalai_A": 0.795,
+ "Kalai_B": 0.805,
+ "NashBid": "{'type': 'swimming', 'duration': '1 hour', 'distance': '1 km', 'intensity': 'training', 'price': '$200'}",
+ "KalaiBid": "{'type': 'tennis', 'duration': '1 hour', 'distance': '1 km', 'intensity': 'training', 'price': '$200'}",
+ "ReservationBid": {
+  "type": "running",
+  "duration": "5 hours",
+  "distance": "40 km",
+  "intensity": "bootcamp",
+  "price": "$15"
+ },
+ "ReservationValueProfileA": 0.2525,
+ "ReservationValueProfileB": 0.219,
+ "MinUtility": 0.139,
+ "MaxUtility": 1.0,
+ "Description": "Source: GeniusWeb (Delft University of Technology) example domain fitness, profiles fitness1 (A) and fitness2 (B), as distributed with NegMAS. The profiles have their own reservation bids, with reservation values 0.20 (A) and 0.18 (B), and a NegoLog domain has one reservation bid: the reservation bid is the common bid closest to them (utilities 0.25 / 0.22)."
+}

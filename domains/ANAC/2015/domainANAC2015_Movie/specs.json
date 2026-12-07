@@ -1,0 +1,29 @@
+{
+ "Name": "DomainANAC2015_Movie",
+ "NumberOfBids": 4,
+ "NumberOfIssues": 2,
+ "IssueValues": [
+  2,
+  2
+ ],
+ "Opposition": 0.0329,
+ "BalanceScore": -0.0801,
+ "ConflictLevel": 0.3333,
+ "BalanceValue_A": 0.9326,
+ "BalanceValue_B": 0.9671,
+ "BalanceSimilarity": 0.0674,
+ "Product Score": 0.9671,
+ "KalaiSocialWelfare": 1.9671,
+ "Nash_A": 1.0,
+ "Nash_B": 0.9671,
+ "Kalai_A": 1.0,
+ "Kalai_B": 0.9671,
+ "NashBid": "{'location': 'pathe', 'movie': 'finding nemo'}",
+ "KalaiBid": "{'location': 'pathe', 'movie': 'finding nemo'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.7331,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2015 (Genius template ANAC2015/group7-movie); a multilateral (3-party) domain, NegoLog uses the first two profiles, profiles movie-profile1.xml (A) and movie-profile2.xml (B). No reservation value in the original; no reservation bid."
+}

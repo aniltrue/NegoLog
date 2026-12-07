@@ -1,0 +1,61 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "IssueA": 0.0952,
+  "IssueB": 0.2381,
+  "IssueC": 0.2857,
+  "IssueD": 0.0476,
+  "IssueE": 0.1429,
+  "IssueF": 0.1905
+ },
+ "issues": {
+  "IssueA": {
+   "ValueA": 1.0,
+   "ValueB": 0.2964,
+   "ValueC": 0.7964,
+   "ValueD": 0.0,
+   "ValueE": 0.5619
+  },
+  "IssueB": {
+   "ValueA": 1.0,
+   "ValueB": 0.3884,
+   "ValueC": 0.0,
+   "ValueD": 0.5619,
+   "ValueE": 0.7217,
+   "ValueF": 0.8677,
+   "ValueG": 0.2011
+  },
+  "IssueC": {
+   "ValueA": 0.8875,
+   "ValueB": 0.4892,
+   "ValueC": 0.0,
+   "ValueD": 0.7648,
+   "ValueE": 1.0,
+   "ValueF": 0.3362,
+   "ValueG": 0.1732,
+   "ValueH": 0.6321
+  },
+  "IssueD": {
+   "ValueA": 0.2964,
+   "ValueB": 1.0,
+   "ValueC": 0.0,
+   "ValueD": 0.7964,
+   "ValueE": 0.5619
+  },
+  "IssueE": {
+   "ValueA": 0.5619,
+   "ValueB": 0.0,
+   "ValueC": 0.2964,
+   "ValueD": 0.7964,
+   "ValueE": 1.0
+  },
+  "IssueF": {
+   "ValueA": 0.2396,
+   "ValueB": 0.4594,
+   "ValueC": 1.0,
+   "ValueD": 0.8396,
+   "ValueE": 0.6594,
+   "ValueF": 0.0
+  }
+ }
+}

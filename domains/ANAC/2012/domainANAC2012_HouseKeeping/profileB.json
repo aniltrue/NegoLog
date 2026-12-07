@@ -1,0 +1,45 @@
+{
+ "reservationBid": {
+  "Floor Mopping": "Husbend",
+  "Dishes Cleaning": "Wife",
+  "Laundry": "Wife",
+  "Cooking": "Wife",
+  "Gardening": "Gardener"
+ },
+ "issueWeights": {
+  "Floor Mopping": 0.1,
+  "Dishes Cleaning": 0.4,
+  "Laundry": 0.2,
+  "Cooking": 0.15,
+  "Gardening": 0.15
+ },
+ "issues": {
+  "Floor Mopping": {
+   "Husbend": 1.0,
+   "Wife": 0.5,
+   "Both": 0.8,
+   "Maid": 0.3
+  },
+  "Dishes Cleaning": {
+   "Husbend": 1.0,
+   "Wife": 0.1,
+   "Both": 0.3
+  },
+  "Laundry": {
+   "Husbend": 1.0,
+   "Wife": 0.6
+  },
+  "Cooking": {
+   "Husbend": 0.8,
+   "Wife": 0.7,
+   "Both": 1.0,
+   "Take-away food": 0.4
+  },
+  "Gardening": {
+   "Husbend": 1.0,
+   "Wife": 0.1,
+   "Both": 0.4,
+   "Gardener": 0.9
+  }
+ }
+}

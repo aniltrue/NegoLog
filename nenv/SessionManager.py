@@ -1,11 +1,13 @@
-from typing import List, Union, Optional
+import os
+from typing import Any, Dict, List, Optional
 from nenv.OpponentModel import OpponentModelClass
 from nenv.Agent import AbstractAgent, AgentClass
 from nenv.Session import Session
+from nenv.SessionReplay import SessionReplay
 from nenv.Preference import Preference, domain_loader
 from nenv.logger import AbstractLogger, LoggerClass
-from nenv.utils import LogRow
-from nenv.utils.ExcelLog import update
+from nenv.utils import LogRow, LogFormat, DEFAULT_LOG_FORMAT
+from nenv.utils.LogTable import update
 
 
 class SessionManager:
@@ -20,8 +22,9 @@ class SessionManager:
     session: Session                 #: Negotiation session object
     deadline_time: Optional[int]    #: The time-based deadline in terms of seconds
     deadline_round: Optional[int]   #: The round-based deadline in number of rounds
+    storage_dir: Optional[str]      #: Storage directory of the tournament for learning, None without learning
 
-    def __init__(self, agentA_class: AgentClass, agentB_class: AgentClass, domain_name: str, deadline_time: Optional[int], deadline_round: Optional[int], estimators: List[OpponentModelClass], loggers: List[LoggerClass]):
+    def __init__(self, agentA_class: AgentClass, agentB_class: AgentClass, domain_name: str, deadline_time: Optional[int], deadline_round: Optional[int], estimators: List[OpponentModelClass], loggers: List[LoggerClass], storage_dir: Optional[str] = None):
         """
             Constructor
 
@@ -32,6 +35,9 @@ class SessionManager:
             :param deadline_round: Round-based deadline in terms of number of rounds
             :param estimators: List of Opponent Model
             :param loggers: List of logger
+            :param storage_dir: Storage directory of the tournament if learning is enabled (i.e., repeated
+                negotiation). Each agent gets its own directory in it (i.e., *<storage_dir>/<agent name>/*), and the
+                opponent name. *Default None* for no learning
         """
 
         assert deadline_time is not None or deadline_round is not None, "No deadline type is specified."
@@ -41,34 +47,38 @@ class SessionManager:
         self.prefA, self.prefB = domain_loader(domain_name)
         self.domain_no = domain_name
 
-        def initialize_estimators(preference):
-            models = [estimator(preference) for estimator in estimators]
-            for model in models:
-                # Preserve the one-argument constructor used by custom models.
-                model.set_deadline(deadline_round)
-            return models
-
-        self.agentA = agentA_class(self.prefA, deadline_round if deadline_time is None else deadline_time, initialize_estimators(self.prefA))
-        self.agentB = agentB_class(self.prefB, deadline_round if deadline_time is None else deadline_time, initialize_estimators(self.prefB))
-
-        # Agents may create their own models in initiate(), which Session calls
-        # after construction. Keep the round limit distinct from seconds.
-        self.agentA.deadline_round = deadline_round
-        self.agentB.deadline_round = deadline_round
+        self.agentA = agentA_class(self.prefA, deadline_round if deadline_time is None else deadline_time, [estimator(self.prefA) for estimator in estimators])
+        self.agentB = agentB_class(self.prefB, deadline_round if deadline_time is None else deadline_time, [estimator(self.prefB) for estimator in estimators])
 
         self.session = None
         self.deadline_time = deadline_time
         self.deadline_round = deadline_round
         self.loggers = loggers
+        self.storage_dir = storage_dir
 
-    def run(self, save_path: str) -> LogRow:
+        if storage_dir is not None:  # Agent names are known after creation
+            for agent in [self.agentA, self.agentB]:
+                agent.storage_dir = os.path.join(storage_dir, agent.name)
+
+                os.makedirs(agent.storage_dir, exist_ok=True)
+
+    def run(self, save_path: str, replay: bool = False, previous_result: Optional[Dict[str, Any]] = None,
+            log_format: LogFormat = DEFAULT_LOG_FORMAT) -> LogRow:
         """
             Starts the negotiation session.
 
             :param save_path: Session log file
+            :param replay: Whether the session is replayed from the existing session log without running the agents
+            :param previous_result: Previous tournament row of the session for the replay. *Default None*
+            :param log_format: Format of the session log file, *default CSV*
             :return: Log row for tournament
         """
-        self.session = Session(self.agentA, self.agentB, save_path, self.deadline_time, self.deadline_round, self.loggers)
+        if replay:
+            self.session = SessionReplay(self.agentA, self.agentB, save_path, self.deadline_time, self.deadline_round,
+                                         self.loggers, previous_result, log_format)
+        else:
+            self.session = Session(self.agentA, self.agentB, save_path, self.deadline_time, self.deadline_round,
+                                   self.loggers, log_format, self.storage_dir is not None)
 
         session_result = self.session.start()
 

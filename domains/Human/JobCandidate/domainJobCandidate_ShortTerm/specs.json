@@ -1,0 +1,33 @@
+{
+ "Name": "DomainJobCandidate_ShortTerm",
+ "NumberOfBids": 1296,
+ "NumberOfIssues": 6,
+ "IssueValues": [
+  3,
+  4,
+  3,
+  4,
+  3,
+  3
+ ],
+ "Opposition": 0.2043,
+ "BalanceScore": 0.0405,
+ "ConflictLevel": 0.5519,
+ "BalanceValue_A": 0.8564,
+ "BalanceValue_B": 0.8547,
+ "BalanceSimilarity": 0.075,
+ "Product Score": 0.741,
+ "KalaiSocialWelfare": 1.7111,
+ "Nash_A": 0.9314,
+ "Nash_B": 0.7956,
+ "Kalai_A": 0.8564,
+ "Kalai_B": 0.8547,
+ "NashBid": "{'Salary': '12,000 NIS', 'Job Description': 'Programmer', 'Leased Car': 'With leased car', 'Pension Fund': '10%', 'Promotion Possibilities': 'Fast promotion track', 'Working Hours': '10 hours'}",
+ "KalaiBid": "{'Salary': '12,000 NIS', 'Job Description': 'Programmer', 'Leased Car': 'With leased car', 'Pension Fund': '10%', 'Promotion Possibilities': 'Fast promotion track', 'Working Hours': '9 hours'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.2535,
+ "MaxUtility": 1.0,
+ "Description": "Source: Employer-Job Candidate domain of Lin, Kraus, Wilkenfeld & Barry (Artificial Intelligence 2008), Genius template QODomain; employer (A) vs job candidate (B), both of the short-term type, profiles Side_AShortTerm.xml (A) and Side_BShortTerm.xml (B). No reservation value in the original; no reservation bid."
+}

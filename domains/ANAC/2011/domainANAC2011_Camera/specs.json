@@ -1,0 +1,33 @@
+{
+ "Name": "DomainANAC2011_Camera",
+ "NumberOfBids": 3600,
+ "NumberOfIssues": 6,
+ "IssueValues": [
+  5,
+  4,
+  3,
+  3,
+  5,
+  4
+ ],
+ "Opposition": 0.2524,
+ "BalanceScore": -0.0703,
+ "ConflictLevel": 0.4647,
+ "BalanceValue_A": 0.8154,
+ "BalanceValue_B": 0.8808,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.7182,
+ "KalaiSocialWelfare": 1.6439,
+ "Nash_A": 0.8154,
+ "Nash_B": 0.8808,
+ "Kalai_A": 0.8342,
+ "Kalai_B": 0.8098,
+ "NashBid": "{'Maker': 'Canon', 'Body': 'APS-C', 'Lens': 'High end model', 'Tripod': 'Manfrotto', 'Bag': 'Lowepro', 'Accessory': 'Battery Grip'}",
+ "KalaiBid": "{'Maker': 'Nikon', 'Body': 'Full size', 'Lens': 'High end model', 'Tripod': 'Manfrotto', 'Bag': 'Lowepro', 'Accessory': 'Battery Grip'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.0413,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2011 (Genius template anac/y2011/Camera), profiles camera_buyer_utility.xml (A) and camera_seller_utility.xml (B). No reservation value in the original; no reservation bid. The discount factors 0.89 / 0.89 are not modelled (no discount in NegoLog)."
+}

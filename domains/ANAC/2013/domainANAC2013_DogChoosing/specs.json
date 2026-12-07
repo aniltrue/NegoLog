@@ -1,0 +1,32 @@
+{
+ "Name": "DomainANAC2013_DogChoosing",
+ "NumberOfBids": 270,
+ "NumberOfIssues": 5,
+ "IssueValues": [
+  3,
+  3,
+  2,
+  3,
+  5
+ ],
+ "Opposition": 0.0506,
+ "BalanceScore": 0.0692,
+ "ConflictLevel": 0.4966,
+ "BalanceValue_A": 0.9878,
+ "BalanceValue_B": 0.9509,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.9393,
+ "KalaiSocialWelfare": 1.9387,
+ "Nash_A": 0.9878,
+ "Nash_B": 0.9509,
+ "Kalai_A": 0.9878,
+ "Kalai_B": 0.9509,
+ "NashBid": "{'Furry': 'Short_fur', 'Size': 'Big', 'Calm-Playful': 'Playful', 'Independent-Needy': 'Needy', 'Color': 'White'}",
+ "KalaiBid": "{'Furry': 'Short_fur', 'Size': 'Big', 'Calm-Playful': 'Playful', 'Independent-Needy': 'Needy', 'Color': 'White'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.2463,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2013 (Genius template anac/y2013/DogChoosing), profiles DogChoosing_util1.xml (A) and DogChoosing_util2.xml (B). No reservation value in the original; no reservation bid. The discount factors 0 / 0 are not modelled (no discount in NegoLog)."
+}

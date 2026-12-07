@@ -1,0 +1,58 @@
+/* NegoLog documentation tweaks on top of Furo */
+
+/* Tables: wrap long cells instead of horizontal scrolling */
+table.docutils td,
+table.docutils th {
+  white-space: normal;
+  vertical-align: top;
+}
+
+table.docutils td p {
+  margin: 0.25rem 0;
+}
+
+/* Landing page cards */
+.nl-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.nl-card {
+  display: block;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--color-background-border);
+  border-radius: 10px;
+  background: var(--color-background-secondary);
+  color: var(--color-foreground-primary) !important;
+  text-decoration: none !important;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.nl-card:hover {
+  border-color: var(--color-brand-primary);
+  transform: translateY(-2px);
+}
+
+.nl-card strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--color-brand-primary);
+  font-size: 1.05rem;
+}
+
+.nl-card span {
+  font-size: 0.92rem;
+  color: var(--color-foreground-secondary);
+}
+
+.nl-tagline {
+  font-size: 1.2rem;
+  color: var(--color-foreground-secondary);
+}
+
+/* Workflow figure keeps its light background in dark mode */
+img.nl-workflow {
+  border-radius: 12px;
+}

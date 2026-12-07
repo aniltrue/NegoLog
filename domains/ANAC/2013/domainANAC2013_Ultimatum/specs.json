@@ -1,0 +1,32 @@
+{
+ "Name": "DomainANAC2013_Ultimatum",
+ "NumberOfBids": 9,
+ "NumberOfIssues": 2,
+ "IssueValues": [
+  3,
+  3
+ ],
+ "Opposition": 0.5449,
+ "BalanceScore": 0.0233,
+ "ConflictLevel": 0.8056,
+ "BalanceValue_A": 0.6117,
+ "BalanceValue_B": 0.6176,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.3778,
+ "KalaiSocialWelfare": 1.2293,
+ "Nash_A": 0.6117,
+ "Nash_B": 0.6176,
+ "Kalai_A": 0.6117,
+ "Kalai_B": 0.6176,
+ "NashBid": "{'Issue1': 'C', 'Issue2': 'X'}",
+ "KalaiBid": "{'Issue1': 'C', 'Issue2': 'X'}",
+ "ReservationBid": {
+  "Issue1": "B",
+  "Issue2": "Y"
+ },
+ "ReservationValueProfileA": 0.2,
+ "ReservationValueProfileB": 0.1,
+ "MinUtility": 0.02,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2013 (Genius template anac/y2013/Ultimatum), profiles Ultimatum_util1.xml (A) and Ultimatum_util2.xml (B). Original reservation values 0.1 (A) / 0.1 (B): the reservation bid is the common bid closest to them (utilities 0.20 / 0.10). The discount factors 0.05 / 0.05 are not modelled (no discount in NegoLog)."
+}

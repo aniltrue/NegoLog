@@ -1,0 +1,40 @@
+{
+ "Name": "DomainNoNoise_S_OppHigh_BalMed_2_RvEq",
+ "NumberOfBids": 729,
+ "NumberOfIssues": 6,
+ "IssueValues": [
+  3,
+  3,
+  3,
+  3,
+  3,
+  3
+ ],
+ "Opposition": 0.4202,
+ "BalanceScore": 0.15,
+ "ConflictLevel": 0.6965,
+ "BalanceValue_A": 0.7833,
+ "BalanceValue_B": 0.6893,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.54,
+ "KalaiSocialWelfare": 1.4072,
+ "Nash_A": 0.7833,
+ "Nash_B": 0.6893,
+ "Kalai_A": 0.6833,
+ "Kalai_B": 0.7238,
+ "NashBid": "{'IssueA': 'ValueC', 'IssueB': 'ValueC', 'IssueC': 'ValueC', 'IssueD': 'ValueA', 'IssueE': 'ValueC', 'IssueF': 'ValueC'}",
+ "KalaiBid": "{'IssueA': 'ValueC', 'IssueB': 'ValueB', 'IssueC': 'ValueC', 'IssueD': 'ValueA', 'IssueE': 'ValueB', 'IssueF': 'ValueC'}",
+ "ReservationBid": {
+  "IssueA": "ValueB",
+  "IssueB": "ValueB",
+  "IssueC": "ValueB",
+  "IssueD": "ValueC",
+  "IssueE": "ValueC",
+  "IssueF": "ValueA"
+ },
+ "ReservationValueProfileA": 0.3762,
+ "ReservationValueProfileB": 0.3392,
+ "MinUtility": 0.0,
+ "MaxUtility": 1.0,
+ "Description": "No noise; small size (100-1500 bids); high opposition (0.4-0.6); medium balance (abs. balance score 0.1-0.2); equal reservation values (target A 0.35, B 0.35), same profiles as NoNoise_S_OppHigh_BalMed_2; sample 2, seed 10001."
+}

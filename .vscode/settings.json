@@ -1,0 +1,20 @@
+{
+    "search.exclude": {
+        "domains/": true,
+        "graphify-out/": true,
+        "results/": true
+    },
+    "files.watcherExclude": {
+        "**/domains/**": true,
+        "**/graphify-out/**": true,
+        "**/results/**": true
+    },
+    "python.analysis.exclude": [
+        "domains",
+        "graphify-out",
+        "results",
+        "**/node_modules",
+        "**/__pycache__",
+        "**/.*"
+    ]
+}

@@ -1,0 +1,30 @@
+{
+ "Name": "DomainDealOrNoDeal_3",
+ "NumberOfBids": 24,
+ "NumberOfIssues": 3,
+ "IssueValues": [
+  4,
+  2,
+  3
+ ],
+ "Opposition": 0.6,
+ "BalanceScore": 0.0,
+ "ConflictLevel": 0.6522,
+ "BalanceValue_A": 0.4,
+ "BalanceValue_B": 0.3,
+ "BalanceSimilarity": 0.7,
+ "Product Score": 0.4,
+ "KalaiSocialWelfare": 1.4,
+ "Nash_A": 0.4,
+ "Nash_B": 1.0,
+ "Kalai_A": 0.4,
+ "Kalai_B": 1.0,
+ "NashBid": "{'Books': '0', 'Hats': '0', 'Balls': '2'}",
+ "KalaiBid": "{'Books': '0', 'Hats': '0', 'Balls': '2'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.0,
+ "MaxUtility": 1.0,
+ "Description": "Source: Deal or No Deal dataset (Lewis et al., EMNLP 2017). 3 books, 1 hats and 2 balls are divided; a value is the number of items of A. Item values A: 0/6/2, B: 1/7/0 (each totals 10 points, utility = points / 10). This context occurs 18 times (both roles) in the training dialogues. No agreement gives 0 points; no reservation bid."
+}

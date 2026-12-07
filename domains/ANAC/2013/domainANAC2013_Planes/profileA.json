@@ -1,0 +1,25 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Plane": 0.45,
+  "Engine": 0.35,
+  "Technology": 0.2
+ },
+ "issues": {
+  "Plane": {
+   "Piper": 0.3333,
+   "Aircraft4": 0.6667,
+   "Boing747": 1.0
+  },
+  "Engine": {
+   "Rocket": 1.0,
+   "Jet": 0.6667,
+   "Turbo": 0.3333
+  },
+  "Technology": {
+   "Old radio": 1.0,
+   "Regular computer": 0.3333,
+   "Super computer": 0.6667
+  }
+ }
+}

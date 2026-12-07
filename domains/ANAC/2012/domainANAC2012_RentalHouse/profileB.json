@@ -1,0 +1,31 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "price": 0.4,
+  "Style": 0.25,
+  "AcceptableLocations": 0.25,
+  "WaterHeaterType": 0.1
+ },
+ "issues": {
+  "price": {
+   "40000yen": 1.0,
+   "45000yen": 0.8,
+   "50000yen": 0.6,
+   "55000yen": 0.4,
+   "60000yen": 0.2
+  },
+  "Style": {
+   "Japanese": 0.5,
+   "Western": 1.0
+  },
+  "AcceptableLocations": {
+   "NearToFukiageStation": 1.0,
+   "NearToTsrumaiStation": 0.6667,
+   "NearToGokisoStation": 0.3333
+  },
+  "WaterHeaterType": {
+   "Electric": 0.5,
+   "Gas": 1.0
+  }
+ }
+}

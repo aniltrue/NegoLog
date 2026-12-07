@@ -5,14 +5,17 @@ from nenv import Action, Bid, Offer
 
 class LinearAgent(nenv.AbstractAgent):
     """
-        Time-Based Concession Agent based on [Faratin1998]_
+        **LinearAgent**:
+            A time-based concession agent [Faratin1998]_ which concedes linearly over time. Its target utility
+            decreases from 1.0 to 0.4 (or the reservation value, if higher), and it offers the bid closest to the
+            target utility. It accepts an offer whose utility is at least its target utility. [Vahidov2017]_
 
         **Target Utility Calculation** based on [Vahidov2017]_:
 
         .. math::
-            {TU} = (1 - t)^2 P_0 + (1 - t) t P_1 + t^2 P_2
+            {TU} = (1 - t)^2 P_0 + 2 (1 - t) t P_1 + t^2 P_2
 
-            P_1 = (P_0 + P_1) / 2
+            P_1 = (P_0 + P_2) / 2
 
         .. [Faratin1998] Peyman Faratin, Carles Sierra, and Nick R. Jennings. 1998. Negotiation decision functions for autonomous agents. Robotics and Autonomous Systems 24, 3 (1998), 159–182.
         .. [Vahidov2017] Rustam M. Vahidov, Gregory E. Kersten, and Bo Yu. 2017. Human-Agent Ne-gotiations: The Impact Agents’ Concession Schedule and Task Complexity onAgreements. In 50th Hawaii International Conference on System Sciences, HICSS2017, Tung Bui (Ed.). ScholarSpace / AIS Electronic Library (AISeL), Hawaii, 1–9
@@ -58,7 +61,10 @@ class LinearAgent(nenv.AbstractAgent):
         if self.can_accept() and target_utility <= self.last_received_bids[-1]:
             return self.accept_action
 
-        # Find the closest bid to target utility
-        bid = self.preference.get_bid_at(target_utility)
+        # Offer the reservation bid itself at the reservation value; otherwise, the closest bid to target utility
+        if self.preference.reservation_bid is not None and target_utility <= self.preference.reservation_value:
+            bid = self.preference.reservation_bid
+        else:
+            bid = self.preference.get_bid_at(target_utility)
 
         return Offer(bid)

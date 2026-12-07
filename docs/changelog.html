@@ -1,0 +1,1017 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Citation" href="citation.html"><link rel="prev" title="Troubleshooting" href="troubleshooting.html">
+        <link rel="prefetch" href="_static/negolog-light.svg" as="image">
+        <link rel="prefetch" href="_static/negolog-dark.svg" as="image">
+
+    <link rel="shortcut icon" href="_static/favicon.svg"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>Changelog - NegoLog 2.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=50264194" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f0f0f0;
+  --color-code-foreground: black;
+  --color-brand-primary: #125b80;
+  --color-brand-content: #125b80;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  --color-brand-primary: #6cb8e0;
+  --color-brand-content: #6cb8e0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  --color-brand-primary: #6cb8e0;
+  --color-brand-content: #6cb8e0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">NegoLog 2.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="_static/negolog-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="_static/negolog-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">NegoLog 2.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting_started/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started/concepts.html">Core Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="user_guide/configuration.html">Tournament Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guide/results.html">Results and Logs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guide/components.html">Built-in Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guide/domains.html">Negotiation Domains</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guide/web_ui.html">Web UI</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/first_agent.html">Your First Agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/agent_with_opponent_model.html">Using an Opponent Model in an Agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/learning_agent.html">Learning Across Sessions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/opponent_model.html">Your First Opponent Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/logger.html">Your First Logger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/pairing_scheme.html">Custom Pairing Schemes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/log_analysis.html">Analyzing the Logs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/domain_generation.html">Generating Domains</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/python_api.html">Running NegoLog from Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="api/index.html">API Reference</a><input aria-label="Toggle navigation of API Reference" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/core.html">Core (nenv)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/opponent_models.html">Opponent Models (opponent_models)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/loggers.html">Loggers (nenv.logger)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/pairing_schemes.html">Pairing Schemes (nenv.PairingScheme)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/utils.html">Utilities (nenv.utils)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/agents.html">Agents (agents)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/domain_generator.html">Domain Generator (domain_generator)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citation.html">Citation</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/aniltrue/NegoLog/blob/master/changelog.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/aniltrue/NegoLog/edit/master/changelog.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="changelog">
+<h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">¶</a></h1>
+<p>All notable changes of NegoLog are documented in this file.</p>
+<section id="id1">
+<span id="200---2026-12-07"></span><h2>[2.0.0] - 2026-12-07<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>NegoLog 2.0 is a major revision of 1.0.2. The tournament mechanism, the log files, the opponent models and several
+agents (incl. bug fixes and the reservation value) have been reworked. Therefore, <strong>the results of 2.0 are not directly
+comparable with the results obtained by 1.0.2</strong>. See <a class="reference internal" href="#migrating-from-1-0-2">Migrating from 1.0.2</a>.</p>
+<section id="breaking-changes">
+<h3>Breaking Changes<a class="headerlink" href="#breaking-changes" title="Link to this heading">¶</a></h3>
+<p>A summary of the main changes; see <a class="reference internal" href="#changes">Changes</a> for the details.</p>
+<ul class="simple">
+<li><p><strong>Parallel sessions</strong>: The sessions run in parallel worker processes (<code class="docutils literal notranslate"><span class="pre">n_worker</span></code>), which shortens large tournaments
+significantly.</p></li>
+<li><p><strong>Replay &amp; Continue</strong>: A finished tournament can be replayed from its session logs to evaluate new opponent models
+or loggers without running the agents again; an interrupted tournament can be continued.</p></li>
+<li><p><strong>New agents &amp; opponent models</strong>: Twelve agents (incl. the ANAC 2010 top three and the ANL 2022 and 2023 winners)
+and nine opponent models (incl. CUHK, three COMB variants and the GeniusWeb / ANL frequency models).</p></li>
+<li><p><strong>Modernized domain generator</strong>: The domain generator is reworked and improved: validated requests with the target
+size, opposition and balance score, and a domain catalog. A domain bundle generates a domain for each combination of the given
+ranges via a YAML file or CLI (<code class="docutils literal notranslate"><span class="pre">generate_domains.py</span></code>). The domains can be grouped into namespaces (e.g.,
+<code class="docutils literal notranslate"><span class="pre">domains/Bundles/Small/</span></code>), and a tournament can be given a whole namespace. The domains can be written for
+Genius, GeniusWeb, NegMAS and NEGOTIATOR, too (<code class="docutils literal notranslate"><span class="pre">--platforms</span></code>, <code class="docutils literal notranslate"><span class="pre">convert_domains.py</span></code>).</p></li>
+<li><p><strong>New bundled domains</strong>: The previous 66 domains are replaced by 719 domains of two groups:</p>
+<ul>
+<li><p><strong>Generated domains</strong> (576): Synthetic domains for each combination of noise, size (S, M, L and XL
+up to 50,000 bids), opposition, balance score and reservation values, with three samples each. Their names explain
+the classes (e.g., <code class="docutils literal notranslate"><span class="pre">NoNoise_S_OppMed_BalZero_2</span></code> instead of <code class="docutils literal notranslate"><span class="pre">0</span></code>), so a balanced domain set can be selected for a
+benchmark.</p></li>
+<li><p><strong>Literature domains</strong> (143): Converted from the ANAC competitions (2010 - 2016 and 2022), other negotiation
+frameworks (Genius, GeniusWeb, NEGOTIATOR), human-agent negotiation studies (Holiday) and negotiation dialogue
+datasets (CaSiNo, Deal or No Deal, CraigslistBargain, Job Interview); their descriptions cite the sources.</p></li>
+</ul>
+</li>
+<li><p><strong>Domain measures</strong>: Besides the opposition and the balance score, the conflict level of NegMAS and the balance
+values of the MiCRO analysis describe each domain in the catalog, <code class="docutils literal notranslate"><span class="pre">specs.json</span></code> and the Web UI.</p></li>
+<li><p><strong>Reservation bid</strong>: A domain may define a reservation bid, which is the outcome of a session without an agreement
+as if it was accepted.</p></li>
+<li><p><strong>Vectorized utilities</strong>: The utilities of all bids are calculated via matrix multiplication, which speeds up the
+bid space analysis and the opponent model evaluation.</p></li>
+<li><p><strong>Flexible logs</strong>: CSV, Parquet or Excel logs via <code class="docutils literal notranslate"><span class="pre">LogTable</span></code>, which builds data frames (e.g., training data) from the
+logs; the loggers can declare their dependencies.</p></li>
+<li><p><strong>Pairing schemes</strong>: The negotiations are determined by a customizable pairing scheme, e.g., <code class="docutils literal notranslate"><span class="pre">OneVsAll</span></code> for
+Reinforcement Learning or data collection.</p></li>
+<li><p><strong>Repeated negotiation</strong>: With <code class="docutils literal notranslate"><span class="pre">learning:</span> <span class="pre">true</span></code>, the agents get the opponent name and their own storage directory
+to learn across the sessions. Otherwise, the opponent name is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>New assessment metrics</strong>: Pearson, SMAPE, and the estimated opposition &amp; balance score of the opponent models.</p></li>
+<li><p><strong>Statistical tests</strong>: The new <code class="docutils literal notranslate"><span class="pre">StatisticalTestLogger</span></code> and <code class="docutils literal notranslate"><span class="pre">EstimatorStatisticalTestLogger</span></code> test whether the
+differences between the agents and between the opponent models are significant via the crossed bootstrap with the
+Holm correction for each reference agent or model. <code class="docutils literal notranslate"><span class="pre">DomainCorrelationLogger</span></code> and
+<code class="docutils literal notranslate"><span class="pre">EstimatorDomainCorrelationLogger</span></code> test the Spearman correlations between the performance of the agents or the
+opponent models and the domain characteristics.</p></li>
+<li><p><strong>Redesigned Web UI</strong>: A new interface with a light/dark theme, help tips generated from the docstrings, and a
+resource-based Web API.</p></li>
+<li><p><strong>Validated configuration &amp; CLI</strong>: The configuration is validated before the tournament starts, and each field is
+also a command-line argument of <code class="docutils literal notranslate"><span class="pre">run.py</span></code>.</p></li>
+<li><p><strong>Documentation &amp; tutorials</strong>: Rewritten documentation with user guides, step-by-step tutorials and the complete API
+reference.</p></li>
+<li><p><strong>AI-assisted development</strong>: <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> and seven skills for AI coding assistants (Claude Code, Codex, Cursor,
+Copilot, …) to develop agents, opponent models, loggers, learning agents, experiments and the NegoLog core,
+grounded in the built-in components and the literature, with a knowledge graph of the components.</p></li>
+<li><p><strong>Faithful implementations</strong>: The built-in agents and opponent models are revised according to their papers and
+original implementations.</p></li>
+<li><p><strong>Modern Python</strong>: Python 3.11-3.13 with NumPy 2, pandas 3 and plotly 7.</p></li>
+</ul>
+</section>
+<section id="changes">
+<h3>Changes<a class="headerlink" href="#changes" title="Link to this heading">¶</a></h3>
+<section id="core">
+<h4>Core<a class="headerlink" href="#core" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Parallel sessions</strong>: The sessions can run in parallel worker processes (<code class="docutils literal notranslate"><span class="pre">n_worker</span></code>; negative values count from
+all threads: <code class="docutils literal notranslate"><span class="pre">-1</span></code> uses all threads, <code class="docutils literal notranslate"><span class="pre">-2</span></code> leaves one idle, and so on; <code class="docutils literal notranslate"><span class="pre">-3</span></code> or <code class="docutils literal notranslate"><span class="pre">-4</span></code> is recommended). The tournament
+prints the number of workers and threads. A session whose worker process is killed is replayed from its journal.</p></li>
+<li><p><strong>Time-outs</strong>: A timed-out agent is killed immediately. If it does not terminate in 1 second (e.g., stuck in a native
+code), its worker process is killed; without parallel sessions, the call is abandoned with a warning instead of
+blocking the tournament. An error raised by an agent while it is killed is logged as <code class="docutils literal notranslate"><span class="pre">TimedOut</span></code>.</p></li>
+<li><p><strong>Replay</strong>: A finished tournament can be replayed from its session logs (<code class="docutils literal notranslate"><span class="pre">--replay</span></code>) to evaluate new opponent models
+or loggers without running the agents again. The opponent models receive the offers at the same negotiation time.
+<code class="docutils literal notranslate"><span class="pre">SessionLogs</span></code> is replaced by <code class="docutils literal notranslate"><span class="pre">SessionReplay</span></code>.</p></li>
+<li><p><strong>Continue</strong>: An interrupted tournament can be continued (<code class="docutils literal notranslate"><span class="pre">--continue</span></code>). The completed negotiations are read from the
+tournament log, and only the missing ones are run.</p></li>
+<li><p><strong>Pairing schemes</strong>: The negotiations of a tournament are determined by a pairing scheme (<code class="docutils literal notranslate"><span class="pre">pairing_scheme</span></code> option
+with <code class="docutils literal notranslate"><span class="pre">nenv.PairingScheme</span></code>): <code class="docutils literal notranslate"><span class="pre">RoundRobin</span></code> (default, ANAC-style), <code class="docutils literal notranslate"><span class="pre">OneVsAll</span></code> (the first agent negotiates with each
+other agent, e.g., for Reinforcement Learning or data collection) or your own <code class="docutils literal notranslate"><span class="pre">AbstractPairingScheme</span></code>.</p></li>
+<li><p><strong>Repeated negotiation (learning)</strong>: The new <code class="docutils literal notranslate"><span class="pre">learning</span></code> option (default <code class="docutils literal notranslate"><span class="pre">false</span></code>) enables the agents to learn across
+the sessions, as in the learning tracks of ANAC.</p>
+<ul>
+<li><p>With <code class="docutils literal notranslate"><span class="pre">learning:</span> <span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">initiate(opponent_name)</span></code> and <code class="docutils literal notranslate"><span class="pre">terminate(is_accepted,</span> <span class="pre">opponent_name,</span> <span class="pre">t)</span></code> get the name of
+the opponent, and each agent gets its own storage directory <code class="docutils literal notranslate"><span class="pre">AbstractAgent.storage_dir</span></code>
+(<code class="docutils literal notranslate"><span class="pre">agent_storage/&lt;tournament</span> <span class="pre">name&gt;/&lt;agent</span> <span class="pre">name&gt;/</span></code>, the tournament name is the last folder of <code class="docutils literal notranslate"><span class="pre">result_dir</span></code>) to keep
+its data between the sessions. Otherwise, both are <code class="docutils literal notranslate"><span class="pre">None</span></code> (previously, the opponent name was always given).</p></li>
+<li><p>The storage of the tournament is deleted when a new tournament starts, and kept for <code class="docutils literal notranslate"><span class="pre">--continue</span></code> and <code class="docutils literal notranslate"><span class="pre">--replay</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SessionManager(...,</span> <span class="pre">storage_dir=None)</span></code> and <code class="docutils literal notranslate"><span class="pre">Session(...,</span> <span class="pre">learning=False)</span></code> for the Python API;
+<code class="docutils literal notranslate"><span class="pre">TournamentConfig.tournament_name</span></code> gives the tournament name.</p></li>
+<li><p>The Web UI has a <em>Learning</em> setting; a new tutorial shows a learning agent.</p></li>
+</ul>
+</li>
+<li><p><strong>Reservation bid</strong>: A domain may define a reservation bid, which is the outcome of a session without an agreement
+as if it was accepted. <code class="docutils literal notranslate"><span class="pre">Preference.reservation_value</span></code> is the utility of the reservation bid, or <strong>0</strong> without it, so
+the loggers and the agents can use it directly.</p>
+<ul>
+<li><p>The profile JSON files define the optional <code class="docutils literal notranslate"><span class="pre">reservationBid</span></code> (the same issue-value dictionary in both profiles)
+instead of <code class="docutils literal notranslate"><span class="pre">reservationValue</span></code>. <code class="docutils literal notranslate"><span class="pre">specs.json</span></code> gives it as <code class="docutils literal notranslate"><span class="pre">ReservationBid</span></code>.</p></li>
+<li><p>Without an agreement (<code class="docutils literal notranslate"><span class="pre">Failure</span></code>), <code class="docutils literal notranslate"><span class="pre">BidContent</span></code> is the reservation bid and each agent gets its reservation value.
+On <code class="docutils literal notranslate"><span class="pre">Error</span></code> and <code class="docutils literal notranslate"><span class="pre">TimedOut</span></code>, the agent which caused it still gets 0.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Preference.reservation_bid</span></code>; <code class="docutils literal notranslate"><span class="pre">EditablePreference(issue_weights,</span> <span class="pre">issues,</span> <span class="pre">reservation_bid=None,</span> <span class="pre">...)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">set_reservation_bid(bid)</span></code> instead of <code class="docutils literal notranslate"><span class="pre">set_reservation_value(value)</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AbstractAgent.make_offer(bid)</span></code> creates the <code class="docutils literal notranslate"><span class="pre">Offer</span></code> of a bid, or of the reservation bid if the bid is worse than
+the reservation value. The tutorials, the README and the agent template use it, and
+<code class="docutils literal notranslate"><span class="pre">nenv.utils.reservation_floor</span></code> applies it to the offers of the built-in agents.</p></li>
+</ul>
+</li>
+<li><p><strong>Validated tournament configuration</strong>: <code class="docutils literal notranslate"><span class="pre">TournamentConfig</span></code> (<a class="reference external" href="https://docs.pydantic.dev/">pydantic</a>) validates the
+configuration in the same way for the YAML files, the command line and the Web UI. <code class="docutils literal notranslate"><span class="pre">Tournament(config)</span></code> takes a
+<code class="docutils literal notranslate"><span class="pre">TournamentConfig</span></code> instead of separate arguments; use <code class="docutils literal notranslate"><span class="pre">load_tournament_config(path_or_dict,</span> <span class="pre">overrides)</span></code> to create it.</p>
+<ul>
+<li><p>Unknown fields, invalid class names, missing deadlines, non-positive round limits, etc. are reported before the
+tournament starts.</p></li>
+<li><p>The agents, domains, loggers and opponent models keep the given order (previously, sets), and the duplicated ones
+are removed.</p></li>
+<li><p>The example configuration is moved to <code class="docutils literal notranslate"><span class="pre">tournament_configurations/tournament_example.yaml</span></code>.</p></li>
+</ul>
+</li>
+<li><p><strong>New CLI</strong>: Each configuration field is also a command-line argument of <code class="docutils literal notranslate"><span class="pre">run.py</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">--deadline-round</span> <span class="pre">50</span></code>,
+<code class="docutils literal notranslate"><span class="pre">--no-shuffle</span></code>). The arguments override the YAML file, and the YAML file is optional.</p></li>
+<li><p><strong>Per-session seeds</strong>: Each session has its own seed generated from the tournament seed, so the results do not depend
+on the order of the sessions. The repeated negotiations have distinct session logs (e.g., <code class="docutils literal notranslate"><span class="pre">*_repeat2</span></code>), and the
+tournament log keeps their paths in <code class="docutils literal notranslate"><span class="pre">FilePath</span></code> column.</p></li>
+<li><p><strong>Faster agents</strong>: The agent callbacks run without tracing; <code class="docutils literal notranslate"><span class="pre">KillableThread</span></code> kills a timed-out thread by raising
+<code class="docutils literal notranslate"><span class="pre">SystemExit</span></code> in it (again until it terminates) instead of tracing each line, which made the agents several times
+slower. Iterating over a <code class="docutils literal notranslate"><span class="pre">Bid</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">Preference.get_utility</span></code>) is linear in the number of issues (previously,
+quadratic). For example, an AgentKN session is about 10 times faster with the same offers.</p></li>
+<li><p><strong>Bid &amp; bid space API</strong>:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">Bid</span></code> equality and hashing compare the complete bid content.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BidSpace.kalai_score</span></code> is renamed to <code class="docutils literal notranslate"><span class="pre">kalai_social_welfare</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BidSpace.get_common_bid(utility_a,</span> <span class="pre">utility_b)</span></code>: The bid whose utilities are the closest to the given target
+utilities (a target which is <code class="docutils literal notranslate"><span class="pre">None</span></code> is ignored).</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="opponent-models">
+<h4>Opponent Models<a class="headerlink" href="#opponent-models" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>New opponent models</strong>:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">CUHKOpponentModel</span></code>: The value-frequency model of CUHKAgent, with equal issue weights. The value counts stop after
+100 distinct bids.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">StepwiseCOMBOpponentModel</span></code>, <code class="docutils literal notranslate"><span class="pre">ExpectationCOMBOpponentModel</span></code> and <code class="docutils literal notranslate"><span class="pre">RegressionCOMBOpponentModel</span></code> (Chang &amp; Fujita,
+2024) with the abstract <code class="docutils literal notranslate"><span class="pre">AbstractCOMBOpponentModel</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SmithFrequencyOpponentModel</span></code>: The frequency model of Agent Smith (van Galen Last, 2012) as in Genius.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ANLFrequencyOpponentModel</span></code>: The frequency model of the ANL 2022 template agent (GeniusWeb), which is also used by
+ChargingBoul, Agent007, ExploitAgent and AntHeartAgent.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GahboninhoOpponentModel</span></code>: The opponent model of Gahboninho as in Genius.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GeniusWebFrequencyOpponentModel</span></code>: The default frequency model of GeniusWeb with equal issue weights.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BuyogOpponentModel</span></code>: The opponent model of AgentBuyog, extracted from the agent.</p></li>
+</ul>
+</li>
+<li><p><strong>Five assessment metrics</strong>: <code class="docutils literal notranslate"><span class="pre">AbstractOpponentModel.calculate_error</span></code> returns <em>(RMSE, Spearman, Kendall-Tau, Pearson,
+SMAPE)</em>. Each metric can be disabled via its <code class="docutils literal notranslate"><span class="pre">return_*</span></code> flag. Tied utilities receive tied ranks (no random tie
+breaking), and undefined correlations (e.g., constant utilities) are 0.</p></li>
+<li><p><strong>Uniform initial estimation</strong>: <code class="docutils literal notranslate"><span class="pre">EstimatedPreference</span></code> is a subclass of <code class="docutils literal notranslate"><span class="pre">EditablePreference</span></code> and starts from uniform
+weights for all opponent models. In 1.0.2, the estimation started from the inverse of the agent’s own preferences
+(<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">weight</span></code>), which assumes opposite preferences. <code class="docutils literal notranslate"><span class="pre">initiation_mode</span></code> also provides <code class="docutils literal notranslate"><span class="pre">Opposite</span></code> and <code class="docutils literal notranslate"><span class="pre">Same</span></code> for testing
+purposes (e.g., baselines).</p></li>
+<li><p><strong>Faithful implementations</strong>: The opponent models are revised according to their original papers and
+implementations.</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">ClassicFrequencyOpponentModel</span></code> follows the learner of HardHeaded exactly, and normalizes the issue weights to sum
+to 1.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WindowedFrequencyOpponentModel</span></code> uses the parameters of the later version of the model (Sanchez-Anguix et al.,
+2021): window size 25, alpha 5 and beta 3. The model is no longer frozen after <em>t &gt; 0.8</em>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BayesianOpponentModel</span></code> predicts the opponent’s utility at time <em>t</em> as <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">0.9</span> <span class="pre">*</span> <span class="pre">t</span></code>, so it does not need the
+deadline.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ConflictBasedOpponentModel</span></code> follows Algorithm 1 and Equations 2-3 of Keskin et al. (2023): each offer is
+compared with all previous offers, and the initial belief is an arbitrary (domain) ordering.</p></li>
+</ul>
+</li>
+<li><p><strong>New package</strong>: The built-in opponent models are moved from <code class="docutils literal notranslate"><span class="pre">nenv.OpponentModel</span></code> to the top-level
+<code class="docutils literal notranslate"><span class="pre">opponent_models</span></code> package, in the same way as <code class="docutils literal notranslate"><span class="pre">agents</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">opponent_models</span> <span class="pre">import</span> <span class="pre">BayesianOpponentModel</span></code>).
+<code class="docutils literal notranslate"><span class="pre">nenv.OpponentModel</span></code> is a module with <code class="docutils literal notranslate"><span class="pre">AbstractOpponentModel</span></code>, and <code class="docutils literal notranslate"><span class="pre">EstimatedPreference</span></code> is moved to
+<code class="docutils literal notranslate"><span class="pre">nenv.EstimatedPreference</span></code>; both are also importable from <code class="docutils literal notranslate"><span class="pre">nenv</span></code> directly.</p></li>
+</ul>
+</section>
+<section id="agents">
+<h4>Agents<a class="headerlink" href="#agents" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>New agents</strong>:</p>
+<ul>
+<li><p><strong>AgentK</strong> (Kawaguchi et al., 2012), ANAC 2010 winner: Compromises towards the estimated maximum utility of the
+opponent’s offers, with a probabilistic acceptance.</p></li>
+<li><p><strong>Yushu</strong> (An &amp; Lesser, 2012), ANAC 2010 runner-up: Conservative concession depending on the estimated remaining
+rounds and the competitiveness of the opponent.</p></li>
+<li><p><strong>Nozomi</strong> (ANAC 2010 third place; Baarslag et al., 2012): Changes its previous offer value by value within a
+utility window.</p></li>
+<li><p><strong>Gahboninho</strong> (Ben Adar et al., 2013), ANAC 2011 runner-up: Puts pressure on the opponent depending on its
+estimated noise, and offers the best received bid in the last rounds.</p></li>
+<li><p><strong>AgentLG</strong> (ANAC 2012 runner-up; Williams et al., 2014): Cycles through its best bids and slowly allows lower
+bids depending on the opponent’s value frequencies.</p></li>
+<li><p><strong>ChargingBoul</strong> (Shymanski, 2025), ANAC 2022 (ANL) runner-up: Boulware bidding in a widening random window, and
+re-proposing the best received bid.</p></li>
+<li><p><strong>ExploitAgent</strong> (Renting), ANAC 2023 (ANL) individual utility winner: Targets the own and the estimated opponent
+utilities on a quarter circle.</p></li>
+<li><p><strong>DreamTeam109Agent</strong>, ANAC 2022 (ANL) individual utility and social welfare winner: A hardliner offering among its
+top bids, which learns when to concede to each opponent from the previous failures.</p></li>
+<li><p><strong>Agent007</strong>, ANAC 2022 (ANL) social welfare runner-up: Offers the best of random bids, then composes its bid from
+the values which are good for both sides according to the offer frequencies.</p></li>
+<li><p><strong>AntHeartAgent</strong> (Lei et al.), ANAC 2023 (ANL) social welfare winner: MiCRO with larger concession steps near the
+deadline (MaCRO), which are enlarged after the failed negotiations with the same opponent.</p></li>
+<li><p><strong>CBOMAgent</strong> (Keskin et al., 2023): Algorithm 2 of the paper with <code class="docutils literal notranslate"><span class="pre">ConflictBasedOpponentModel</span></code> and the Hybrid
+target utility.</p></li>
+<li><p><strong>KBAgent</strong> (Oshrat et al., 2009): A general opponent model learned from a knowledge base (KB) of past sessions:
+the offer list sorted by QOValue and the acceptance thresholds via backward induction. Adapted to NegoLog: the KB
+is built from a 20-round agent tournament on the Human domains (<code class="docutils literal notranslate"><span class="pre">build_kb.py</span></code>), the offers are represented by
+their ranks to be used in any domain, and a single opponent type is estimated by <code class="docutils literal notranslate"><span class="pre">ClassicFrequencyOpponentModel</span></code>.</p></li>
+</ul>
+</li>
+<li><p><strong>Performance</strong>: Several agents are faster due to the cached and vectorized calculations, with identical outputs.</p></li>
+<li><p><strong>Reproducible randomness</strong>: The private random generators of 14 agents (e.g., HardHeaded, AgentK, CUHKAgent,
+Nozomi, Yushu) were seeded by the operating system, so a seeded tournament could not reproduce their sessions.
+They are now seeded from the seeded Python generator (<code class="docutils literal notranslate"><span class="pre">random.Random(random.getrandbits(64))</span></code>); without a
+tournament seed, they are still random.</p></li>
+<li><p><strong>Faithful implementations</strong>: The agents are revised according to their original papers and implementations.</p>
+<ul>
+<li><p><strong>Rubick</strong>: Uses the median as in the original implementation, resets the value candidates for each issue, and
+includes itself in the parties.</p></li>
+<li><p><strong>HardHeaded</strong>: Uses <code class="docutils literal notranslate"><span class="pre">ClassicFrequencyOpponentModel</span></code> as its learner; utility tolerance is fixed (0.01).</p></li>
+<li><p><strong>NiceTitForTat</strong>: Updates the estimated Nash point on each eligible turn via <code class="docutils literal notranslate"><span class="pre">BidSpace</span></code>.</p></li>
+<li><p><strong>CUHKAgent</strong>: Uses <code class="docutils literal notranslate"><span class="pre">CUHKOpponentModel</span></code>; the estimation of the remaining rounds is fixed.</p></li>
+<li><p><strong>IAMhaggler</strong>: The Gaussian process follows the IJCAI-2011 paper (36 time windows).</p></li>
+<li><p><strong>SAGA</strong>: The genetic algorithm bugs are fixed; it uses the real preferences (self-preference estimation is
+disabled).</p></li>
+<li><p><strong>AgentBuyog</strong>: Bilateral; the Kalai point is calculated via <code class="docutils literal notranslate"><span class="pre">BidSpace</span></code>, and <code class="docutils literal notranslate"><span class="pre">getDistance</span></code> subtracts the Kalai
+point. Its opponent model is extracted as <code class="docutils literal notranslate"><span class="pre">BuyogOpponentModel</span></code> (identical offers verified). The regression of the
+opponent’s concession descends the gradient (it ascended before), and ignores the offer at t = 0, which made the
+leniency undefined (NaN) for the agent negotiating as AgentB.</p></li>
+<li><p><strong>LuckyAgent2022</strong>: Its opponent model is <code class="docutils literal notranslate"><span class="pre">GeniusWebFrequencyOpponentModel</span></code>.</p></li>
+</ul>
+</li>
+<li><p><strong>Reservation value</strong>: No built-in agent offers a bid below its reservation value. At the reservation value, the
+agents offer the reservation bid itself. The agents whose original strategies ignore the reservation value
+(e.g., offering the opponent’s best bid) offer the reservation bid instead of such a bid
+(<code class="docutils literal notranslate"><span class="pre">nenv.utils.reservation_floor</span></code>). HardHeaded concedes to its reservation value instead of 0.585 when it is
+higher.</p></li>
+<li><p><strong>Learning agents</strong>: With <code class="docutils literal notranslate"><span class="pre">learning:</span> <span class="pre">true</span></code>, the agents which learn across sessions in their competitions use the
+opponent name and their storage as in their original implementations; otherwise, they use the default strategy of
+their first negotiation with an opponent. DreamTeam109Agent and AntHeartAgent are new (see above).</p>
+<ul>
+<li><p><strong>Rubick</strong>: Saves the offers of each negotiation for its profile, as the persistent data of Genius, and takes the
+highest utility offered by the opponent in the matching previous negotiations as its acceptance limit (original
+Java implementation by Okan Tunalı). The parties are ordered by their turns.</p></li>
+<li><p><strong>ChargingBoul</strong>: Saves the Unique Bid Index and the Average Utility Index of each opponent, and classifies it as
+Boulwarish, Hardliner or Conceder in the next negotiation (Shymanski, 2025). The competition code never loaded the
+saved data and gave the utility to the opponent model instead of the best received bid; the paper is followed.
+It now keeps the ANL frequency opponent model for the concession to Boulwarish opponents.</p></li>
+<li><p><strong>ExploitAgent</strong>: Increases its concession parameter after an agreement and decreases it after a failure with the
+same opponent.</p></li>
+<li><p><strong>LuckyAgent2022</strong>: Adapts the parameters of its bidding strategy to the previous outcomes with the same opponent
+via the stop-learning multi-armed bandit (Ebrahimnezhad &amp; Nassiri-Mofakham, 2022).</p></li>
+<li><p><strong>AgentGG</strong>: Uses the reservation ratio and the correct median.</p></li>
+<li><p><strong>AgentKN</strong>: <code class="docutils literal notranslate"><span class="pre">emax</span></code> follows the paper. The simulated annealing keeps the utility of the best bid instead of
+recalculating it in each step (identical results).</p></li>
+<li><p><strong>Caduceus2015</strong>: The Nash product is calculated via <code class="docutils literal notranslate"><span class="pre">BidSpace</span></code>. A division by zero (e.g., the vector of a bid
+with zero utility) gives NaN or infinity as in Java, instead of an error.</p></li>
+<li><p><strong>MiCRO</strong>, <strong>Atlas3</strong>, <strong>RandomDance</strong>: Index overflow, acceptance without a received bid and the bid copy bugs
+are fixed.</p></li>
+</ul>
+</li>
+<li><p><strong>Internal modules</strong>: The replaced helper modules <code class="docutils literal notranslate"><span class="pre">IAMhaggler/OpponentBid.py</span></code>, <code class="docutils literal notranslate"><span class="pre">IAMhaggler/Regression.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Kawaii/NegotiatiInfo.py</span></code> and <code class="docutils literal notranslate"><span class="pre">LuckyAgent2022/OpponentModel.py</span></code> are removed.</p></li>
+</ul>
+</section>
+<section id="loggers">
+<h4>Loggers<a class="headerlink" href="#loggers" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Vectorized utility calculation</strong>: The utilities of all bids are calculated via matrix multiplication
+(<code class="docutils literal notranslate"><span class="pre">Preference.columns</span></code>, <code class="docutils literal notranslate"><span class="pre">vectorize(bid)</span></code>, <code class="docutils literal notranslate"><span class="pre">vectorized_bids</span></code>, <code class="docutils literal notranslate"><span class="pre">weight_vector</span></code> and <code class="docutils literal notranslate"><span class="pre">BidSpace.vectorized_utilities</span></code>).
+The Pareto frontier, Nash and Kalai points and the opponent model evaluation are calculated via NumPy, which speeds
+up the loggers significantly.</p></li>
+<li><p><strong>Multi-format logs</strong>: <code class="docutils literal notranslate"><span class="pre">nenv.utils.LogTable</span></code> replaces <code class="docutils literal notranslate"><span class="pre">ExcelLog</span></code>. A log is a single table whose columns are
+<em>(Namespace, Column)</em> pairs, saved as CSV (default), CSV-Semicolon (separated by <code class="docutils literal notranslate"><span class="pre">;</span></code>), Parquet (fastest)
+or Excel (<code class="docutils literal notranslate"><span class="pre">log_format</span></code> option).</p>
+<ul>
+<li><p>The default log files are <code class="docutils literal notranslate"><span class="pre">results.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">results_backup.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">sessions/*.csv</span></code> instead of the <code class="docutils literal notranslate"><span class="pre">.xlsx</span></code> files.</p></li>
+<li><p>The Excel sheets are replaced by the namespaces; <code class="docutils literal notranslate"><span class="pre">to_data_frame(namespace)</span></code> and <code class="docutils literal notranslate"><span class="pre">merge(namespaces)</span></code> build data
+frames (e.g., a training data) from the logs.</p></li>
+<li><p>The logger callbacks receive and return <code class="docutils literal notranslate"><span class="pre">LogRow</span></code> (<code class="docutils literal notranslate"><span class="pre">Dict[str,</span> <span class="pre">Dict[str,</span> <span class="pre">Any]]</span></code>, i.e., namespace → columns), and
+<code class="docutils literal notranslate"><span class="pre">on_tournament_end</span></code> receives the tournament log as a <code class="docutils literal notranslate"><span class="pre">LogTable</span></code>.</p></li>
+</ul>
+</li>
+<li><p><strong>Logger dependencies</strong>: <code class="docutils literal notranslate"><span class="pre">AbstractLogger.dependencies()</span></code> declares the loggers which must be called before the logger.
+Missing or circular dependencies raise an error before the tournament starts. <code class="docutils literal notranslate"><span class="pre">TournamentSummaryLogger</span></code>,
+<code class="docutils literal notranslate"><span class="pre">FinalGraphsLogger</span></code> and <code class="docutils literal notranslate"><span class="pre">DomainGraphsLogger</span></code> depend on <code class="docutils literal notranslate"><span class="pre">BidSpaceLogger</span></code>; <code class="docutils literal notranslate"><span class="pre">EstimatedMoveLogger</span></code> depends on
+<code class="docutils literal notranslate"><span class="pre">MoveAnalyzeLogger</span></code>.</p></li>
+<li><p><strong>New assessment metrics</strong>: <strong>Pearson</strong> correlation is logged and plotted by the estimator loggers, and
+<code class="docutils literal notranslate"><span class="pre">calculate_error</span></code> also provides <strong>SMAPE</strong> (Symmetric Mean Absolute Percentage Error), which the built-in loggers do
+not log. <code class="docutils literal notranslate"><span class="pre">EstimatedParetoLogger</span></code> also logs the <strong>estimated opposition</strong> and <strong>estimated balance score</strong> of each
+opponent model, and <code class="docutils literal notranslate"><span class="pre">TournamentSummaryLogger</span></code> the median utility.</p></li>
+<li><p><strong>Statistical tests</strong>: The new <code class="docutils literal notranslate"><span class="pre">StatisticalTestLogger</span></code> tests whether the differences between the agents are
+significant for individual utility, opponent utility, Nash distance, product score, social welfare, agreement rate
+and agreement time. The agents are paired on the same opponent, domain and side, and the crossed bootstrap
+(Owen, 2007) accounts for the dependencies across the domains and the opponents. The p-values of each reference
+agent are adjusted via the Holm correction. The results are saved as heatmaps (the reference agents as rows, the
+significant differences in bold) and an Excel file with the raw and adjusted p-values.</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">EstimatorStatisticalTestLogger</span></code> compares the opponent models in the same way on the final RMSE, Spearman,
+Kendall-Tau and Pearson. The models are paired on the same session, and the agents, opponent agents and domains
+are resampled (Owen &amp; Eckles, 2012). It requires <code class="docutils literal notranslate"><span class="pre">EstimatorOnlyFinalMetricLogger</span></code> or <code class="docutils literal notranslate"><span class="pre">EstimatorMetricLogger</span></code>;
+the latter is now a subclass of the former.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DomainCorrelationLogger</span></code> tests whether the metrics of each agent (and of all agents) correlate with the domain
+size, number of issues, opposition and absolute balance score. The metrics are averaged in each domain, and the
+Spearman correlations are tested via the permutation test (exact for a few domains) with the Holm correction for
+each agent and metric.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">EstimatorDomainCorrelationLogger</span></code> analyzes the final metrics of the opponent models in the same way.</p></li>
+<li><p>In all these loggers, the adjusted p-values below 0.01, 0.05 and 0.1 get three, two and one star in the heatmaps
+and the Excel files, and the significant ones are bold. Only the metrics in the logs are analyzed; e.g., the
+estimator loggers also analyze SMAPE if the opponent model namespaces have a <code class="docutils literal notranslate"><span class="pre">SMAPE</span></code> column.</p></li>
+</ul>
+</li>
+<li><p><strong>Graphs</strong>: The graph drawings are updated, the <code class="docutils literal notranslate"><span class="pre">plotly</span></code> drawing format works with plotly 7, and the plotted
+estimator means are truncated at the median cutoff.</p></li>
+<li><p><strong>Logging the Accept action</strong>: Loggers can also log the <em>Accept</em> action into the session log via <code class="docutils literal notranslate"><span class="pre">on_accept</span></code>. The
+outcome callbacks are <code class="docutils literal notranslate"><span class="pre">on_agreement</span></code> and <code class="docutils literal notranslate"><span class="pre">on_failure</span></code> (formerly <code class="docutils literal notranslate"><span class="pre">on_accept</span></code> and <code class="docutils literal notranslate"><span class="pre">on_fail</span></code>), the results are
+<em>Agreement</em> and <em>Failure</em>, and <code class="docutils literal notranslate"><span class="pre">AbstractAgent.terminate</span></code> receives <code class="docutils literal notranslate"><span class="pre">is_accepted</span></code>.</p></li>
+<li><p><strong>Session data</strong>: <code class="docutils literal notranslate"><span class="pre">load_session_log(row)</span></code>, <code class="docutils literal notranslate"><span class="pre">save_session_data(session,</span> <span class="pre">data)</span></code> and <code class="docutils literal notranslate"><span class="pre">load_session_data(row)</span></code> give
+access to the session logs and any session data in <code class="docutils literal notranslate"><span class="pre">on_tournament_end</span></code>. Since the loggers run in the worker
+processes, the session data must be saved via them instead of being kept in the logger.</p></li>
+<li><p><strong>Renamed log columns</strong>: The columns of both agents follow the same <code class="docutils literal notranslate"><span class="pre">AgentA...</span></code> / <code class="docutils literal notranslate"><span class="pre">AgentB...</span></code> pattern.</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">EstimatorMetricLogger</span></code>: <code class="docutils literal notranslate"><span class="pre">RMSE_A</span></code>, <code class="docutils literal notranslate"><span class="pre">SpearmanA</span></code> and <code class="docutils literal notranslate"><span class="pre">KendallTauA</span></code> → <code class="docutils literal notranslate"><span class="pre">AgentAEstimatedRMSE</span></code>,
+<code class="docutils literal notranslate"><span class="pre">AgentAEstimatedSpearman</span></code> and <code class="docutils literal notranslate"><span class="pre">AgentAEstimatedKendallTau</span></code> (also for B).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">EstimatedParetoLogger</span></code>: <code class="docutils literal notranslate"><span class="pre">PrecisionA</span></code> and <code class="docutils literal notranslate"><span class="pre">RecallA</span></code> → <code class="docutils literal notranslate"><span class="pre">AgentAEstimatedParetoPrecision</span></code> and
+<code class="docutils literal notranslate"><span class="pre">AgentAEstimatedParetoRecall</span></code> (also for B).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">EstimatedUtilityLogger</span></code>: <code class="docutils literal notranslate"><span class="pre">EstimatedSocialWelfareA</span></code>, <code class="docutils literal notranslate"><span class="pre">EstimatedProductScoreA</span></code> and <code class="docutils literal notranslate"><span class="pre">EstimatedOpponentUtilityA</span></code> →
+<code class="docutils literal notranslate"><span class="pre">AgentAEstimatedSocialWelfare</span></code>, <code class="docutils literal notranslate"><span class="pre">AgentAEstimatedProductScore</span></code> and <code class="docutils literal notranslate"><span class="pre">EstimatedAgentAUtility</span></code> (also for B).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">UtilityDistributionLogger</span></code>: The agent-specific columns (e.g., <code class="docutils literal notranslate"><span class="pre">MeanAgentUtilityA</span></code>) are replaced by
+<code class="docutils literal notranslate"><span class="pre">MeanUtility</span></code>, <code class="docutils literal notranslate"><span class="pre">MaxOpponentUtility</span></code>, etc.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TournamentSummaryLogger</span></code>: <code class="docutils literal notranslate"><span class="pre">AcceptanceTime</span></code> is removed.</p></li>
+</ul>
+</li>
+<li><p><strong>Fixes</strong>: The per-round observations of the estimator loggers are kept separately for each opponent model, and
+<code class="docutils literal notranslate"><span class="pre">EstimatedParetoLogger</span></code> calculates precision as <code class="docutils literal notranslate"><span class="pre">TP</span> <span class="pre">/</span> <span class="pre">(TP</span> <span class="pre">+</span> <span class="pre">FP)</span></code> and recall as <code class="docutils literal notranslate"><span class="pre">TP</span> <span class="pre">/</span> <span class="pre">(TP</span> <span class="pre">+</span> <span class="pre">FN)</span></code>. When an agent
+never reaches an agreement, its acceptance time is missing (empty cell) in <code class="docutils literal notranslate"><span class="pre">TournamentSummaryLogger</span></code> and
+<code class="docutils literal notranslate"><span class="pre">FinalGraphsLogger</span></code> without runtime warnings, and the heatmap rows without any value are placed at the end.</p></li>
+</ul>
+</section>
+<section id="domain-generator">
+<h4>Domain Generator<a class="headerlink" href="#domain-generator" title="Link to this heading">¶</a></h4>
+<ul>
+<li><p><strong>Modernized random domain generator</strong>: <code class="docutils literal notranslate"><span class="pre">generate_random_domain(request)</span></code> replaces
+<code class="docutils literal notranslate"><span class="pre">domain_generator.domain_generator</span></code> and <code class="docutils literal notranslate"><span class="pre">domain_generator.domain_storage</span></code>. The generation request is a validated
+Pydantic model, <code class="docutils literal notranslate"><span class="pre">domain_generator.RequestModel</span></code> (an invalid or unknown field is refused before the generation), with
+the same keys in Python, the Web UI, the API and the domain bundles (e.g., <code class="docutils literal notranslate"><span class="pre">MinIssues</span></code>, <code class="docutils literal notranslate"><span class="pre">MaxValues</span></code>, <code class="docutils literal notranslate"><span class="pre">MaxSize</span></code>
+instead of <code class="docutils literal notranslate"><span class="pre">issue_size_range</span></code>, <code class="docutils literal notranslate"><span class="pre">value_size_range</span></code> and <code class="docutils literal notranslate"><span class="pre">domain_size_range</span></code>). The generation stops at the first domain
+satisfying the opposition and balance score constraints; each rejection slightly widens the violated range, as
+in the previous generator. Otherwise, <code class="docutils literal notranslate"><span class="pre">DomainGenerationError</span></code> (with the lowest error reached) is raised after
+<code class="docutils literal notranslate"><span class="pre">MaxSamples</span></code> samples (1000 by default).</p></li>
+<li><p><strong>Domain bundles</strong>: <code class="docutils literal notranslate"><span class="pre">domain_generator.BundleModel</span></code> describes, and <code class="docutils literal notranslate"><span class="pre">generate_domain_bundle</span></code> generates, one domain for
+each combination of the given size, opposition, balance score and value utility ranges (<code class="docutils literal notranslate"><span class="pre">repeat</span></code> times each), named
+as <code class="docutils literal notranslate"><span class="pre">prefix1</span></code>, <code class="docutils literal notranslate"><span class="pre">prefix2</span></code>, … (or <code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">2</span></code>, … without the optional <code class="docutils literal notranslate"><span class="pre">prefix</span></code>), continuing from the last number of
+the prefix in the catalog so the existing domains are kept, and placed into the optional <code class="docutils literal notranslate"><span class="pre">namespace</span></code>.
+It is given via a YAML file and/or CLI arguments (<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">generate_domains.py</span> <span class="pre">domain_generator/bundle_example.yaml</span></code>)
+or Python (<code class="docutils literal notranslate"><span class="pre">generate_domain_bundle</span></code>). All fields have defaults, and the bundle is validated before
+any domain is generated (each range must be <code class="docutils literal notranslate"><span class="pre">[minimum,</span> <span class="pre">maximum]</span></code> in [0, 1]). A domain that does not
+satisfy its constraints is tried again with another seed (<code class="docutils literal notranslate"><span class="pre">max_try</span></code>, 3 by default; the k-th retry of the i-th domain
+gets <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">+</span> <span class="pre">i</span> <span class="pre">+</span> <span class="pre">k</span> <span class="pre">*</span> <span class="pre">N</span></code>), and it is skipped and reported after the last attempt.</p></li>
+<li><p><strong>Domains for other platforms</strong>: The previous domain generator (1.0.2) could only write the domains for one other
+platform, Genius (<code class="docutils literal notranslate"><span class="pre">is_for_genius</span></code>: the GeniusWeb / ANL JSON profiles with <code class="docutils literal notranslate"><span class="pre">specials.json</span></code>). The domain generator
+now writes the domains for <strong>Genius, GeniusWeb, NegMAS and NEGOTIATOR</strong>:
+<code class="docutils literal notranslate"><span class="pre">generate_domains.py</span> <span class="pre">--platforms</span> <span class="pre">genius</span> <span class="pre">geniusweb</span> <span class="pre">negmas</span> <span class="pre">negotiator</span></code> generates a domain bundle in a temporary
+directory and converts each domain into <code class="docutils literal notranslate"><span class="pre">&lt;output&gt;/&lt;platform&gt;/&lt;name&gt;/</span></code> (<code class="docutils literal notranslate"><span class="pre">--output</span></code>, <code class="docutils literal notranslate"><span class="pre">converted_domains</span></code> by default);
+<code class="docutils literal notranslate"><span class="pre">negolog</span></code> also keeps the domains in the catalog. <code class="docutils literal notranslate"><span class="pre">convert_domains.py</span></code> converts the domains or namespaces of the
+catalog (e.g., the bundled ones). The formats:</p>
+<ul class="simple">
+<li><p><strong>Genius</strong>: XML domain template and additive utility spaces. Genius divides the evaluations of each issue by
+their maximum, so the issue weights are scaled to give the same utilities.</p></li>
+<li><p><strong>GeniusWeb</strong>: <code class="docutils literal notranslate"><span class="pre">LinearAdditiveUtilitySpace</span></code> JSON profiles with the reservation bid, and <code class="docutils literal notranslate"><span class="pre">specials.json</span></code> (size,
+opposition, Nash, Kalai, Pareto frontier) as in the ANL domains; <code class="docutils literal notranslate"><span class="pre">--geniusweb-value-key</span> <span class="pre">discreteutils</span></code> for NegMAS.</p></li>
+<li><p><strong>NegMAS</strong>: The Genius XML files, loaded by <code class="docutils literal notranslate"><span class="pre">negmas.inout.Scenario.load(folder)</span></code>.</p></li>
+<li><p><strong>NEGOTIATOR</strong>: Domain JSON, profile XML and a study configuration with the human and agent profiles
+(<code class="docutils literal notranslate"><span class="pre">--human-profile</span></code>).</p></li>
+</ul>
+<p>All of them give the same utilities and reservation values as NegoLog. Python API: <code class="docutils literal notranslate"><span class="pre">domain_generator.DomainConverter</span></code>
+(<code class="docutils literal notranslate"><span class="pre">convert_domain</span></code>, <code class="docutils literal notranslate"><span class="pre">generate_converted_bundle</span></code>).</p>
+</li>
+<li><p><strong>Domain bundle in tournaments</strong>: A tournament configuration can be given a <code class="docutils literal notranslate"><span class="pre">bundle</span></code> (a mapping or a path to a
+bundle YAML file, also via <code class="docutils literal notranslate"><span class="pre">--bundle</span></code>) instead of <code class="docutils literal notranslate"><span class="pre">domains</span></code>; exactly one of them is required. The domains of the
+bundle are generated when the tournament starts as the domains of the tournament. Without a <code class="docutils literal notranslate"><span class="pre">namespace</span></code>, they are
+placed into the namespace of the tournament name (the last folder of <code class="docutils literal notranslate"><span class="pre">result_dir</span></code>). <code class="docutils literal notranslate"><span class="pre">continue</span></code> and <code class="docutils literal notranslate"><span class="pre">replay</span></code> do not
+generate again; they use the domains of the previous run (<code class="docutils literal notranslate"><span class="pre">domains.xlsx</span></code> in the result directory).</p></li>
+<li><p><strong>Namespaces</strong>: A domain can be placed into a namespace, i.e., <code class="docutils literal notranslate"><span class="pre">domains/&lt;namespace&gt;/domain&lt;name&gt;/</span></code>, with several
+levels (e.g., <code class="docutils literal notranslate"><span class="pre">A/B</span></code> is the <code class="docutils literal notranslate"><span class="pre">B</span></code> branch of <code class="docutils literal notranslate"><span class="pre">A</span></code>). The namespace is given via <code class="docutils literal notranslate"><span class="pre">CatalogManager.add(...,</span> <span class="pre">namespace=...)</span></code>,
+<code class="docutils literal notranslate"><span class="pre">RequestModel.namespace</span></code> (<code class="docutils literal notranslate"><span class="pre">Namespace</span></code>) or the <code class="docutils literal notranslate"><span class="pre">namespace</span></code> of a domain bundle; it is created if it does not exist, and
+removed when it has no domain anymore. The catalog has a nullable <code class="docutils literal notranslate"><span class="pre">Namespace</span></code> column (the older catalogs are read
+without namespaces), and <code class="docutils literal notranslate"><span class="pre">CatalogManager.namespaces()</span></code> lists the namespaces including their parents. The domain
+names are unique in all namespaces, and the catalog manager raises <code class="docutils literal notranslate"><span class="pre">NamespaceConflictError</span></code> when a domain name and a
+namespace (or its parent) are the same, so nothing is changed. <code class="docutils literal notranslate"><span class="pre">nenv.domain_folder</span></code> finds a domain in any namespace,
+so <code class="docutils literal notranslate"><span class="pre">domain_loader</span></code> and the sessions still use the domain name alone. A domain folder has <code class="docutils literal notranslate"><span class="pre">profileA.json</span></code>,
+<code class="docutils literal notranslate"><span class="pre">profileB.json</span></code> and <code class="docutils literal notranslate"><span class="pre">specs.json</span></code> (<code class="docutils literal notranslate"><span class="pre">bid_space.jpg</span></code> is optional), and a namespace may contain both domains and
+sub-namespaces.</p></li>
+<li><p><strong>Faster generation</strong>: The bids of a domain structure are vectorized once and shared by its sampled profiles, so
+each of them is evaluated via matrix multiplication.</p></li>
+<li><p><strong>Reservation bid</strong>: <code class="docutils literal notranslate"><span class="pre">ReservationProfileA</span></code> and <code class="docutils literal notranslate"><span class="pre">ReservationProfileB</span></code> of the request are optional target reservation
+values (default <code class="docutils literal notranslate"><span class="pre">None</span></code>). After the profiles are generated, the reservation bid of the domain is the common bid closest to them
+(<code class="docutils literal notranslate"><span class="pre">BidSpace.get_common_bid</span></code>); without both of them, the domain has no reservation bid. <code class="docutils literal notranslate"><span class="pre">generate_domain(...,</span> <span class="pre">reservation_bid=None)</span></code> takes a single reservation bid instead of <code class="docutils literal notranslate"><span class="pre">reservation_value_profile_a</span></code> and
+<code class="docutils literal notranslate"><span class="pre">reservation_value_profile_b</span></code>.</p></li>
+<li><p><strong>Domain catalog</strong>: <code class="docutils literal notranslate"><span class="pre">domains/domains.xlsx</span></code> is renamed to <code class="docutils literal notranslate"><span class="pre">domains/catalog.xlsx</span></code>, and it is managed by
+<code class="docutils literal notranslate"><span class="pre">domain_generator.CatalogManager</span></code> (adding, listing and removing the domains together with their folders). The
+<code class="docutils literal notranslate"><span class="pre">NormalizedBalanceScore</span></code> column is removed, and the <code class="docutils literal notranslate"><span class="pre">AbsBalanceScore</span></code> column (absolute balance score) is added.</p></li>
+<li><p><strong>Domain measures</strong>: The conflict level of NegMAS (Mohammad et al., 2021, doi:10.1007/978-3-030-69322-0_23) and the
+balance values of the MiCRO analysis with their distance to the Nash point (de Jonge, 2022,
+doi:10.24963/ijcai.2022/32) via <code class="docutils literal notranslate"><span class="pre">BidSpace.calculate_conflict_level</span></code>, <code class="docutils literal notranslate"><span class="pre">calculate_balance_values</span></code> and
+<code class="docutils literal notranslate"><span class="pre">calculate_balance_similarity</span></code>. The domain catalog (<code class="docutils literal notranslate"><span class="pre">ConflictLevel</span></code>, <code class="docutils literal notranslate"><span class="pre">BalanceValueA</span></code>, <code class="docutils literal notranslate"><span class="pre">BalanceValueB</span></code>,
+<code class="docutils literal notranslate"><span class="pre">BalanceSimilarity</span></code>), <code class="docutils literal notranslate"><span class="pre">specs.json</span></code> and the Web UI (domain list with filters, and bid space) report them for all
+bundled domains. They are only measured; the generator does not take them as constraints. Unlike NegMAS, which
+samples at most 10000 bid pairs, the conflict level counts all pairs, so it is deterministic.</p></li>
+<li><p><strong>Rounded profiles</strong>: The issue weights and value utilities of the generated, created and edited domains are
+rounded to 4 decimal places (<code class="docutils literal notranslate"><span class="pre">Decimals</span></code> of the request), and the issue weights still sum to 1 exactly (largest
+remainder). The constraints are checked on the rounded profiles, so the saved domain satisfies them. The domain
+information in <code class="docutils literal notranslate"><span class="pre">specs.json</span></code> and the catalog (e.g., opposition, balance score, Nash point) is rounded to 4 decimal
+places. The previous generator rounded to 2 decimal places and adjusted the issue weights randomly until they summed
+to 1.</p></li>
+<li><p><strong>Settings file</strong>: <code class="docutils literal notranslate"><span class="pre">domain_generator/config.yaml</span></code> holds the settings of all domains: the decimal places of the
+domain information, and the resolution and JPEG quality of the bid space image (previously, fixed in the code). The
+decimal places of the profiles are given per request (<code class="docutils literal notranslate"><span class="pre">Decimals</span></code>, e.g., in <strong>Advanced</strong> of the Web UI).</p></li>
+<li><p><strong>Atomic generation</strong>: A failure keeps the previous domain.</p></li>
+<li><p><strong>Seed</strong>: The generator uses its own random generator (<code class="docutils literal notranslate"><span class="pre">numpy.random.Generator</span></code>), so the global <code class="docutils literal notranslate"><span class="pre">random</span></code> and NumPy
+generators are not seeded or changed. The same seed generates the same profiles whatever the reservation values
+are.</p></li>
+<li><p><strong>Bid space image</strong>: <code class="docutils literal notranslate"><span class="pre">bid_space.png</span></code> is replaced by <code class="docutils literal notranslate"><span class="pre">bid_space.jpg</span></code> (200 DPI, quality 90), about half the size. The
+reservation bid and the offers that both agents prefer to no agreement are shown, the Kalai point is a ring, so
+the Nash point is visible when they are the same bid, and the legend is below the plot.</p></li>
+<li><p><strong>Description</strong>: <code class="docutils literal notranslate"><span class="pre">RequestModel.description</span></code> (<code class="docutils literal notranslate"><span class="pre">Description</span></code>) and <code class="docutils literal notranslate"><span class="pre">generate_domain(...,</span> <span class="pre">description=None)</span></code> save a
+description of the domain into <code class="docutils literal notranslate"><span class="pre">specs.json</span></code> and the last column of the catalog. The Web UI lists and searches it,
+and saving the edited profiles keeps it.</p></li>
+<li><p><strong>Generated domains</strong>: 576 domains in <code class="docutils literal notranslate"><span class="pre">domains/</span></code> are generated for each combination of noise (with or without),
+size (small 100-1500, medium 2000-10000, large 10001-30000, extra-large &gt; 30000 bids, targeting 40000-50000),
+opposition (low 0.0-0.2, medium 0.2-0.4, high 0.4-0.6) and absolute balance score (zero &lt;= 0.001, low 0.03-0.1,
+medium 0.1-0.2, high &gt;= 0.2), with three samples per combination. They are generated with the rounding rule (4
+decimal places). A sample of each combination has three reservation variants with the same profiles (equal, in
+favour of A, in favour of B). Their names encode these classes, e.g., <code class="docutils literal notranslate"><span class="pre">NoNoise_S_OppLow_BalZero_1_RvA</span></code>, and their
+descriptions explain them. They are grouped by size into the namespaces <code class="docutils literal notranslate"><span class="pre">Small</span></code>, <code class="docutils literal notranslate"><span class="pre">Medium</span></code>, <code class="docutils literal notranslate"><span class="pre">Large</span></code> and <code class="docutils literal notranslate"><span class="pre">XLarge</span></code>, and
+the domains without noise into <code class="docutils literal notranslate"><span class="pre">NoNoise/Small</span></code>, <code class="docutils literal notranslate"><span class="pre">NoNoise/Medium</span></code>, <code class="docutils literal notranslate"><span class="pre">NoNoise/Large</span></code> and <code class="docutils literal notranslate"><span class="pre">NoNoise/XLarge</span></code>; the domain
+names are kept. The domains user guide explains how to select domains for a benchmark (e.g., one sample of each
+combination, varying a single property, or the reservation variants of a sample).</p></li>
+<li><p><strong>Literature domains</strong>: Besides the generated domains, 143 known domains of the ANAC competitions, other negotiation
+frameworks, human-agent negotiation studies and dialogue datasets are converted from their sources into the NegoLog
+format, and their opposition and balance score are measured via <code class="docutils literal notranslate"><span class="pre">BidSpace</span></code>; their descriptions cite the source and
+the adaptations. They are grouped into the namespaces <code class="docutils literal notranslate"><span class="pre">ANAC/&lt;year&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">Genius</span></code>, <code class="docutils literal notranslate"><span class="pre">GeniusWeb</span></code> and <code class="docutils literal notranslate"><span class="pre">Human</span></code> (with the
+sub-namespaces <code class="docutils literal notranslate"><span class="pre">CaSiNo</span></code>, <code class="docutils literal notranslate"><span class="pre">Craigslist</span></code>, <code class="docutils literal notranslate"><span class="pre">DealOrNoDeal</span></code>, <code class="docutils literal notranslate"><span class="pre">JobCandidate</span></code> and <code class="docutils literal notranslate"><span class="pre">NEGOTIATOR</span></code>); a <code class="docutils literal notranslate"><span class="pre">README.md</span></code> in each
+namespace lists its domains:</p>
+<ul class="simple">
+<li><p>ANAC 2010 - 2013 (35 bilateral domains, e.g., <code class="docutils literal notranslate"><span class="pre">ANAC2011_Grocery</span></code>) and ANAC 2015 - 2016 (28 multilateral domains,
+first two profiles) from the Genius templates; a domain reused in later years is included once.</p></li>
+<li><p>ANAC 2022 Automated Negotiation League (GeniusWeb): the 50 generated domains of the official example agent
+repository (<code class="docutils literal notranslate"><span class="pre">ANAC2022_Domain00</span></code> - <code class="docutils literal notranslate"><span class="pre">49</span></code>), which ANL 2023 uses, too.</p></li>
+<li><p>Genius: Party (four profile pairs), Jobs, Thompson, Inheritance, Pie, AuctionWars (distributive and
+integrative); the Employer-Job Candidate domain of Lin et al. (2008) with its three agent types
+(<code class="docutils literal notranslate"><span class="pre">JobCandidate*</span></code>); the service-oriented negotiation domain of Faratin et al. (1998), discretized (<code class="docutils literal notranslate"><span class="pre">SON</span></code>).</p></li>
+<li><p>GeniusWeb example domains Party, JapanTrip and Fitness.</p></li>
+<li><p>Human-agent negotiation: <code class="docutils literal notranslate"><span class="pre">Holiday</span></code> of Doğru, Keskin &amp; Aydoğan (ACM TiiS 2025), with the example human profile
+and the conflicting agent profile of the study, and Holiday A / B of NEGOTIATOR (Keskin et al., IJCAI 2024) with
+its example profiles.</p></li>
+<li><p>Dialogue datasets: CaSiNo (four priority relations), Deal or No Deal (three frequent contexts),
+CraigslistBargain (a single-issue price scenario) and the Job Interview dataset of Yamaguchi et al. (EACL 2021,
+<code class="docutils literal notranslate"><span class="pre">JobInterview</span></code>, the profiles of a dialogue with the median opposition).</p></li>
+<li><p>Reservation values: the reservation bid of a domain is the common bid closest to the original reservation values
+of the profiles (24 domains, e.g., ANAC 2012 - 2016 and GeniusWeb); if no bid is within 0.1 of them (e.g., the
+CaSiNo walk-away payoff), the domain has no reservation bid. Discount factors are not modelled; domains larger than
+200,000 bids and non-linear domains are not included.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="docs-ui">
+<h4>Docs &amp; UI<a class="headerlink" href="#docs-ui" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>New logo</strong>: A new NegoLog logo (light and dark variants) in the README, the documentation and the Web UI
+(navigation bar, home page and favicon).</p></li>
+<li><p><strong>Redesigned Web UI</strong>: Built with <a class="reference external" href="https://vite.dev/">Vite</a> instead of Create React App, with up-to-date libraries
+(React 19, Redux Toolkit, Bootstrap 5.3, React-Bootstrap and Bootstrap Icons). The built interface is bundled in
+<code class="docutils literal notranslate"><span class="pre">web_framework/</span></code>, so Node.js is needed only to change the interface.</p>
+<ul>
+<li><p>New look: a new home page, a navigation bar, a step indicator for creating a tournament, card-based pages, sticky
+action bars and a light/dark theme (remembered by the browser).</p></li>
+<li><p>Tournament creation: drag &amp; drop lists with a filter and numbered order, automatic logger dependencies, and the
+pairing scheme, log format and parallel worker settings. The built-in components are listed by the server, and
+your own ones are checked before they are added.</p></li>
+<li><p>Run &amp; Monitor: <em>Continue</em> and <em>Replay</em> buttons, a summary of the selected configuration, and progress bars of the
+running tournaments.</p></li>
+<li><p>Domains: a searchable domain table with multi-selection, profiles with utility bars, editing by clicking a value
+(incl. the reservation bid), and generating new domains with a domain as a template.</p></li>
+<li><p>Namespaces: the domain table shows the namespace of each domain, and a searchable namespace tree next to it
+filters the domains; in the tournament creation, checking a namespace selects all its domains. The generator and
+the manual domain pages have an optional namespace field, and the Web API accepts it (<code class="docutils literal notranslate"><span class="pre">Namespace</span></code> of
+<code class="docutils literal notranslate"><span class="pre">/api/domains/generate</span></code>, <code class="docutils literal notranslate"><span class="pre">namespace</span></code> of <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/domains</span></code>).</p></li>
+<li><p>Domain bundles: the <em>Generate bundle</em> page generates a domain bundle with a row for each size and range, shows
+the number of domains before the generation, and reports the skipped domains (<code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/domains/bundle</span></code>).
+In the tournament creation, a domain bundle can be added instead of the domains (when no domain is selected), so
+its domains are generated when the tournament starts; the <em>Domains</em> step shows it to edit or remove it.</p></li>
+</ul>
+</li>
+<li><p><strong>Auto-generated help tips</strong>: The <em>?</em> icons explain the configuration fields, the domain measures, the table
+columns and the run modes. The help tips of the agents, opponent models, loggers and pairing schemes are the first
+paragraphs of their class docstrings (served by the API), so your own components get their help tips without
+changing the interface. The first docstring paragraphs of the built-in components are rewritten as short,
+self-contained summaries.</p></li>
+<li><p><strong>New documentation</strong>: Rewritten documentation (<a class="reference external" href="https://aniltrue.github.io/NegoLog/">https://aniltrue.github.io/NegoLog/</a>):</p>
+<ul>
+<li><p><strong>Getting started</strong>: Installation, quickstart and core concepts.</p></li>
+<li><p><strong>User guides</strong>: Tournament configuration, results &amp; logs, built-in components, domains (incl. the bundled
+domains and selecting domains for a benchmark) and Web UI.</p></li>
+<li><p><strong>Tutorials</strong>: Your first agent, using an opponent model in an agent, learning across sessions, your first
+opponent model, your first logger, custom pairing schemes, analyzing the logs (incl. replay), generating domains,
+and running NegoLog from Python.</p></li>
+<li><p><strong>API reference</strong> of <code class="docutils literal notranslate"><span class="pre">nenv</span></code>, the built-in agents and opponent models, and the domain generator, generated from the
+docstrings.</p></li>
+<li><p>Troubleshooting, citation and this changelog.</p></li>
+</ul>
+</li>
+<li><p><strong>Optional sources</strong>: The sources of the Web UI (<code class="docutils literal notranslate"><span class="pre">frontend/</span></code>) and the documentation (<code class="docutils literal notranslate"><span class="pre">docs_src/</span></code>) are kept in
+separate public repositories (<a class="reference external" href="https://github.com/aniltrue/NegoLog-frontend">NegoLog-frontend</a>, <a class="reference external" href="https://github.com/aniltrue/NegoLog-docs">NegoLog-docs</a>), linked as
+optional Git submodules that are not downloaded by default; the built files stay in <code class="docutils literal notranslate"><span class="pre">web_framework/</span></code> and <code class="docutils literal notranslate"><span class="pre">docs/</span></code>.
+Download them with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">submodule</span> <span class="pre">update</span> <span class="pre">--init</span> <span class="pre">--checkout</span> <span class="pre">frontend</span> <span class="pre">docs_src</span></code>. The Web UI source has its own tests
+(Vitest), AI guidance (<code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code>, skill <code class="docutils literal notranslate"><span class="pre">negolog-frontend</span></code>) and a guide for public or shared hosting
+(<code class="docutils literal notranslate"><span class="pre">DEPLOYMENT.md</span></code>).</p></li>
+<li><p><strong>Resource-based Web API</strong>: The server is the <code class="docutils literal notranslate"><span class="pre">api</span></code> package (<code class="docutils literal notranslate"><span class="pre">app.py</span></code> only starts it). The endpoints are
+resource-based under <code class="docutils literal notranslate"><span class="pre">/api</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/agents</span></code>, <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/tournaments</span></code>, <code class="docutils literal notranslate"><span class="pre">PUT</span> <span class="pre">/api/domains/&lt;name&gt;</span></code>) instead
+of <code class="docutils literal notranslate"><span class="pre">/fetch/*</span></code>, <code class="docutils literal notranslate"><span class="pre">/check/*</span></code>, <code class="docutils literal notranslate"><span class="pre">/create/*</span></code>, <code class="docutils literal notranslate"><span class="pre">/remove/*</span></code>, <code class="docutils literal notranslate"><span class="pre">/start/tournament</span></code>, <code class="docutils literal notranslate"><span class="pre">/edit/domain</span></code> and <code class="docutils literal notranslate"><span class="pre">/open/folder</span></code>. Each
+request and response is validated by a Pydantic schema (<code class="docutils literal notranslate"><span class="pre">api/schemas</span></code>); invalid requests are rejected with status
+400 and a readable message.</p></li>
+<li><p><strong>Tests</strong>: A test suite (<code class="docutils literal notranslate"><span class="pre">pytest</span></code>) and GitHub workflows.</p></li>
+<li><p><strong>README</strong>: Updated README, and fixed docstring formatting of several agents and <code class="docutils literal notranslate"><span class="pre">nenv</span></code> modules for the API
+reference.</p></li>
+</ul>
+</section>
+<section id="others">
+<h4>Others<a class="headerlink" href="#others" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Modern Python</strong>: Python 3.11, 3.12 and 3.13 are supported (3.12 is recommended); Python 3.10 is no longer
+supported. The dependencies are updated (e.g., NumPy 2, pandas 3, plotly 7).</p></li>
+<li><p><strong>Installation</strong>: <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> with <code class="docutils literal notranslate"><span class="pre">dev</span></code> and <code class="docutils literal notranslate"><span class="pre">docs</span></code> extras, and install scripts (<code class="docutils literal notranslate"><span class="pre">install.sh</span></code>, <code class="docutils literal notranslate"><span class="pre">install.ps1</span></code>)
+which create a virtual environment. <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> mirrors the runtime dependencies.</p></li>
+<li><p><strong>Quickstart configuration</strong>: <code class="docutils literal notranslate"><span class="pre">tournament_configurations/quickstart.yaml</span></code> is a small tournament to check the
+installation.</p></li>
+<li><p><strong>Preference copies</strong>: <code class="docutils literal notranslate"><span class="pre">EditablePreference.copy()</span></code> (and <code class="docutils literal notranslate"><span class="pre">EstimatedPreference.copy()</span></code>) copies the weights and shares
+the bids.</p></li>
+<li><p><strong>Result directory</strong>: If <code class="docutils literal notranslate"><span class="pre">clean_result_dir</span></code> is <code class="docutils literal notranslate"><span class="pre">false</span></code> and the result directory is not empty, the user is asked to
+confirm.</p></li>
+<li><p><strong>AI-assisted development</strong>: Guidance for AI coding assistants. See <code class="docutils literal notranslate"><span class="pre">.agents/README.md</span></code>.</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> (imported by <code class="docutils literal notranslate"><span class="pre">CLAUDE.md</span></code>): behavior rules, repository map, commands and the rules for tests and the
+knowledge graph after changes.</p></li>
+<li><p>Seven skills in the Agent Skills format (<code class="docutils literal notranslate"><span class="pre">.agents/skills/</span></code>, linked from <code class="docutils literal notranslate"><span class="pre">.claude/skills</span></code> for Claude Code):
+<code class="docutils literal notranslate"><span class="pre">negolog</span></code> (protocol, API, technique -&gt; component map, literature map, research protocol, domains),
+<code class="docutils literal notranslate"><span class="pre">negolog-agent</span></code> (incl. knowledge base, RL, repeated negotiation and LLM-based agents), <code class="docutils literal notranslate"><span class="pre">negolog-opponent-model</span></code>
+(incl. priors, behavior models and tuning on collected data), <code class="docutils literal notranslate"><span class="pre">negolog-logger</span></code> (incl. data collection and
+replay-safe loggers), <code class="docutils literal notranslate"><span class="pre">negolog-experiment</span></code> (experiment types, opponent suites, statistics), <code class="docutils literal notranslate"><span class="pre">negolog-graph</span></code> and
+<code class="docutils literal notranslate"><span class="pre">negolog-core</span></code> (core development: style, test-first development, test map, example extensions).</p></li>
+<li><p>Tested templates with pytest test templates (agent, opponent model, metric and dataset loggers), a tabular
+Q-learning example (<code class="docutils literal notranslate"><span class="pre">negolog-agent/examples/rlboa/</span></code>) and helper scripts (<code class="docutils literal notranslate"><span class="pre">catalog.py</span></code>, <code class="docutils literal notranslate"><span class="pre">quick_run.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">summarize.py</span></code>, <code class="docutils literal notranslate"><span class="pre">compare.py</span></code>).</p></li>
+<li><p>A NegoLog knowledge graph (<code class="docutils literal notranslate"><span class="pre">.agents/graph/</span></code>): code graph + techniques, papers and opponent model usage of the
+components, rebuilt with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">.agents/graph/build_graph.py</span></code>.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+<section id="removed">
+<h3>Removed<a class="headerlink" href="#removed" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">nenv.utils.ExcelLog</span></code> (replaced by <code class="docutils literal notranslate"><span class="pre">LogTable</span></code>), <code class="docutils literal notranslate"><span class="pre">nenv.SessionLogs</span></code> (replaced by <code class="docutils literal notranslate"><span class="pre">SessionReplay</span></code>) and
+<code class="docutils literal notranslate"><span class="pre">nenv.utils.TypeCheck</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">EditablePreference.set_reservation_value</span></code> and the <code class="docutils literal notranslate"><span class="pre">reservationValue</span></code> field of the profile JSON files (replaced by
+the reservation bid).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BidSpace.calculate_normalized_balance_score</span></code> and the <code class="docutils literal notranslate"><span class="pre">NormalizedBalanceScore</span></code> column of the domain catalog.</p></li>
+<li><p>The previous random domain generator (<code class="docutils literal notranslate"><span class="pre">domain_generator.domain_generator</span></code> and <code class="docutils literal notranslate"><span class="pre">domain_generator.domain_storage</span></code>),
+replaced by <code class="docutils literal notranslate"><span class="pre">generate_random_domain</span></code> and <code class="docutils literal notranslate"><span class="pre">CatalogManager</span></code>.</p></li>
+<li><p>The previous Web API endpoints (replaced by <code class="docutils literal notranslate"><span class="pre">/api</span></code>).</p></li>
+<li><p>Python 3.10 support.</p></li>
+</ul>
+</section>
+<section id="fixed">
+<h3>Fixed<a class="headerlink" href="#fixed" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Errors raised in the agent callbacks (including <code class="docutils literal notranslate"><span class="pre">initiate</span></code>) are reported as <code class="docutils literal notranslate"><span class="pre">Error</span></code> outcome.</p></li>
+<li><p>Several Web UI and domain management bugs (e.g., manual domain generation, custom ports, missing opponent models
+in the tournament creation, showing a domain on case-sensitive file systems).</p></li>
+</ul>
+</section>
+<section id="migrating-from-1-0-2">
+<span id="migrating-from-102"></span><h3>Migrating from 1.0.2<a class="headerlink" href="#migrating-from-1-0-2" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>Recreate your environment with Python 3.12: <code class="docutils literal notranslate"><span class="pre">./install.sh</span> <span class="pre">--recreate</span></code> (or <code class="docutils literal notranslate"><span class="pre">.\install.ps1</span> <span class="pre">-Recreate</span></code>).</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">run.py</span> <span class="pre">tournament_configurations/quickstart.yaml</span></code> to check the installation.</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">log_format:</span> <span class="pre">Excel</span></code> to your configuration if your analysis reads the Excel logs; otherwise, read the logs via
+<code class="docutils literal notranslate"><span class="pre">LogTable.load(path,</span> <span class="pre">log_format)</span></code>. Use the renamed log columns.</p></li>
+<li><p>Custom loggers: Return <code class="docutils literal notranslate"><span class="pre">LogRow</span></code> dictionaries (<code class="docutils literal notranslate"><span class="pre">{&quot;Namespace&quot;:</span> <span class="pre">{&quot;Column&quot;:</span> <span class="pre">value}}</span></code>), read the tournament log via
+<code class="docutils literal notranslate"><span class="pre">tournament_logs.to_data_frame(&quot;TournamentResults&quot;)</span></code>, declare the required loggers in <code class="docutils literal notranslate"><span class="pre">dependencies()</span></code>, and save
+the session data via <code class="docutils literal notranslate"><span class="pre">save_session_data</span></code>.</p></li>
+<li><p>Custom opponent models: Construct them with a single reference preference, and unpack five values from
+<code class="docutils literal notranslate"><span class="pre">calculate_error</span></code>. Import the built-in models from <code class="docutils literal notranslate"><span class="pre">opponent_models</span></code> and <code class="docutils literal notranslate"><span class="pre">EstimatedPreference</span></code> from <code class="docutils literal notranslate"><span class="pre">nenv</span></code>.</p></li>
+<li><p>Profiles: Replace <code class="docutils literal notranslate"><span class="pre">reservationValue</span></code> with an optional <code class="docutils literal notranslate"><span class="pre">reservationBid</span></code> (the same issue-value dictionary in both
+profiles of a domain). Without a reservation bid, the reservation value is 0. Replace
+<code class="docutils literal notranslate"><span class="pre">EditablePreference.set_reservation_value(value)</span></code> with <code class="docutils literal notranslate"><span class="pre">set_reservation_bid(bid)</span></code>.</p></li>
+<li><p>Domains: The previous bundled domains (<code class="docutils literal notranslate"><span class="pre">0</span></code> - <code class="docutils literal notranslate"><span class="pre">61</span></code>, <code class="docutils literal notranslate"><span class="pre">BalancedHighOpp</span></code>, etc.) are removed. Copy them from 1.0.2 if
+your experiments need them, or replace their names in your configurations with the new domains.</p></li>
+<li><p>Agents which use the opponent name in <code class="docutils literal notranslate"><span class="pre">initiate</span></code> or <code class="docutils literal notranslate"><span class="pre">terminate</span></code>: Enable <code class="docutils literal notranslate"><span class="pre">learning</span></code> in the configuration;
+otherwise, the opponent name is <code class="docutils literal notranslate"><span class="pre">None</span></code>. Save the data to keep between the sessions into <code class="docutils literal notranslate"><span class="pre">self.storage_dir</span></code>.</p></li>
+<li><p>Do not mix the results of 1.0.2 and 2.0 in the same comparison.</p></li>
+</ol>
+</section>
+</section>
+<section id="id2">
+<span id="102---2025-01-31"></span><h2>[1.0.2] - 2025-01-31<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Agent updates, macOS bug fixes and up-to-date MiCRO agent.</p></li>
+</ul>
+</section>
+<section id="id3">
+<span id="100---2024-02-27"></span><h2>[1.0.0] - 2024-02-27<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>First release of NegoLog, presented in IJCAI 2024 Demo Track.</p></li>
+</ul>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="citation.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Citation</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="troubleshooting.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Troubleshooting</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2024-2026, Anıl Doğru, Mehmet Onur Keskin &amp; Reyhan Aydoğan
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            <div class="icons">
+              <a class="muted-link " href="https://github.com/aniltrue/NegoLog" aria-label="GitHub"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a>
+              
+            </div>
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Changelog</a><ul>
+<li><a class="reference internal" href="#id1">[2.0.0] - 2026-12-07</a><ul>
+<li><a class="reference internal" href="#breaking-changes">Breaking Changes</a></li>
+<li><a class="reference internal" href="#changes">Changes</a><ul>
+<li><a class="reference internal" href="#core">Core</a></li>
+<li><a class="reference internal" href="#opponent-models">Opponent Models</a></li>
+<li><a class="reference internal" href="#agents">Agents</a></li>
+<li><a class="reference internal" href="#loggers">Loggers</a></li>
+<li><a class="reference internal" href="#domain-generator">Domain Generator</a></li>
+<li><a class="reference internal" href="#docs-ui">Docs &amp; UI</a></li>
+<li><a class="reference internal" href="#others">Others</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#removed">Removed</a></li>
+<li><a class="reference internal" href="#fixed">Fixed</a></li>
+<li><a class="reference internal" href="#migrating-from-1-0-2">Migrating from 1.0.2</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id2">[1.0.2] - 2025-01-31</a></li>
+<li><a class="reference internal" href="#id3">[1.0.0] - 2024-02-27</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=51b770b3"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=ad52b534"></script>
+    </body>
+</html>

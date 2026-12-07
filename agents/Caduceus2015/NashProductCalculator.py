@@ -1,6 +1,7 @@
 from typing import List, Optional
 from agents.Caduceus2015.SaneUtilitySpace import SaneUtilitySpace
 import nenv
+from nenv.BidSpace import BidSpace
 
 
 class NashProductCalculator:
@@ -18,18 +19,10 @@ class NashProductCalculator:
             utilitySpace.normalize()
 
     def calculate(self, pref: nenv.Preference):
-        tempProduct = 1.
+        # Nash point via vectorized BidSpace (bilateral: own and the opponent's utility spaces)
+        nash_point = BidSpace(self.utilitySpaces[0], self.utilitySpaces[1]).nash_point
 
-        count = 0
+        self.nashProduct = nash_point.utility_a * nash_point.utility_b
 
-        for i, currentBid in enumerate(pref.bids):
-            for utilitySpace in self.utilitySpaces:
-                u = utilitySpace.get_utility(currentBid)
-                tempProduct *= u
-
-            if tempProduct == 1.:
-                count += 1
-
-            if tempProduct > self.nashProduct:
-                self.nashProduct = tempProduct
-                self.nashBid = currentBid
+        if self.nashProduct > 0.:
+            self.nashBid = nash_point.bid

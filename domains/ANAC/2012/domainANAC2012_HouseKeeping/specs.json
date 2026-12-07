@@ -1,0 +1,38 @@
+{
+ "Name": "DomainANAC2012_HouseKeeping",
+ "NumberOfBids": 384,
+ "NumberOfIssues": 5,
+ "IssueValues": [
+  4,
+  3,
+  2,
+  4,
+  4
+ ],
+ "Opposition": 0.2811,
+ "BalanceScore": -0.0029,
+ "ConflictLevel": 0.6598,
+ "BalanceValue_A": 0.78,
+ "BalanceValue_B": 0.825,
+ "BalanceSimilarity": 0.06,
+ "Product Score": 0.6552,
+ "KalaiSocialWelfare": 1.605,
+ "Nash_A": 0.84,
+ "Nash_B": 0.78,
+ "Kalai_A": 0.78,
+ "Kalai_B": 0.825,
+ "NashBid": "{'Floor Mopping': 'Wife', 'Dishes Cleaning': 'Husbend', 'Laundry': 'Wife', 'Cooking': 'Take-away food', 'Gardening': 'Husbend'}",
+ "KalaiBid": "{'Floor Mopping': 'Wife', 'Dishes Cleaning': 'Husbend', 'Laundry': 'Wife', 'Cooking': 'Wife', 'Gardening': 'Husbend'}",
+ "ReservationBid": {
+  "Floor Mopping": "Husbend",
+  "Dishes Cleaning": "Wife",
+  "Laundry": "Wife",
+  "Cooking": "Wife",
+  "Gardening": "Gardener"
+ },
+ "ReservationValueProfileA": 0.49,
+ "ReservationValueProfileB": 0.5,
+ "MinUtility": 0.21,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2012 (Genius template anac/y2012/HouseKeeping), profiles HouseKeeping-A-prof1.xml (A) and HouseKeeping-A-prof2.xml (B). The same profiles are also used in ANAC 2013 HouseKeeping. Original reservation values 0.5 (A) / 0.5 (B): the reservation bid is the common bid closest to them (utilities 0.49 / 0.50)."
+}

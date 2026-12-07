@@ -1,0 +1,44 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Vegetarian (yes/no)": 0.5017,
+  "Where to eat": 0.1531,
+  "Origin": 0.0701,
+  "time": 0.1761,
+  "Spicyness": 0.099
+ },
+ "issues": {
+  "Vegetarian (yes/no)": {
+   "Vegetarian": 1.0,
+   "Meat": 0.0
+  },
+  "Where to eat": {
+   "Home(make it yourself)": 1.0,
+   "Home(take away)": 0.6,
+   "Cheap Restaurant": 0.4,
+   "Fancy Restaurant": 0.0
+  },
+  "Origin": {
+   "Dutch food": 1.0,
+   "Asian food": 0.5,
+   "Italian food": 0.75,
+   "French food": 0.25,
+   "Greek food": 0.5,
+   "Turkish food": 0.0
+  },
+  "time": {
+   "18:00": 1.0,
+   "19:00": 0.6,
+   "20:00": 0.4,
+   "21:00": 0.0,
+   "22:00": 0.0
+  },
+  "Spicyness": {
+   "not spicy at all": 0.4,
+   "somewhat spicy": 1.0,
+   "pretty spicy": 0.4,
+   "very spicy": 0.2,
+   "HOT": 0.0
+  }
+ }
+}

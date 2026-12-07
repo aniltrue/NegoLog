@@ -1,0 +1,42 @@
+{
+ "Name": "DomainANAC2013_Wholesaler",
+ "NumberOfBids": 56700,
+ "NumberOfIssues": 7,
+ "IssueValues": [
+  3,
+  7,
+  5,
+  6,
+  5,
+  6,
+  3
+ ],
+ "Opposition": 0.3078,
+ "BalanceScore": -0.0222,
+ "ConflictLevel": 0.5804,
+ "BalanceValue_A": 0.775,
+ "BalanceValue_B": 0.79,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.6123,
+ "KalaiSocialWelfare": 1.565,
+ "Nash_A": 0.775,
+ "Nash_B": 0.79,
+ "Kalai_A": 0.775,
+ "Kalai_B": 0.79,
+ "NashBid": "{'Bread type': 'Baguette', 'Fruit': 'Apples', 'Snacks': 'Popcorn', 'Spreads': 'Peanut butter', 'Vegetables': 'Beans', 'Drinks': 'Energy Drinks', 'Meat': 'Steak'}",
+ "KalaiBid": "{'Bread type': 'Baguette', 'Fruit': 'Apples', 'Snacks': 'Popcorn', 'Spreads': 'Peanut butter', 'Vegetables': 'Beans', 'Drinks': 'Energy Drinks', 'Meat': 'Steak'}",
+ "ReservationBid": {
+  "Bread type": "Baguette",
+  "Fruit": "Cherries",
+  "Snacks": "Potato Chips",
+  "Spreads": "Cheese",
+  "Vegetables": "Broccoli",
+  "Drinks": "Energy Drinks",
+  "Meat": "Steak"
+ },
+ "ReservationValueProfileA": 0.5,
+ "ReservationValueProfileB": 0.5,
+ "MinUtility": 0.1261,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2013 (Genius template anac/y2013/Wholesaler), profiles Wholesaler-prof1.xml (A) and Wholesaler-prof2.xml (B). Original reservation values 0.5 (A) / 0.5 (B): the reservation bid is the common bid closest to them (utilities 0.50 / 0.50)."
+}

@@ -1,0 +1,36 @@
+{
+ "Name": "DomainANAC2012_Outfit",
+ "NumberOfBids": 128,
+ "NumberOfIssues": 4,
+ "IssueValues": [
+  4,
+  4,
+  4,
+  2
+ ],
+ "Opposition": 0.1978,
+ "BalanceScore": -0.0475,
+ "ConflictLevel": 0.5208,
+ "BalanceValue_A": 0.8596,
+ "BalanceValue_B": 0.8606,
+ "BalanceSimilarity": 0.0758,
+ "Product Score": 0.7499,
+ "KalaiSocialWelfare": 1.7202,
+ "Nash_A": 0.8008,
+ "Nash_B": 0.9364,
+ "Kalai_A": 0.8596,
+ "Kalai_B": 0.8606,
+ "NashBid": "{'shirts': 'T-shirt', 'pants': 'classic pants', 'shoes': 'sneakers', 'accessories': 'sunglasses'}",
+ "KalaiBid": "{'shirts': 'sweaters', 'pants': 'classic pants', 'shoes': 'sneakers', 'accessories': 'sunglasses'}",
+ "ReservationBid": {
+  "shirts": "Blouse",
+  "pants": "Demin",
+  "shoes": "boots",
+  "accessories": "hat"
+ },
+ "ReservationValueProfileA": 0.5328,
+ "ReservationValueProfileB": 0.5037,
+ "MinUtility": 0.1586,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2012 (Genius template anac/y2012/Outfit), profiles Outfit-A-prof1.xml (A) and Outfit-A-prof2.xml (B). The same profiles are also used in ANAC 2013 Outfit. Original reservation values 0.5 (A) / 0.5 (B): the reservation bid is the common bid closest to them (utilities 0.53 / 0.50). The discount factors 0.5 / 0.5 are not modelled (no discount in NegoLog)."
+}

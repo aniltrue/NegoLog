@@ -1,0 +1,31 @@
+{
+ "Name": "DomainHoliday",
+ "NumberOfBids": 500,
+ "NumberOfIssues": 4,
+ "IssueValues": [
+  5,
+  5,
+  5,
+  4
+ ],
+ "Opposition": 0.2476,
+ "BalanceScore": -0.005,
+ "ConflictLevel": 0.6884,
+ "BalanceValue_A": 0.83,
+ "BalanceValue_B": 0.82,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.6806,
+ "KalaiSocialWelfare": 1.65,
+ "Nash_A": 0.83,
+ "Nash_B": 0.82,
+ "Kalai_A": 0.83,
+ "Kalai_B": 0.82,
+ "NashBid": "{'Accommodation': 'Caravan', 'Destination': 'London', 'Transportation': 'Car', 'Season': 'Spring'}",
+ "KalaiBid": "{'Accommodation': 'Caravan', 'Destination': 'London', 'Transportation': 'Car', 'Season': 'Spring'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.205,
+ "MaxUtility": 1.0,
+ "Description": "Source: Holiday domain of Do\u011fru, Keskin & Aydo\u011fan, \"Taking into Account Opponent's Arguments in Human-Agent Negotiations\" (ACM TiiS 2025, doi:10.1145/3691643), Table 5. A is the example human profile of the paper (destinations of the first session); B is the conflicting agent profile generated as in the study, by swapping the halves of the issue and value rankings (e.g., ranks [1, 2, 3, 4, 5] -> [4, 5, 3, 1, 2], [1, 2, 3, 4] -> [3, 4, 1, 2]) with the same rank-linear utilities. No agreement gives 0 utility; no reservation bid."
+}

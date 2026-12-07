@@ -1,0 +1,32 @@
+{
+ "Name": "DomainANAC2015_University",
+ "NumberOfBids": 2250,
+ "NumberOfIssues": 5,
+ "IssueValues": [
+  5,
+  3,
+  5,
+  6,
+  5
+ ],
+ "Opposition": 0.1776,
+ "BalanceScore": 0.0078,
+ "ConflictLevel": 0.4655,
+ "BalanceValue_A": 0.8626,
+ "BalanceValue_B": 0.8876,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.7656,
+ "KalaiSocialWelfare": 1.7501,
+ "Nash_A": 0.8626,
+ "Nash_B": 0.8876,
+ "Kalai_A": 0.8626,
+ "Kalai_B": 0.8876,
+ "NashBid": "{'Study': 'WB', 'Faculty': '3ME', 'Job Prospect': 'CEO', 'Housing': 'Single Room', 'Partime Job': 'Restaurant'}",
+ "KalaiBid": "{'Study': 'WB', 'Faculty': '3ME', 'Job Prospect': 'CEO', 'Housing': 'Single Room', 'Partime Job': 'Restaurant'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.2056,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2015 (Genius template ANAC2015/group1-university); a multilateral (3-party) domain, NegoLog uses the first two profiles, profiles University_util1.xml (A) and University_util2.xml (B). No reservation value in the original; no reservation bid."
+}

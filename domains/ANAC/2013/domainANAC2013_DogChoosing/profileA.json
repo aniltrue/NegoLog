@@ -1,0 +1,38 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Furry": 0.5537,
+  "Size": 0.073,
+  "Calm-Playful": 0.1361,
+  "Independent-Needy": 0.2371,
+  "Color": 0.0001
+ },
+ "issues": {
+  "Furry": {
+   "Short_fur": 1.0,
+   "Medium_fur": 0.5714,
+   "Long_fur": 0.1429
+  },
+  "Size": {
+   "Small": 1.0,
+   "Medium": 0.8333,
+   "Big": 0.8333
+  },
+  "Calm-Playful": {
+   "Calm": 0.2,
+   "Playful": 1.0
+  },
+  "Independent-Needy": {
+   "Independent": 0.3333,
+   "numb": 0.3333,
+   "Needy": 1.0
+  },
+  "Color": {
+   "White": 1.0,
+   "Black": 1.0,
+   "Brown": 1.0,
+   "Golden": 1.0,
+   "Spotted": 1.0
+  }
+ }
+}

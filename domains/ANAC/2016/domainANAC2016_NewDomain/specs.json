@@ -1,0 +1,42 @@
+{
+ "Name": "DomainANAC2016_NewDomain",
+ "NumberOfBids": 35840,
+ "NumberOfIssues": 7,
+ "IssueValues": [
+  5,
+  4,
+  4,
+  4,
+  4,
+  7,
+  4
+ ],
+ "Opposition": 0.39,
+ "BalanceScore": 0.0498,
+ "ConflictLevel": 0.5997,
+ "BalanceValue_A": 0.74,
+ "BalanceValue_B": 0.7086,
+ "BalanceSimilarity": 0.0533,
+ "Product Score": 0.5486,
+ "KalaiSocialWelfare": 1.4486,
+ "Nash_A": 0.72,
+ "Nash_B": 0.7619,
+ "Kalai_A": 0.7286,
+ "Kalai_B": 0.72,
+ "NashBid": "{'a': 'a1', 'b': 'b3', 'c': 'c2', 'd': 'd2', 'e': 'e2', 'f': 'f6', 'g': 'g4'}",
+ "KalaiBid": "{'a': 'a2', 'b': 'b2', 'c': 'c1', 'd': 'd2', 'e': 'e2', 'f': 'f4', 'g': 'g4'}",
+ "ReservationBid": {
+  "a": "a5",
+  "b": "b4",
+  "c": "c4",
+  "d": "d3",
+  "e": "e2",
+  "f": "f1",
+  "g": "g1"
+ },
+ "ReservationValueProfileA": 0.4007,
+ "ReservationValueProfileB": 0.4005,
+ "MinUtility": 0.2336,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2016 (Genius template ANAC2016/Terra); a multilateral (3-party) domain, NegoLog uses the first two profiles, profiles NewDomain_util1.xml (A) and NewDomain_util2.xml (B). Original reservation values 0.4 (A) / 0.4 (B): the reservation bid is the common bid closest to them (utilities 0.40 / 0.40). The discount factors 0.3 / 0.5 are not modelled (no discount in NegoLog)."
+}

@@ -1,10 +1,39 @@
 /results/*
 /agent_storage/*
+/converted_domains/*
 *.pkl
-/.idea
+# IDE: only the shared project settings (excluded folders) are kept
+/.idea/*
+!/.idea/NegoLog.iml
+!/.idea/modules.xml
+/.vscode/*
+!/.vscode/settings.json
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
 */__pycache__
-/agents/CBOM/java/build/
+
+# Local environments & AI tool folders
+.venv/
+.ai/
+.claude/*
+!.claude/skills
+
+# Editable install metadata
+*.egg-info/
+build/
+
+# graphify: developers' local graph of the whole repository
+/graphify-out/
+
+# AI guidance: generated graph state (negolog.json, knowledge.json and GRAPH_REPORT.md are kept)
+/.agents/graph/*
+!/.agents/graph/.graphify_build.json
+!/.agents/graph/build_graph.py
+!/.agents/graph/negolog.json
+!/.agents/graph/knowledge.json
+!/.agents/graph/GRAPH_REPORT.md
+
+# Sphinx build state (the documentation source is the docs_src/ submodule)
+/docs/.doctrees/

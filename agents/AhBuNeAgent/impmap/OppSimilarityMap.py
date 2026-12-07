@@ -19,7 +19,8 @@ class OppSimilarityMap:
     def __init__(self, pref: nenv.Preference):
         """
             Constructor
-        :param pref: Preference of the Agent
+
+            :param pref: Preference of the Agent
         """
         self.pref = pref
         self.issueList = []
@@ -36,8 +37,9 @@ class OppSimilarityMap:
     def createConditionLists(self, numFirstBids: int):
         """
             This method determines the available values from the given estimated bid utility list.
-        :param numFirstBids: Number of first bids
-        :return: Nothing
+
+            :param numFirstBids: Number of first bids
+            :return: Nothing
         """
         # Initiate lists
         self.renewLists()
@@ -66,10 +68,11 @@ class OppSimilarityMap:
     def isCompromised(self, bid: nenv.Bid, numFirstBids: int, minUtility: float) -> bool:
         """
             Check if the given bid is compromised with the Similarity Map
-        :param bid: Target bid
-        :param numFirstBids: First number of bids
-        :param minUtility: Minimum utility value
-        :return: Whether the given bid is compromised with the Similarity Map, or not
+
+            :param bid: Target bid
+            :param numFirstBids: First number of bids
+            :param minUtility: Minimum utility value
+            :return: Whether the given bid is compromised with the Similarity Map, or not
         """
         self.createConditionLists(numFirstBids)
 
@@ -105,8 +108,9 @@ class OppSimilarityMap:
     def update(self, estimatedProfile: OppSimpleLinearOrderding):
         """
             This method is called when a bid is received from the opponent.
-        :param estimatedProfile: Estimated profile of the opponent
-        :return: Nothing
+
+            :param estimatedProfile: Estimated profile of the opponent
+            :return: Nothing
         """
         # Initiate maps
         self.renewMaps()
@@ -134,7 +138,8 @@ class OppSimilarityMap:
     def renewMaps(self):
         """
             This method initiates the corresponding dictionaries
-        :return: Nothing
+
+            :return: Nothing
         """
         self.oppIssueValueImpMap = {}
 
@@ -146,14 +151,16 @@ class OppSimilarityMap:
     def renewLists(self):
         """
             This method initiates the corresponding lists
-        :return: Nothing
+
+            :return: Nothing
         """
         self.availableValues = {issue.name: set() for issue in self.pref.issues}
 
     def mostCompromisedBids(self) -> dict:
         """
             This method finds the most compromised bids
-        :return: Sorted dictionary
+
+            :return: Sorted dictionary
         """
         # Get estimated order of bids of the opponent
         orderedBids = self.oppEstimatedProfile.getBids()
@@ -183,8 +190,9 @@ class OppSimilarityMap:
     def sortByValueBid(self, hm: dict) -> dict:
         """
             This method sorts a given dictionary based on the values
-        :param hm: Given dictionary
-        :return: Sorted dictionary
+
+            :param hm: Given dictionary
+            :return: Sorted dictionary
         """
         list = [[key, value] for key, value in hm.items()]
         list.sort(key=lambda x: x[1])

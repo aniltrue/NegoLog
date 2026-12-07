@@ -1,0 +1,43 @@
+{
+ "reservationBid": {
+  "Cost": "4.4bn",
+  "Noise": "40000",
+  "AccidentLevelPerMillionPassengerMiles": "0.06"
+ },
+ "issueWeights": {
+  "Cost": 0.5,
+  "Noise": 0.25,
+  "AccidentLevelPerMillionPassengerMiles": 0.25
+ },
+ "issues": {
+  "Cost": {
+   "GreaterThanOrEqual5.2bn": 0.1,
+   "5.0bn": 0.2,
+   "4.8bn": 0.3,
+   "4.6bn": 0.4,
+   "4.4bn": 0.5,
+   "4.2bn": 0.6,
+   "4.0bn": 0.7,
+   "3.8bn": 0.8,
+   "3.6bn": 0.9,
+   "LessThanOrEqual3.4bn": 1.0
+  },
+  "Noise": {
+   "LessThan10000": 0.2857,
+   "10000": 0.4286,
+   "20000": 0.5714,
+   "30000": 1.0,
+   "40000": 0.5714,
+   "50000": 0.4286,
+   "GreaterThan50000": 0.2857
+  },
+  "AccidentLevelPerMillionPassengerMiles": {
+   "GreaterThanOrEqual0.1": 0.0,
+   "0.08": 0.2,
+   "0.06": 0.4,
+   "0.04": 0.6,
+   "0.02": 0.8,
+   "LessThan0.02": 1.0
+  }
+ }
+}

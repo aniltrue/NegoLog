@@ -3,6 +3,7 @@ import random
 from typing import Dict, Optional
 
 import nenv
+from nenv.BidSpace import BidSpace
 from agents.AgentBuyog.Regression import Regression
 from agents.AgentBuyog.OpponentInfo import OpponentInfo
 from agents.NiceTitForTat.helpers.BidHistory import BidHistory, BidDetails
@@ -10,18 +11,23 @@ from agents.NiceTitForTat.helpers.BidHistory import BidHistory, BidDetails
 
 class AgentBuyog(nenv.AbstractAgent):
     """
-        AgentBuyog estimates the concession function of the opponent. [Fujita2017]_
+        **AgentBuyog**:
+            AgentBuyog estimates the concession function of the opponent via a weighted regression on the opponent's
+            offers, and the opponent's preferences via the Buyog opponent model. It concedes over time towards a
+            minimum utility depending on the opponent's leniency and the estimated Kalai point, and offers the bid
+            closest to the Kalai point above its threshold. [Fujita2017]_
 
-        ANAC 2015 individual utility category runner-up.
+        ANAC 2015 individual utility category finalist.
+
+        **Note**: The original agent was developed for multilateral negotiations (i.e., two opponents). Since NegoLog
+        provides bilateral negotiations, the agent models a single opponent and the common bids of the opponents are
+        ignored.
 
         .. [Fujita2017] Fujita, K., Aydoğan, R., Baarslag, T., Hindriks, K., Ito, T., Jonker, C. (2017). The Sixth Automated Negotiating Agents Competition (ANAC 2015). In: Fujita, K., et al. Modern Approaches to Agent-based Complex Automated Negotiation. Studies in Computational Intelligence, vol 674. Springer, Cham. https://doi.org/10.1007/978-3-319-51563-2_9
     """
     alphaDefault: float
     betaDefault: float
-    issueWeightsConstant: float
-    issueValuesConstant: float
     minimumHistorySize: float
-    learningTimeController: float
     maxWeightForBidPoint: int
     leniencyAdjuster: float
     domainWeightController: float
@@ -30,9 +36,7 @@ class AgentBuyog(nenv.AbstractAgent):
     kalaiPointCorrection: float
     kalaiPointUpdate: Dict[str, int]
     infoA: Optional[OpponentInfo]
-    infoB: Optional[OpponentInfo]
     myBidHistory: BidHistory
-    AandBscommonBids: BidHistory
     totalHistory: BidHistory
     initialized: bool
     numberOfRounds: int
@@ -40,10 +44,7 @@ class AgentBuyog(nenv.AbstractAgent):
     def initiate(self, opponent_name: Optional[str]):
         self.alphaDefault = 0.
         self.betaDefault = 0.
-        self.issueWeightsConstant = 0.3
-        self.issueValuesConstant = 100
         self.minimumHistorySize = 50
-        self.learningTimeController = 1.3
         self.maxWeightForBidPoint = 300
         self.leniencyAdjuster = 1.
         self.domainWeightController = 1.75
@@ -52,10 +53,8 @@ class AgentBuyog(nenv.AbstractAgent):
         self.kalaiPointCorrection = 0.1
         self.kalaiPointUpdate = {}
         self.infoA = None
-        self.infoB = None
         self.totalHistory = BidHistory()
         self.myBidHistory = BidHistory()
-        self.AandBscommonBids = BidHistory()
         self.initialized = False
         self.numberOfRounds = 0
 
@@ -71,26 +70,13 @@ class AgentBuyog(nenv.AbstractAgent):
 
         bestBid = None
         minimumPoint = 1. * 0.7 + self.preference.reservation_value * 0.3
-        bestAgreeableBidSoFar = None
-        bestAgreeableBidsUtility = 0.
         mostRecentBidsUtility = 0.
-
-        if len(self.AandBscommonBids.history) > 0:
-            bestAgreeableBidSoFar = self.AandBscommonBids.getBestBidDetails()
-            bestAgreeableBidsUtility = bestAgreeableBidSoFar.utility
 
         if len(self.totalHistory.history) > 0:
             mostRecentBidsUtility = self.totalHistory.history[-1].utility
 
-        difficultAgent: Optional[OpponentInfo] = None
-
-        if self.infoA is not None and self.infoB is not None and self.infoA.agentDifficulty is not None and self.infoB.agentDifficulty is not None:
-            if self.infoA.agentDifficulty <= self.infoB.agentDifficulty:
-                difficultAgent = self.infoA
-            else:
-                difficultAgent = self.infoB
-
-            minimumPoint = 1 * difficultAgent.agentDifficulty
+        if self.infoA is not None and self.infoA.agentDifficulty is not None:
+            minimumPoint = 1 * self.infoA.agentDifficulty
 
         acceptanceThreshold = minimumPoint + (1 - minimumPoint) * (1 - math.pow(t, self.timeConcessionController))
 
@@ -100,16 +86,13 @@ class AgentBuyog(nenv.AbstractAgent):
         if acceptanceThreshold < self.preference.reservation_value:
             acceptanceThreshold = self.preference.reservation_value
 
-        if self.can_accept() and mostRecentBidsUtility >= acceptanceThreshold and mostRecentBidsUtility >= bestAgreeableBidsUtility and remainingRounds <= 3:
+        if self.can_accept() and mostRecentBidsUtility >= acceptanceThreshold and remainingRounds <= 3:
             return self.accept_action
 
-        if bestAgreeableBidsUtility > acceptanceThreshold:
-            bestBid = bestAgreeableBidSoFar
-        else:
-            bidsInWindow = [BidDetails(bid, bid.utility, t) for bid in self.preference.get_bids_at(acceptanceThreshold, 0., 1.)]
-            bestBid = self.getBestBidFromList(bidsInWindow)
+        bidsInWindow = [BidDetails(bid, bid.utility, t) for bid in self.preference.get_bids_at(acceptanceThreshold, 0., 1.)]
+        bestBid = self.getBestBidFromList(bidsInWindow)
 
-        if self.can_accept() and mostRecentBidsUtility >= acceptanceThreshold and mostRecentBidsUtility >= bestAgreeableBidsUtility and mostRecentBidsUtility >= bestBid.utility:
+        if self.can_accept() and mostRecentBidsUtility >= acceptanceThreshold and mostRecentBidsUtility >= bestBid.utility:
             return self.accept_action
 
         self.totalHistory.add(bestBid)
@@ -117,19 +100,19 @@ class AgentBuyog(nenv.AbstractAgent):
         return nenv.Offer(bestBid.bid)
 
     def getBestBidFromList(self, bidsInWindow: list):
-        if self.infoA is None or self.infoB is None or self.infoA.agentDifficulty is None or self.infoB.agentDifficulty is None:
+        if self.infoA is None or self.infoA.agentDifficulty is None:
             return random.choice(bidsInWindow)
 
-        bestBid = self.findNearestBidToKalai(bidsInWindow, 1., 1.)
+        bestBid = self.findNearestBidToKalai(bidsInWindow, 1.)
 
         return bestBid
 
-    def findNearestBidToKalai(self, bidsInWindow: list, infoAKalai: float, infoBKalai: float):
+    def findNearestBidToKalai(self, bidsInWindow: list, infoAKalai: float):
         nearestBid: BidDetails = bidsInWindow[0]
-        shortestDistance: float = self.getDistance(nearestBid, infoAKalai, infoBKalai)
+        shortestDistance: float = self.getDistance(nearestBid, infoAKalai)
 
         for bid in bidsInWindow:
-            bidDistance = self.getDistance(bid, infoAKalai, infoBKalai)
+            bidDistance = self.getDistance(bid, infoAKalai)
 
             if bidDistance < shortestDistance:
                 shortestDistance = bidDistance
@@ -137,9 +120,8 @@ class AgentBuyog(nenv.AbstractAgent):
 
         return nearestBid
 
-    def getDistance(self, bid: BidDetails, infoAKalai: float, infoBKalai: float):
-        return math.sqrt((1 - self.infoA.agentDifficulty) * math.pow(self.infoA.pref.get_utility(bid.bid), 2.) +
-                         (1 - self.infoB.agentDifficulty) * math.pow(self.infoB.pref.get_utility(bid.bid), 2.))
+    def getDistance(self, bid: BidDetails, infoAKalai: float):
+        return math.sqrt((1 - self.infoA.agentDifficulty) * math.pow(self.infoA.pref.get_utility(bid.bid) - infoAKalai, 2.))
 
     def receive_offer(self, bid: nenv.Bid, t: float):
         if not self.initialized:
@@ -147,26 +129,8 @@ class AgentBuyog(nenv.AbstractAgent):
 
         self.totalHistory.add(BidDetails(bid, bid.utility, t))
 
-        senderInfo = self.getOpponentInfoObjectOfSender("OpponentAgent")
-        otherInfo = self.getOpponentInfoObjectOfOther("OpponentAgent")
-        self.updateOpponentBidHistory(senderInfo, bid, t)
-        self.updateCommonBids(otherInfo, bid)
-        self.updateOpponentModel(senderInfo, t)
-
-    def updateCommonBids(self, otherInfo: OpponentInfo, bid: nenv.Bid):
-        if otherInfo is None:
-            return
-
-        if otherInfo.containsBid(bid):
-            self.AandBscommonBids.add(BidDetails(bid, bid.utility))
-
-    def getOpponentInfoObjectOfOther(self, sender):
-        if self.infoA is not None and self.infoA.agentID == sender:
-            return self.infoB
-        elif self.infoB is not None and self.infoB.agentID == sender:
-            return self.infoA
-
-        return None
+        self.updateOpponentBidHistory(self.infoA, bid, t)
+        self.updateOpponentModel(self.infoA, t)
 
     def updateOpponentModel(self, senderInfo: OpponentInfo, t: float):
         if senderInfo.agentID not in self.kalaiPointUpdate:
@@ -194,42 +158,16 @@ class AgentBuyog(nenv.AbstractAgent):
         else:
             senderInfo.leniency = -1.
 
+        # Update the opponent model (Buyog Opponent Model) by the latest received bid
+        senderInfo.opponent_model.update(senderInfo.agentBidHistory.history[-1].bid, t)
+
         opponentUtilitySpace = senderInfo.pref
 
         if len(senderInfo.agentBidHistory.history) < 2:
             return
 
-        numberOfUnchanged = 0
-        numberOfIssues = len(self.preference.issues)
-
-        opponentsBidHistory = senderInfo.agentBidHistory
-        opponentsLatestBid = opponentsBidHistory.history[-1]
-        opponentsSecondLastBid = opponentsBidHistory.history[-2]
-
-        changed = self.determineDifference(senderInfo, opponentsSecondLastBid, opponentsLatestBid)
-
-        for hasChanged in changed.values():
-            if not hasChanged:
-                numberOfUnchanged += 1
-
-        goldenValue = self.issueWeightsConstant * (1 - (math.pow(t, self.learningTimeController + 1.))) / numberOfIssues
-
-        totalSum = 1. + goldenValue * numberOfUnchanged
-        maximumWeight = 1. - numberOfIssues * goldenValue / totalSum
-
-        for issue in changed.keys():
-            if not changed[issue] and opponentUtilitySpace.issue_weights[issue] < maximumWeight:
-                opponentUtilitySpace[issue] = (opponentUtilitySpace[issue] + goldenValue) / totalSum
-            else:
-                opponentUtilitySpace[issue] = opponentUtilitySpace[issue] / totalSum
-
-        for issue in opponentUtilitySpace.issues:
-            opponentUtilitySpace[issue, opponentsLatestBid.bid[issue]] = opponentUtilitySpace[issue, opponentsLatestBid.bid[issue]] + self.issueValuesConstant * math.pow(t, self.learningTimeController + 1.)
-
-        opponentUtilitySpace.normalize()
-
         if self.kalaiPointUpdate[senderInfo.agentID] % 5 == 0:
-            kalaiPoint = self.get_estimated_kalai_value(opponentUtilitySpace)
+            kalaiPoint = BidSpace(self.preference, opponentUtilitySpace).kalai_point.utility_a
 
             self.kalaiPointUpdate[senderInfo.agentID] += 1
 
@@ -257,46 +195,9 @@ class AgentBuyog(nenv.AbstractAgent):
 
                 senderInfo.agentDifficulty = agentDifficulty
 
-    def get_estimated_kalai_value(self, estimated_preference: nenv.OpponentModel.EstimatedPreference) -> float:
-        """
-            This method finds the utility of the agent where the Social Welfare is maximum.
-        :param estimated_preference: Estimated opponent preferences
-        :return: Utility of the agent
-        """
-        best_social_welfare = 0
-        best_utility_me = 0
-
-        for bid in self.preference.bids:
-            my_utility = bid.utility
-            opp_utility = estimated_preference.get_utility(bid)
-
-            social_welfare = my_utility + opp_utility
-
-            if social_welfare > best_social_welfare:
-                best_social_welfare = social_welfare
-                best_utility_me = my_utility
-
-        return best_utility_me
-
-    def determineDifference(self, senderInfo: OpponentInfo, first: BidDetails, second: BidDetails):
-        return {issue: first.bid[issue] != second.bid[issue] for issue in self.preference.issues}
-
-    def getOpponentInfoObjectOfSender(self, sender):
-        if self.infoA is not None and self.infoA.agentID == sender:
-            return self.infoA
-        elif self.infoB is not None and self.infoB.agentID == sender:
-            return self.infoA
-
-        return None
-
     def initializeOpponentInfo(self, sender):
-        if self.infoA is None:
-            self.infoA = OpponentInfo(sender, self.preference)
-        elif self.infoB is None:
-            self.infoB = OpponentInfo(sender, self.preference)
-
-        if self.infoA is not None and self.infoB is not None:
-            self.initialized = True
+        self.infoA = OpponentInfo(sender, self.preference)
+        self.initialized = True
 
     def updateOpponentBidHistory(self, opponent: OpponentInfo, bid: nenv.Bid, t: float):
         if opponent is None or bid is None:

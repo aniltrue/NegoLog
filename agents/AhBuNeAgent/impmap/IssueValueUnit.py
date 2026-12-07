@@ -11,7 +11,8 @@ class IssueValueUnit:
     def __init__(self, value: str):
         """
             Constructor
-        :param value: Value name
+
+            :param value: Value name
         """
         self.valueOfIssue = value
         self.importanceList = []

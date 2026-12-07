@@ -1,0 +1,33 @@
+{
+ "Name": "DomainJobCandidate_Compromise",
+ "NumberOfBids": 1296,
+ "NumberOfIssues": 6,
+ "IssueValues": [
+  3,
+  4,
+  3,
+  4,
+  3,
+  3
+ ],
+ "Opposition": 0.2197,
+ "BalanceScore": 0.0408,
+ "ConflictLevel": 0.565,
+ "BalanceValue_A": 0.8333,
+ "BalanceValue_B": 0.8667,
+ "BalanceSimilarity": 0.05,
+ "Product Score": 0.7435,
+ "KalaiSocialWelfare": 1.6893,
+ "Nash_A": 0.8833,
+ "Nash_B": 0.8417,
+ "Kalai_A": 0.8476,
+ "Kalai_B": 0.8417,
+ "NashBid": "{'Salary': '12,000 NIS', 'Job Description': 'Programmer', 'Leased Car': 'With leased car', 'Pension Fund': '20%', 'Promotion Possibilities': 'Fast promotion track', 'Working Hours': '10 hours'}",
+ "KalaiBid": "{'Salary': '20,000 NIS', 'Job Description': 'Programmer', 'Leased Car': 'With leased car', 'Pension Fund': '10%', 'Promotion Possibilities': 'Fast promotion track', 'Working Hours': '10 hours'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.2679,
+ "MaxUtility": 1.0,
+ "Description": "Source: Employer-Job Candidate domain of Lin, Kraus, Wilkenfeld & Barry (Artificial Intelligence 2008), Genius template QODomain; employer (A) vs job candidate (B), both of the compromise type, profiles Side_ACompromise.xml (A) and Side_BCompromise.xml (B). No reservation value in the original; no reservation bid."
+}

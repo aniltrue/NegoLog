@@ -16,7 +16,8 @@ class ImpMap:
     def __init__(self, preference: nenv.Preference):
         """
             Constructor
-        :param preference: Self preferences
+
+            :param preference: Self preferences
         """
         self.pref = preference
         self.map = {}
@@ -32,8 +33,9 @@ class ImpMap:
     def opponent_update(self, receivedOfferBid: nenv.Bid):
         """
             This method is called when a bid is received from the opponent to update estimated opponent preferences.
-        :param receivedOfferBid: Received bid
-        :return: Nothing
+
+            :param receivedOfferBid: Received bid
+            :return: Nothing
         """
         for issue in self.pref.issues:
             values = issue.values
@@ -51,8 +53,9 @@ class ImpMap:
     def self_update(self, bidOrdering: list):
         """
             This method is called to estimate self preferences
-        :param bidOrdering: List of bids in Preferences
-        :return: Nothing
+
+            :param bidOrdering: List of bids in Preferences
+            :return: Nothing
         """
 
         # Current Weight starts from the zero and increases depending on the importance of a bid.
@@ -102,8 +105,9 @@ class ImpMap:
     def getImportance(self, bid: nenv.Bid) -> float:
         """
             Calculate the estimated importance of a given bid.
-        :param bid: Target bid
-        :return: Estimated importance
+
+            :param bid: Target bid
+            :return: Estimated importance
         """
         bidImportance = 0.
 

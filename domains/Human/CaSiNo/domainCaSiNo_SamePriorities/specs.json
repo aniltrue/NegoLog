@@ -1,0 +1,30 @@
+{
+ "Name": "DomainCaSiNo_SamePriorities",
+ "NumberOfBids": 64,
+ "NumberOfIssues": 3,
+ "IssueValues": [
+  4,
+  4,
+  4
+ ],
+ "Opposition": 0.7071,
+ "BalanceScore": 0.0,
+ "ConflictLevel": 1.0,
+ "BalanceValue_A": 0.5,
+ "BalanceValue_B": 0.5,
+ "BalanceSimilarity": 0.0001,
+ "Product Score": 0.25,
+ "KalaiSocialWelfare": 1.0,
+ "Nash_A": 0.5,
+ "Nash_B": 0.5,
+ "Kalai_A": 0.5,
+ "Kalai_B": 0.5,
+ "NashBid": "{'Food': '3', 'Water': '0', 'Firewood': '1'}",
+ "KalaiBid": "{'Food': '2', 'Water': '2', 'Firewood': '0'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.0,
+ "MaxUtility": 1.0,
+ "Description": "Source: CaSiNo campsite negotiation dataset (Chawla et al., NAACL 2021). Three packages each of Food, Water and Firewood are divided; a value is the number of packages of A. Each package gives 5 / 4 / 3 points for the high / medium / low priority item (max. 36 points, utility = points / 36). A: Food high, Water medium, Firewood low; B: Food high, Water medium, Firewood low; both have the same priorities (257 of 1030 dialogues have this relation). The walk-away payoff is 5 points each (0.14): not modelled, since no common bid is close to them (the closest has utilities 0.50 / 0.50); no reservation bid."
+}

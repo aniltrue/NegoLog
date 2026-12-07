@@ -1,0 +1,40 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Size of Fund": 0.3032,
+  "Impact on Other Aid": 0.3034,
+  "Zimbabwe Trade Policy": 0.049,
+  "England Trade Policy": 0.049,
+  "Forum on Other Health Issues": 0.2954
+ },
+ "issues": {
+  "Size of Fund": {
+   "$100 Billion": 0.5556,
+   "$50 Billion": 0.7778,
+   "$10 billion": 1.0,
+   "No agreement": 0.1111
+  },
+  "Impact on Other Aid": {
+   "No reduction": 0.375,
+   "Reduction equal to half of fund size": 0.75,
+   "Reduction equal to fund size": 1.0,
+   "No agreement": 0.125
+  },
+  "Zimbabwe Trade Policy": {
+   "Zimbabwe will reduce tariffs on imports": 1.0,
+   "Zimbabwe will increase tariffs on imports": 0.0833,
+   "No agreement": 0.5833
+  },
+  "England Trade Policy": {
+   "England will reduce imports": 1.0,
+   "England will increase imports": 0.1,
+   "No agreement": 0.6
+  },
+  "Forum on Other Health Issues": {
+   "Creation of fund": 0.7,
+   "Creation of committee to discuss creation of fund": 1.0,
+   "Creation of committee to develop agenda": 0.4,
+   "No": 0.1
+  }
+ }
+}

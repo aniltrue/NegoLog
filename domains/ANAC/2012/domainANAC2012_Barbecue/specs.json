@@ -1,0 +1,32 @@
+{
+ "Name": "DomainANAC2012_Barbecue",
+ "NumberOfBids": 1440,
+ "NumberOfIssues": 5,
+ "IssueValues": [
+  6,
+  4,
+  4,
+  5,
+  3
+ ],
+ "Opposition": 0.2476,
+ "BalanceScore": -0.0073,
+ "ConflictLevel": 0.6077,
+ "BalanceValue_A": 0.82,
+ "BalanceValue_B": 0.83,
+ "BalanceSimilarity": 0.04,
+ "Product Score": 0.696,
+ "KalaiSocialWelfare": 1.65,
+ "Nash_A": 0.8,
+ "Nash_B": 0.87,
+ "Kalai_A": 0.82,
+ "Kalai_B": 0.83,
+ "NashBid": "{'Meat': 'Fish', 'Drinks': 'Luxury alcoholic', 'Location': 'Beach', 'Vegetables': 'Superveggies', 'BBQ type': 'Gas'}",
+ "KalaiBid": "{'Meat': 'Fish', 'Drinks': 'Luxury alcoholic', 'Location': 'Beach', 'Vegetables': 'Superveggies', 'BBQ type': 'Normal'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.136,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2012 (Genius template anac/y2012/Barbecue), profiles Barbecue-A-prof1.xml (A) and Barbecue-A-prof2.xml (B). Original reservation values 0.25 (A) / 0.25 (B): not modelled, since no common bid is close to them (the closest has utilities 0.27 / 0.43); no reservation bid. The discount factors 0.5 / 0.5 are not modelled (no discount in NegoLog)."
+}

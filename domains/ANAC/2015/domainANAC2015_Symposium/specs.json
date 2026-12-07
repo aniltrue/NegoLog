@@ -1,0 +1,33 @@
+{
+ "Name": "DomainANAC2015_Symposium",
+ "NumberOfBids": 2304,
+ "NumberOfIssues": 6,
+ "IssueValues": [
+  4,
+  4,
+  3,
+  4,
+  3,
+  4
+ ],
+ "Opposition": 0.0,
+ "BalanceScore": -0.0014,
+ "ConflictLevel": 0.044,
+ "BalanceValue_A": 1.0,
+ "BalanceValue_B": 1.0,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 1.0,
+ "KalaiSocialWelfare": 2.0,
+ "Nash_A": 1.0,
+ "Nash_B": 1.0,
+ "Kalai_A": 1.0,
+ "Kalai_B": 1.0,
+ "NashBid": "{'Location': 'TU Twente', 'Morning Slot': 'Mr. Goedeovergeburen', 'Afternoon Slot': 'Miss. Getbizzy', 'Evening Slot': 'Mr. LeeLoo', 'Drinks': 'non-Alcoholic beverages', 'Date': 'December'}",
+ "KalaiBid": "{'Location': 'TU Twente', 'Morning Slot': 'Mr. Goedeovergeburen', 'Afternoon Slot': 'Miss. Getbizzy', 'Evening Slot': 'Mr. LeeLoo', 'Drinks': 'non-Alcoholic beverages', 'Date': 'December'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.2667,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2015 (Genius template ANAC2015/group12-symposium); a multilateral (3-party) domain, NegoLog uses the first two profiles, profiles Symposium-Profile1.xml (A) and Symposium-Profile2.xml (B). No reservation value in the original; no reservation bid."
+}

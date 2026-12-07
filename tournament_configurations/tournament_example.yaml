@@ -1,55 +1,92 @@
+# An example tournament which compares baseline and ANAC agents, and evaluates opponent models.
+# Run from the repository root:
+#   python run.py tournament_configurations/tournament_example.yaml
+# Each field is also a command-line argument which overrides this file, e.g., --n-worker -1 or --repeat 3.
+
 ## Deadline
-# For a time-based deadline, you need to set a deadline (sec) as an integer value. Otherwise, set 'null' value.
+# Round-based deadline as an integer. Otherwise, set 'null'.
+deadline_round: 500
+# Time-based deadline (sec) as a number. Otherwise, set 'null'.
+# Note that you can also combine both deadlines; the session ends when either is reached.
 deadline_time: null
-# For a round-based deadline, you need to set a deadline as an integer value. Otherwise, set 'null' value.
-deadline_round: 100
-# Note that you can also combine round-based and time-based deadline mechanism.
 
-## Agent
-# You need to define agents as a list of strings.
-# Each string represents the class name of an agent.
-# You can either write the class name from 'agents' Python module or full path to the class.
-# Note that the class must be a subclass of 'AbstractAgent' class.
-agents: ['HybridAgent',
-         'ParsAgent',
-         'BoulwareAgent',
-         'ConcederAgent']
+## Agents
+# Class names in 'agents' module, or full paths to your own classes (e.g., my_agent.MyAgent).
+# The classes must be subclasses of 'AbstractAgent'.
+agents:
+  - BoulwareAgent      # Time-based baseline: concedes late
+  - ConcederAgent      # Time-based baseline: concedes early
+  - MICROAgent         # Concedes only when the opponent concedes
+  - HardHeaded         # ANAC 2011 winner
+  - NiceTitForTat      # Tit-for-tat aiming for the Nash point
+  - CUHKAgent          # ANAC 2012 winner
 
-## Domain
-# You need to define domains as a list of strings.
-# Each string represents a domain name in 'domains' directory.
-domains: ['5', '6']
+## Domains
+# Domain names in 'domains' directory (e.g., "S_OppLow_BalLow_1" for domains/Small/domainS_OppLow_BalLow_1). Quote the
+# names. See the Description column of domains/catalog.xlsx for the domain properties.
+# Low (864 bids), medium (1152 bids) and high (9600 bids) opposition domains:
+domains: ["S_OppLow_BalLow_1", "S_OppMed_BalMed_1", "M_OppHigh_BalLow_1"]
+# Instead of the domains (not both), a domain bundle can generate new domains when the tournament starts,
+# given as a mapping or a path to a bundle (YAML) file. 'continue' and 'replay' use the domains of the previous run.
+# See domain_generator/bundle_example.yaml for its fields. Without a namespace, the domains are placed into the
+# namespace of the tournament name (the last folder of result_dir, i.e., domains/tournament_example/).
+# bundle:
+#   prefix: Example
+#   size_ranges: [[0, 1000], [1000, 10000]]
+#   opposition_ranges: [[0.0, 0.1], [0.1, 0.2]]
+#   seed: 42
 
-## Logger
-# You can define loggers as a list of strings.
-# Each string represents the class name of a logger.
-# You can either write the class name from 'nenv.logger' Python module or full path to the class.
-# Note that the class must be a subclass of 'AbstractLogger' class.
-loggers: ['BidSpaceLogger',
-          'MoveAnalyzeLogger',
-          'FinalGraphsLogger',
-          'UtilityDistributionLogger',
-          'TournamentSummaryLogger',
-          'EstimatedUtilityLogger',
-          'EstimatorOnlyFinalMetricLogger']
+## Opponent Models
+# Class names in 'opponent_models' module, or full paths to your own classes.
+# They observe the received offers of each agent and are evaluated by the estimator loggers. They do not change the
+# decisions of the agents.
+estimators:
+  - ClassicFrequencyOpponentModel
+  - BayesianOpponentModel
+  - ConflictBasedOpponentModel
 
-## Opponent Model
-# You can define opponent models as a list of strings.
-# Each string represents the class name of an opponent model.
-# You can either write the class name from 'nenv.OpponentModel' Python module or full path to the class.
-# Note that the class must be a subclass of 'AbstractOpponentModel' class
-estimators: ['ClassicFrequencyOpponentModel', 'WindowedFrequencyOpponentModel']
+## Loggers
+# Class names in 'nenv.logger' module, or full paths to your own classes.
+# The required loggers must also be listed (e.g., TournamentSummaryLogger and FinalGraphsLogger require BidSpaceLogger).
+loggers:
+  - BidSpaceLogger                  # Nash & Kalai distances
+  - TournamentSummaryLogger         # summary.xlsx: per-agent statistics
+  - FinalGraphsLogger               # tournament_graphs/: agent vs. agent heatmaps
+  - MoveAnalyzeLogger               # Move analysis of the agents
+  - EstimatorOnlyFinalMetricLogger  # opponent model/: final RMSE, Spearman, Kendall-Tau and Pearson
 
-## Other
-# Whether an agent will negotiate with itself.
-self_negotiation: False
-# The number of times an agent will negotiate with another agent in the same domain.
+## Pairing Scheme
+# Class name in 'nenv.PairingScheme' module, or full path to your own class.
+#   RoundRobin: Each agent negotiates with each other agent, for both sides. Classical ANAC-style tournament.
+#   OneVsAll: Only the first agent negotiates with each other agent, for both sides. Generally preferred for
+#             Reinforcement Learning or collecting data from the perspective of a single agent.
+pairing_scheme: RoundRobin
+# Whether an agent also negotiates with itself.
+self_negotiation: false
+# Number of times each negotiation is repeated.
 repeat: 1
-# Where the results will be logged. Note that this directory will be cleaned before the tournament starts.
-result_dir: 'results/'
-# Random seed for build-in Python random and NumPy.
-seed: 1234
-# Once all combinations have been decided, this parameter determines whether the session order will be random or not.
-shuffle: False
-# Logger drawing Format: matplotlib-PNG, matplotlib-SVG, plotly
+# Whether the agents can learn across the sessions (i.e., repeated negotiation). If true, each agent gets the opponent
+# name in 'initiate' and 'terminate', and its own directory (agent_storage/<tournament name>/<agent name>/) to keep its
+# data between the sessions. The storage is deleted when the tournament starts, except 'continue' and 'replay'.
+learning: false
+
+## Results
+# Directory of the results.
+result_dir: results/tournament_example
+# Whether the result directory is deleted before the tournament starts (never for 'continue' and 'replay').
+# If false and the directory is not empty, you are asked to confirm (Y/N) via the console; not recommended for the Web UI.
+clean_result_dir: true
+# File format of the session and tournament logs: CSV (default, separated by ','), CSV-Semicolon (separated by ';'),
+# Parquet (fastest and smallest) or Excel (a sheet for each namespace).
+log_format: CSV
+# Format of the graphs: matplotlib-PNG, matplotlib-SVG or plotly (interactive HTML).
 drawing_format: matplotlib-PNG
+
+## Others
+# Random seed for Python random and NumPy. Each session has its own seed generated from it. 'null' for no seed.
+seed: 1234
+# Whether the order of the sessions is shuffled.
+shuffle: false
+# Number of worker processes to run the sessions in parallel. 1 runs the sessions one by one; -1 uses all threads
+# except one. Note that busy threads may affect the sessions with a time-based deadline.
+n_worker: 1

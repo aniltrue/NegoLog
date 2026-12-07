@@ -1,0 +1,32 @@
+{
+ "Name": "DomainANAC2015_Vacation",
+ "NumberOfBids": 1600,
+ "NumberOfIssues": 5,
+ "IssueValues": [
+  5,
+  4,
+  4,
+  4,
+  5
+ ],
+ "Opposition": 0.3483,
+ "BalanceScore": 0.027,
+ "ConflictLevel": 0.7759,
+ "BalanceValue_A": 0.7561,
+ "BalanceValue_B": 0.7413,
+ "BalanceSimilarity": 0.0146,
+ "Product Score": 0.5681,
+ "KalaiSocialWelfare": 1.5075,
+ "Nash_A": 0.7517,
+ "Nash_B": 0.7558,
+ "Kalai_A": 0.7517,
+ "Kalai_B": 0.7558,
+ "NashBid": "{'Location': 'Dubai', 'Travel': 'Airplane', 'Duration (weeks)': '2', 'Activities': 'Beach', 'Sleeping': 'Appartment'}",
+ "KalaiBid": "{'Location': 'Dubai', 'Travel': 'Airplane', 'Duration (weeks)': '2', 'Activities': 'Beach', 'Sleeping': 'Appartment'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.2368,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2015 (Genius template ANAC2015/group9-vacation); a multilateral (3-party) domain, NegoLog uses the first two profiles, profiles Vacation_util2.xml (A) and Vacation_util3.xml (B). Original reservation values 0.3 (A) / 0 (B): not modelled, since no common bid is close to them (the closest has utilities 0.68 / 0.38); no reservation bid."
+}

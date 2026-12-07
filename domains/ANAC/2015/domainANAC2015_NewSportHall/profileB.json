@@ -1,0 +1,37 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "grandstand": 0.2016,
+  "Floor": 0.2627,
+  "Sports bar": 0.2095,
+  "Budget for aparatusses": 0.0862,
+  "Amount of dressing rooms": 0.24
+ },
+ "issues": {
+  "grandstand": {
+   "no grandstand": 0.1667,
+   "retractible grandstand": 0.6667,
+   "normal grandstand": 1.0
+  },
+  "Floor": {
+   "Wood": 1.0,
+   "Lineleum": 0.6667,
+   "Soft mats": 0.0
+  },
+  "Sports bar": {
+   "No bar": 0.1667,
+   "Small bar": 0.6667,
+   "Big bar": 1.0
+  },
+  "Budget for aparatusses": {
+   "\u20ac10,000": 1.0,
+   "\u20ac20,000": 0.5,
+   "\u20ac40,000": 0.0
+  },
+  "Amount of dressing rooms": {
+   "2": 0.1667,
+   "4": 0.6667,
+   "6": 1.0
+  }
+ }
+}

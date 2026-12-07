@@ -1,0 +1,33 @@
+{
+ "Name": "DomainJobCandidate",
+ "NumberOfBids": 1296,
+ "NumberOfIssues": 6,
+ "IssueValues": [
+  3,
+  4,
+  3,
+  4,
+  3,
+  3
+ ],
+ "Opposition": 0.2532,
+ "BalanceScore": 0.0254,
+ "ConflictLevel": 0.5752,
+ "BalanceValue_A": 0.8217,
+ "BalanceValue_B": 0.8202,
+ "BalanceSimilarity": 0.045,
+ "Product Score": 0.6895,
+ "KalaiSocialWelfare": 1.6419,
+ "Nash_A": 0.8667,
+ "Nash_B": 0.7956,
+ "Kalai_A": 0.8217,
+ "Kalai_B": 0.8202,
+ "NashBid": "{'Salary': '12,000 NIS', 'Job Description': 'Programmer', 'Leased Car': 'With leased car', 'Pension Fund': '10%', 'Promotion Possibilities': 'Fast promotion track', 'Working Hours': '10 hours'}",
+ "KalaiBid": "{'Salary': '7,000 NIS', 'Job Description': 'Programmer', 'Leased Car': 'With leased car', 'Pension Fund': '20%', 'Promotion Possibilities': 'Fast promotion track', 'Working Hours': '9 hours'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.2535,
+ "MaxUtility": 1.0,
+ "Description": "Source: Employer-Job Candidate domain of Lin, Kraus, Wilkenfeld & Barry (Artificial Intelligence 2008), Genius template QODomain; employer (A) vs job candidate (B), profiles Side_A_utility.xml (A) and Side_B_utility.xml (B). No reservation value in the original; no reservation bid."
+}

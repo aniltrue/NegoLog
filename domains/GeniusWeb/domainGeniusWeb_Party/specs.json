@@ -1,0 +1,40 @@
+{
+ "Name": "DomainGeniusWeb_Party",
+ "NumberOfBids": 3072,
+ "NumberOfIssues": 6,
+ "IssueValues": [
+  4,
+  4,
+  4,
+  4,
+  3,
+  4
+ ],
+ "Opposition": 0.2539,
+ "BalanceScore": 0.1005,
+ "ConflictLevel": 0.4801,
+ "BalanceValue_A": 0.7959,
+ "BalanceValue_B": 0.849,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.6757,
+ "KalaiSocialWelfare": 1.6448,
+ "Nash_A": 0.7959,
+ "Nash_B": 0.849,
+ "Kalai_A": 0.7959,
+ "Kalai_B": 0.849,
+ "NashBid": "{'Food': 'Chips and Nuts', 'Drinks': 'Handmade Cocktails', 'Location': 'Party Room', 'Invitations': 'Custom, Printed', 'Music': 'DJ', 'Cleanup': 'Water and Soap'}",
+ "KalaiBid": "{'Food': 'Chips and Nuts', 'Drinks': 'Handmade Cocktails', 'Location': 'Party Room', 'Invitations': 'Custom, Printed', 'Music': 'DJ', 'Cleanup': 'Water and Soap'}",
+ "ReservationBid": {
+  "Food": "Chips and Nuts",
+  "Drinks": "Catering",
+  "Location": "Ballroom",
+  "Invitations": "Custom, Printed",
+  "Music": "Band",
+  "Cleanup": "Special Equiment"
+ },
+ "ReservationValueProfileA": 0.5048,
+ "ReservationValueProfileB": 0.366,
+ "MinUtility": 0.1474,
+ "MaxUtility": 0.9853,
+ "Description": "Source: GeniusWeb (Delft University of Technology) example domain party, profiles party1 (A) and party2 (B), as distributed with NegMAS. The profiles have their own reservation bids, with reservation values 0.51 (A) and 0.37 (B), and a NegoLog domain has one reservation bid: the reservation bid is the common bid closest to them (utilities 0.50 / 0.37)."
+}

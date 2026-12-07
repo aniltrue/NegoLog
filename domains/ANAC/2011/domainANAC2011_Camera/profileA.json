@@ -1,0 +1,49 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Maker": 0.34,
+  "Body": 0.06,
+  "Lens": 0.13,
+  "Tripod": 0.1,
+  "Bag": 0.11,
+  "Accessory": 0.26
+ },
+ "issues": {
+  "Maker": {
+   "Canon": 1.0,
+   "Nikon": 0.9375,
+   "Pentax": 0.0312,
+   "Sony": 0.0781,
+   "Panasonic": 0.0938
+  },
+  "Body": {
+   "Full size": 1.0,
+   "APS-C": 0.3333,
+   "Micro Four Thirds": 0.1333,
+   "compact": 0.0667
+  },
+  "Lens": {
+   "High end model": 1.0,
+   "Middle range model": 0.2857,
+   "Entry model": 0.0857
+  },
+  "Tripod": {
+   "GITZO": 1.0,
+   "Manfrotto": 0.4762,
+   "Induro": 0.0476
+  },
+  "Bag": {
+   "Domke": 1.0,
+   "Lowepro": 0.1618,
+   "Tamrac": 0.1029,
+   "National Geographic": 0.1324,
+   "Artizan and Artist": 0.0441
+  },
+  "Accessory": {
+   "Electronic Flash": 0.1818,
+   "Battery Grip": 1.0,
+   "Memory": 0.0455,
+   "Strap": 0.0227
+  }
+ }
+}

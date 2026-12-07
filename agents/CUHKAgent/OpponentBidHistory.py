@@ -2,21 +2,20 @@ import math
 import random
 from typing import List, Dict, Optional
 import nenv
+from opponent_models import CUHKOpponentModel
 
 
 class OpponentBidHistory:
     bidHistory: List[nenv.Bid]
-    opponentBidsStatisticsForDiscrete: List[Dict[str, int]]
-    maximumBidsStored: int
+    opponent_model: Optional[CUHKOpponentModel]
     bidCounter: Dict[nenv.Bid, int]
     bid_maximum_from_opponent: Optional[nenv.Bid]
 
     def __init__(self):
         self.bidHistory = []
-        self.maximumBidsStored = 100
+        self.opponent_model = None
         self.bid_maximum_from_opponent = None
         self.bidCounter = {}
-        self.opponentBidsStatisticsForDiscrete = []
 
     def addBid(self, bid: nenv.Bid, pref: nenv.Preference):
         if bid not in self.bidHistory:
@@ -29,50 +28,25 @@ class OpponentBidHistory:
                 self.bid_maximum_from_opponent = bid.copy()
 
     def initializeDataStructures(self, pref: nenv.Preference):
-        issues = pref.issues
+        self.opponent_model = CUHKOpponentModel(pref)
 
-        for lIssue in issues:
-            self.opponentBidsStatisticsForDiscrete.append({value: 0 for value in lIssue.values})
-
-    def updateOpponentModel(self, bidToUpdate: nenv.Bid, pref: nenv.Preference):
+    def updateOpponentModel(self, bidToUpdate: nenv.Bid, pref: nenv.Preference, t: float):
         self.addBid(bidToUpdate, pref)
 
         self.bidCounter[bidToUpdate] = self.bidCounter.get(bidToUpdate, 0) + 1
 
-        if len(self.bidHistory) <= self.maximumBidsStored:
-            self.updateStatistics(bidToUpdate, False, pref)
-
-    def updateStatistics(self, bidToUpdate: nenv.Bid, toRemove: bool, pref: nenv.Preference):
-        issues = pref.issues
-
-        discreteIndex = 0
-
-        for issueNum, issue in enumerate(issues):
-            v = bidToUpdate[issue]
-
-            if self.opponentBidsStatisticsForDiscrete is None:
-                pass
-            elif self.opponentBidsStatisticsForDiscrete[discreteIndex][v] is not None:
-                counterPerValue = self.opponentBidsStatisticsForDiscrete[discreteIndex][v]
-
-                if toRemove:
-                    counterPerValue -= 1
-                else:
-                    counterPerValue += 1
-
-                self.opponentBidsStatisticsForDiscrete[discreteIndex][v] = counterPerValue
-
-            discreteIndex += 1
+        self.opponent_model.update(bidToUpdate, t)
 
     def ChooseBid(self, candidateBids: list, pref: nenv.Preference):
         upperSearchLimit = 200
 
         maxIndex = -1
-        ran = random.Random()
+        # NOTE: Own Random object as in the original implementation, which also fixed its seed. It is not seeded by the
+        # tournament seed; thus, the sessions of this agent are not exactly reproducible.
+        ran = random.Random(random.getrandbits(64))
         issues = pref.issues
 
         maxFrequency = 0
-        discreteIndex = 0
 
         if len(candidateBids) >= upperSearchLimit:
             bids = []
@@ -83,18 +57,9 @@ class OpponentBidHistory:
 
         for i in range(len(candidateBids)):
             maxValue = 0
-            discreteIndex = 0
 
-            for j in range(len(issues)):
-                v = candidateBids[i][issues[j]]
-
-                if self.opponentBidsStatisticsForDiscrete is None:
-                    pass
-                elif self.opponentBidsStatisticsForDiscrete[discreteIndex] is not None:
-                    counterPerValue = self.opponentBidsStatisticsForDiscrete[discreteIndex][v]
-                    maxValue += counterPerValue
-
-                discreteIndex += 1
+            for issue in issues:
+                maxValue += self.opponent_model.value_counts[issue][candidateBids[i][issue]]
 
             if maxValue > maxFrequency:
                 maxFrequency = maxValue

@@ -1,0 +1,49 @@
+{
+ "reservationBid": {
+  "Mammal": "Cow",
+  "Birds": "Pelican",
+  "Reptiles": "Tortoise",
+  "Amphibian": "Newt",
+  "Primates": "Gorilla"
+ },
+ "issueWeights": {
+  "Mammal": 0.3041,
+  "Birds": 0.1956,
+  "Reptiles": 0.0951,
+  "Amphibian": 0.101,
+  "Primates": 0.3042
+ },
+ "issues": {
+  "Mammal": {
+   "Lion": 1.0,
+   "Elephant": 0.4,
+   "Cow": 0.2,
+   "Mouse": 0.1,
+   "Kangaroo": 0.7,
+   "Dolphin": 0.8
+  },
+  "Birds": {
+   "Eagle": 0.5,
+   "Swallow": 0.1,
+   "Pelican": 1.0,
+   "Penguin": 0.7
+  },
+  "Reptiles": {
+   "Crocodile": 1.0,
+   "Lizard": 0.1,
+   "Tortoise": 0.3,
+   "Snake": 0.2
+  },
+  "Amphibian": {
+   "Frog": 0.1,
+   "Salamander": 0.7,
+   "Newt": 1.0
+  },
+  "Primates": {
+   "Human": 1.0,
+   "Chimpanzee": 0.1,
+   "Gorilla": 0.4,
+   "Orangutan": 0.8
+  }
+ }
+}

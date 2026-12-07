@@ -1,0 +1,39 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Price": 0.5,
+  "IP": 0.04,
+  "Stocks": 0.2,
+  "EmployeeAgreements": 0.06,
+  "Legal Liability": 0.2
+ },
+ "issues": {
+  "Price": {
+   "1 million $": 0.8,
+   "2.5 million $": 0.8,
+   "5 million $": 0.9,
+   "8 million $": 1.0
+  },
+  "IP": {
+   "IS receives all IP": 0.6,
+   "IS receives the patents, industrial design rights and trade secrets": 0.7,
+   "BI-Tech founders maintain all IP": 1.0
+  },
+  "Stocks": {
+   "BI-Tech founders get 2%": 0.5,
+   "BI-Tech founders get 2% + jobs at IS": 0.9,
+   "BI-Tech founders get 5%": 0.6,
+   "BI-Tech founders get 5% + jobs ": 1.0
+  },
+  "EmployeeAgreements": {
+   "salary raise of 15%": 1.0,
+   "same conditions": 0.7778,
+   "private contracts": 0.8889,
+   "half fired and half private contracts": 0.4444
+  },
+  "Legal Liability": {
+   "past activities remains with Bi-Tech": 0.7,
+   "IS liable for all activities": 1.0
+  }
+ }
+}

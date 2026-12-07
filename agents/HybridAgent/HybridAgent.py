@@ -5,8 +5,11 @@ from nenv import Bid, Action, Offer
 
 class HybridAgent(nenv.AbstractAgent):
     """
-        Hybrid Agent combines Time-Based and Behavior-Based strategies. [Keskin2021]_
-
+        **Hybrid Agent by Mehmet Onur Keskin**:
+            Hybrid Agent combines Time-Based and Behavior-Based strategies. The Time-Based target utility follows a
+            Bézier curve, while the Behavior-Based one reacts to the opponent's recent concessions (i.e., Tit-for-Tat
+            over a window). The Behavior-Based strategy dominates early on, and the Time-Based strategy near the
+            deadline. It accepts an offer whose utility is at least its target utility. [Keskin2021]_
 
         .. [Keskin2021] Mehmet Onur Keskin, Umut Çakan, and Reyhan Aydoğan. 2021. Solver Agent: Towards Emotional and Opponent-Aware Agent for Human-Robot Negotiation. In Proceedings of the 20th International Conference on Autonomous Agents and MultiAgent Systems (AAMAS '21). International Foundation for Autonomous Agents and Multiagent Systems, Richland, SC, 1557–1559.
     """
@@ -42,16 +45,18 @@ class HybridAgent(nenv.AbstractAgent):
     def time_based(self, t: float) -> float:
         """
             Target utility calculation of Time-Based strategy
-        :param t: Negotiation time
-        :return: Target utility
+
+            :param t: Negotiation time
+            :return: Target utility
         """
         return (1 - t) * (1 - t) * self.p0 + 2 * (1 - t) * t * self.p1 + t * t * self.p2
 
     def behaviour_based(self, t: float) -> float:
         """
             Target utility calculation of Behavior-Based strategy
-        :param t: Negotiation time
-        :return: Target utility
+
+            :param t: Negotiation time
+            :return: Target utility
         """
 
         # Utility differences of consecutive offers of opponent
@@ -95,8 +100,11 @@ class HybridAgent(nenv.AbstractAgent):
         if self.can_accept() and target_utility <= self.last_received_bids[-1].utility:
             return self.accept_action
 
-        # Find the closest bid to target utility
-        bid = self.preference.get_bid_at(target_utility)
+        # Offer the reservation bid itself at the reservation value; otherwise, the closest bid to target utility
+        if self.preference.reservation_bid is not None and target_utility <= self.preference.reservation_value:
+            bid = self.preference.reservation_bid
+        else:
+            bid = self.preference.get_bid_at(target_utility)
 
         self.my_last_bids.append(bid)
 

@@ -1,0 +1,34 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Price": 0.47,
+  "Delivery": 0.1221,
+  "Payment": 0.1773,
+  "Returns": 0.2306
+ },
+ "issues": {
+  "Price": {
+   "$4.37": 0.025,
+   "$4.12": 0.25,
+   "$3.98": 0.625,
+   "$3.71": 0.825,
+   "$3.47": 1.0
+  },
+  "Delivery": {
+   "60 days": 0.04,
+   "45 days": 0.4,
+   "30 days": 0.76,
+   "20 days": 1.0
+  },
+  "Payment": {
+   "Upon delivery": 1.0,
+   "30 days after delivery": 0.4,
+   "60 days after delivery": 0.0667
+  },
+  "Returns": {
+   "Full price": 1.0,
+   "5% spoilage allowed": 0.35,
+   "10% spoilage allowed": 0.05
+  }
+ }
+}

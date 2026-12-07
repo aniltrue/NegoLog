@@ -1,0 +1,34 @@
+{
+ "Name": "DomainANAC2012_Barter",
+ "NumberOfBids": 80,
+ "NumberOfIssues": 3,
+ "IssueValues": [
+  4,
+  5,
+  4
+ ],
+ "Opposition": 0.4922,
+ "BalanceScore": 0.002,
+ "ConflictLevel": 0.9161,
+ "BalanceValue_A": 0.654,
+ "BalanceValue_B": 0.65,
+ "BalanceSimilarity": 0.0,
+ "Product Score": 0.4251,
+ "KalaiSocialWelfare": 1.304,
+ "Nash_A": 0.654,
+ "Nash_B": 0.65,
+ "Kalai_A": 0.654,
+ "Kalai_B": 0.65,
+ "NashBid": "{'price': '4gm', 'CookingOil': '8ml', 'Sugar': '4gm'}",
+ "KalaiBid": "{'price': '4gm', 'CookingOil': '8ml', 'Sugar': '4gm'}",
+ "ReservationBid": {
+  "price": "5gm",
+  "CookingOil": "4ml",
+  "Sugar": "10gm"
+ },
+ "ReservationValueProfileA": 0.58,
+ "ReservationValueProfileB": 0.58,
+ "MinUtility": 0.23,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2012 (Genius template anac/y2012/Barter), profiles Barter-A-prof1.xml (A) and Barter-A-prof2.xml (B). Original reservation values 0.5 (A) / 0.5 (B): the reservation bid is the common bid closest to them (utilities 0.58 / 0.58). The discount factors 0.5 / 0.5 are not modelled (no discount in NegoLog)."
+}

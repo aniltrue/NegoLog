@@ -1,0 +1,41 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "howmuch": 0.4976,
+  "size": 0.2002,
+  "cone": 0.2492,
+  "taste": 0.053
+ },
+ "issues": {
+  "howmuch": {
+   "10": 1.0,
+   "15": 0.8,
+   "20": 0.6,
+   "25": 0.4,
+   "30": 0.2
+  },
+  "size": {
+   "one": 1.0,
+   "two": 0.75,
+   "three": 0.25,
+   "parfait": 0.5
+  },
+  "cone": {
+   "waffle": 0.3333,
+   "standard": 0.3333,
+   "sandwiched": 0.6667,
+   "cup": 1.0
+  },
+  "taste": {
+   "chocolate": 1.0,
+   "mint": 1.0,
+   "strawberry": 1.0,
+   "Vanilla": 1.0,
+   "mocha": 1.0,
+   "caramel": 1.0,
+   "green tea": 1.0,
+   "cookie and cream": 1.0,
+   "choco chips": 1.0
+  }
+ }
+}

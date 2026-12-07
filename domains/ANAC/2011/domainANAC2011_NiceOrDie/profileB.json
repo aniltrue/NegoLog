@@ -1,0 +1,13 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "NiceOrDie": 1.0
+ },
+ "issues": {
+  "NiceOrDie": {
+   "100_16": 0.16,
+   "16_100": 1.0,
+   "29_29": 0.299
+  }
+ }
+}

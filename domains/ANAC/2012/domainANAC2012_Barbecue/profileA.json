@@ -1,0 +1,44 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Meat": 0.3,
+  "Drinks": 0.25,
+  "Location": 0.25,
+  "Vegetables": 0.1,
+  "BBQ type": 0.1
+ },
+ "issues": {
+  "Meat": {
+   "Burgers and chicken": 0.6,
+   "Fish": 0.5,
+   "Luxury meats": 1.0,
+   "Biological": 0.7,
+   "Vegetarian": 0.1,
+   "None": 0.01
+  },
+  "Drinks": {
+   "Non-Alcoholic": 0.1,
+   "Beer plus": 0.7,
+   "Bio-beer": 0.1,
+   "Luxury alcoholic": 1.0
+  },
+  "Location": {
+   "Balcony": 0.3,
+   "Woods": 0.5,
+   "Park": 0.7,
+   "Beach": 1.0
+  },
+  "Vegetables": {
+   "None": 0.8,
+   "Cheap veggies": 1.0,
+   "Good veggies": 0.4,
+   "Prepared veggies": 0.6,
+   "Superveggies": 0.7
+  },
+  "BBQ type": {
+   "Disposable": 0.9,
+   "Normal": 1.0,
+   "Gas": 0.8
+  }
+ }
+}

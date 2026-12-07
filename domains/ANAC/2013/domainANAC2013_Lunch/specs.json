@@ -1,0 +1,33 @@
+{
+ "Name": "DomainANAC2013_Lunch",
+ "NumberOfBids": 3840,
+ "NumberOfIssues": 6,
+ "IssueValues": [
+  4,
+  4,
+  4,
+  4,
+  5,
+  3
+ ],
+ "Opposition": 0.4203,
+ "BalanceScore": 0.019,
+ "ConflictLevel": 0.5756,
+ "BalanceValue_A": 0.7194,
+ "BalanceValue_B": 0.6871,
+ "BalanceSimilarity": 0.108,
+ "Product Score": 0.5239,
+ "KalaiSocialWelfare": 1.4065,
+ "Nash_A": 0.8275,
+ "Nash_B": 0.6331,
+ "Kalai_A": 0.7194,
+ "Kalai_B": 0.6871,
+ "NashBid": "{'salad': 'green', 'soup': 'onion', 'carbohydrate': 'bread(roll)', 'main': 'chicken', 'drink': 'coke', 'dessert': 'sherbet'}",
+ "KalaiBid": "{'salad': 'green', 'soup': 'corn(hot)', 'carbohydrate': 'bread(roll)', 'main': 'pork', 'drink': 'coke', 'dessert': 'sherbet'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.1616,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2013 (Genius template anac/y2013/Lunch), profiles Lunch_util1.xml (A) and Lunch_util2.xml (B). Original reservation values 0.8 (A) / 0.8 (B): not modelled, since no common bid is close to them (the closest has utilities 0.70 / 0.74); no reservation bid. The discount factors 0.5 / 0.5 are not modelled (no discount in NegoLog)."
+}

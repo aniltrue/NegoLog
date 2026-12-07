@@ -1,0 +1,34 @@
+{
+ "Name": "DomainS_OppMed_BalZero_1_RvA",
+ "NumberOfBids": 216,
+ "NumberOfIssues": 3,
+ "IssueValues": [
+  6,
+  6,
+  6
+ ],
+ "Opposition": 0.3899,
+ "BalanceScore": 0.0009,
+ "ConflictLevel": 0.5125,
+ "BalanceValue_A": 0.7401,
+ "BalanceValue_B": 0.7093,
+ "BalanceSimilarity": 0.1067,
+ "Product Score": 0.5453,
+ "KalaiSocialWelfare": 1.4494,
+ "Nash_A": 0.8468,
+ "Nash_B": 0.6439,
+ "Kalai_A": 0.7401,
+ "Kalai_B": 0.7093,
+ "NashBid": "{'IssueA': 'ValueF', 'IssueB': 'ValueF', 'IssueC': 'ValueA'}",
+ "KalaiBid": "{'IssueA': 'ValueF', 'IssueB': 'ValueF', 'IssueC': 'ValueD'}",
+ "ReservationBid": {
+  "IssueA": "ValueA",
+  "IssueB": "ValueD",
+  "IssueC": "ValueC"
+ },
+ "ReservationValueProfileA": 0.5191,
+ "ReservationValueProfileB": 0.208,
+ "MinUtility": 0.0954,
+ "MaxUtility": 0.8697,
+ "Description": "Noise (variance 0.1); small size (100-1500 bids); medium opposition (0.2-0.4); zero balance (abs. balance score <= 0.001); reservation favours A (target A 0.50, B 0.20), same profiles as S_OppMed_BalZero_1; sample 1, seed 52000."
+}

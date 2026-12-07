@@ -1,0 +1,35 @@
+{
+ "reservationBid": null,
+ "issueWeights": {
+  "Brand": 0.104,
+  "Car Type": 0.501,
+  "Colour": 0.095,
+  "Additional Features": 0.3
+ },
+ "issues": {
+  "Brand": {
+   "Ford": 0.6,
+   "BMW": 1.0,
+   "Toyota": 0.4,
+   "Kia": 0.4
+  },
+  "Car Type": {
+   "SUV": 1.0,
+   "Station Wagon": 0.75,
+   "Sedan": 0.5,
+   "Convertible": 0.25
+  },
+  "Colour": {
+   "Blue": 1.0,
+   "Green": 0.5,
+   "Red": 0.0,
+   "Black": 1.0,
+   "Gray": 0.25
+  },
+  "Additional Features": {
+   "Basic": 0.0,
+   "Sports": 0.5,
+   "Luxury": 1.0
+  }
+ }
+}

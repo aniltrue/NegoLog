@@ -1,0 +1,30 @@
+{
+ "Name": "DomainANAC2016_PEnergy",
+ "NumberOfBids": 612,
+ "NumberOfIssues": 3,
+ "IssueValues": [
+  9,
+  17,
+  4
+ ],
+ "Opposition": 0.3151,
+ "BalanceScore": 0.1192,
+ "ConflictLevel": 0.8647,
+ "BalanceValue_A": 0.8524,
+ "BalanceValue_B": 0.6668,
+ "BalanceSimilarity": 0.0947,
+ "Product Score": 0.6071,
+ "KalaiSocialWelfare": 1.5552,
+ "Nash_A": 0.7973,
+ "Nash_B": 0.7615,
+ "Kalai_A": 0.791,
+ "Kalai_B": 0.7642,
+ "NashBid": "{'Price': '70', 'Size': '150kW', 'Transfer': 'method1'}",
+ "KalaiBid": "{'Price': '70', 'Size': '300kW', 'Transfer': 'method1'}",
+ "ReservationBid": null,
+ "ReservationValueProfileA": 0.0,
+ "ReservationValueProfileB": 0.0,
+ "MinUtility": 0.1718,
+ "MaxUtility": 1.0,
+ "Description": "Source: ANAC 2016 (Genius template ANAC2016/parsAgent2); a multilateral (3-party) domain, NegoLog uses the first two profiles, profiles PEnergy_util1.xml (A) and PEnergy_util2.xml (B). No reservation value in the original; no reservation bid."
+}

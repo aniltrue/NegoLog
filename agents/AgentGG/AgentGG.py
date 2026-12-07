@@ -1,15 +1,18 @@
 import random
 from typing import List, Optional
+import numpy as np
 import nenv
 from agents.AgentGG.ImpMap import ImpMap
+from nenv.utils import reservation_floor
 
 
 class AgentGG(nenv.AbstractAgent):
     """
         **AgentGG by Shaobo Xu**:
-            AgentGG applies Frequentist opponent model to estimate both self and opponent preferences. So, it considers
-            the importance of a bid instead of utility value. Besides, it randomly selects bid based on both estimated
-            self and opponent preferences. It also applies Time-Based approach for the bidding strategy. [Aydogan2020]_
+            AgentGG applies a frequentist opponent model to estimate both self and opponent preferences. So, it
+            considers the importance of a bid instead of its utility. Besides, it randomly selects a bid based on both
+            estimated self and opponent preferences. It also applies a time-based approach for the bidding strategy.
+            [Aydogan2020]_
 
         ANAC 2019 individual utility category winner.
 
@@ -37,6 +40,7 @@ class AgentGG(nenv.AbstractAgent):
     estimatedNashPoint: float               #: Estimated nash point
     lastReceivedBid: nenv.Bid               #: Last received bid
     initialTimePass: bool                   #: If the first bid is received, or not
+    bidImportances: np.ndarray              #: Estimated self importance of each bid (in the order of the bids)
 
     def initiate(self, opponent_name: Optional[str]):
         # Default values
@@ -48,8 +52,6 @@ class AgentGG(nenv.AbstractAgent):
         self.maxOppoBidImpForMe = 0.
         self.estimatedNashPoint = 0.
 
-        self.reservationImportanceRatio = self.preference.reservation_value
-
         # Initiate opponent models
 
         self.impMap = ImpMap(self.preference)
@@ -57,11 +59,17 @@ class AgentGG(nenv.AbstractAgent):
 
         self.impMap.self_update(self.preference.bids)
 
+        # Self importance map does not change during the negotiation, so the importance of bids are calculated once
+        self.bidImportances = np.array([self.impMap.getImportance(bid) for bid in self.preference.bids])
+
         # Find Max, Min and Median bids for me
 
         self.getMaxAndMinBid()
         self.getMedianBid()
 
+        self.reservationImportanceRatio = self.getReservationRatio()
+
+    @reservation_floor
     def act(self, t: float) -> nenv.Action:
         # If it is in first round, offer the highest bid.
         if not self.can_accept():
@@ -108,9 +116,10 @@ class AgentGG(nenv.AbstractAgent):
     def getMaxOppoBidImpForMe(self, time: float, timeLast: float):
         """
             This method finds the highest received importance.
-        :param time: Current negotiation time
-        :param timeLast: Last negotiation time
-        :return: Nothing
+
+            :param time: Current negotiation time
+            :param timeLast: Last negotiation time
+            :return: Nothing
         """
         thisBidImp = self.impMap.getImportance(self.receivedBid)    # Normalized importance
 
@@ -133,8 +142,9 @@ class AgentGG(nenv.AbstractAgent):
     def getThreshold(self, time: float):
         """
             This method decides the corresponding thresholds based on the current negotiation time.
-        :param time: Current negotiation time
-        :return: Nothing
+
+            :param time: Current negotiation time
+            :return: Nothing
         """
         if time < 0.01:
             self.offerLowerRatio = 0.9999
@@ -171,7 +181,8 @@ class AgentGG(nenv.AbstractAgent):
     def getReservationRatio(self) -> float:
         """
             This method calculates the normalized reservation value
-        :return: Normalized reservation value
+
+            :return: Normalized reservation value
         """
         medianBidRatio = (self.MEDIAN_IMPORTANCE - self.MIN_IMPORTANCE) / (self.MAX_IMPORTANCE - self.MIN_IMPORTANCE)
 
@@ -180,7 +191,8 @@ class AgentGG(nenv.AbstractAgent):
     def getMaxAndMinBid(self):
         """
             This method finds the highest and lowest normalized importance for self
-        :return: Nothing
+
+            :return: Nothing
         """
         lValues1 = {}   # Highest bid content
         lValues2 = {}   # Lowest bid content
@@ -200,39 +212,25 @@ class AgentGG(nenv.AbstractAgent):
     def getMedianBid(self):
         """
             This method finds the median normalized importance for self
-        :return: Nothing
+
+            :return: Nothing
         """
-        median = (len(self.preference.bids) - 1) // 2
-        median2 = -1
+        bids = self.preference.bids
+        median = len(bids) // 2
 
-        if len(self.preference.bids) % 2 == 0:
-            median2 = median + 1
-
-        current = 0
-
-        for bid in self.preference.bids:
-            current += 1
-
-            if current == median:
-                self.MEDIAN_IMPORTANCE = self.impMap.getImportance(bid)
-
-                if median2 == -1:
-                    break
-
-            if current == median2:
-                self.MEDIAN_IMPORTANCE = self.impMap.getImportance(bid)
-                break
-
-        if median2 != -1:
-            self.MEDIAN_IMPORTANCE /= 2
+        if len(bids) % 2 == 1:
+            self.MEDIAN_IMPORTANCE = self.impMap.getImportance(bids[median])
+        else:     # Average of two medians
+            self.MEDIAN_IMPORTANCE = (self.impMap.getImportance(bids[median - 1]) + self.impMap.getImportance(bids[median])) / 2.
 
     def getNeededRandomBid(self, lowerRatio: float, upperRatio: float) -> nenv.Bid:
         """
             This method randomly selects a bid in a range to offer. This operation is also take the estimated
             preferences of the opponent in account.
-        :param lowerRatio: Lower ratio for the range
-        :param upperRatio: Upper ratio for the range
-        :return: Randomly selected bid
+
+            :param lowerRatio: Lower ratio for the range
+            :param upperRatio: Upper ratio for the range
+            :return: Randomly selected bid
         """
 
         # Range
@@ -280,27 +278,32 @@ class AgentGG(nenv.AbstractAgent):
     def get_random_bid(self, lower_threshold: float) -> nenv.Bid:
         """
             This method randomly selects a bid which has higher estimated importance than the given lower threshold.
-        :param lower_threshold: Lower threshold
-        :return: Random selected bid
+
+            :param lower_threshold: Lower threshold
+            :return: Random selected bid
         """
-        bids = [bid for bid in self.preference.bids if self.impMap.getImportance(bid) >= lower_threshold]
+        bids = [self.preference.bids[i] for i in np.flatnonzero(self.bidImportances >= lower_threshold)]
 
         # If no bid >= lower_threshold
         if len(bids) == 0:
             return self.preference.get_random_bid(self.offerLowerRatio)
 
-        rnd = random.Random()
+        # NOTE: Own Random object as in the original implementation, which also fixed its seed. It is not seeded by the
+        # tournament seed; thus, the sessions of this agent are not exactly reproducible.
+        rnd = random.Random(random.getrandbits(64))
 
         return rnd.choice(bids)
 
     def get_bids(self, upper_threshold: float, lower_threshold: float) -> List[nenv.Bid]:
         """
             This method selects the bids in given importance range.
-        :param upper_threshold: Upper threshold
-        :param lower_threshold: Lower threshold
-        :return: List of bids
+
+            :param upper_threshold: Upper threshold
+            :param lower_threshold: Lower threshold
+            :return: List of bids
         """
 
-        bids = [bid for bid in self.preference.bids if upper_threshold >= self.impMap.getImportance(bid) >= lower_threshold]
+        mask = (self.bidImportances >= lower_threshold) & (self.bidImportances <= upper_threshold)
+        bids = [self.preference.bids[i] for i in np.flatnonzero(mask)]
 
         return bids

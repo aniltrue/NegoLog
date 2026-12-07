@@ -1,0 +1,3204 @@
+{
+ "nodes": [
+  {
+   "id": "kind_agents",
+   "label": "Agent",
+   "norm_label": "agent",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: component kinds",
+   "kind": "component kinds",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "paper_aydogan2023",
+   "label": "[Aydogan2023] Aydoğan, R., Baarslag, T., Fujita, K., Hoos, H.H., Jonker, C.M., Mohammad, Y., Renting, B.M. (2023). The 13th International Automated Negotiating Agent Competit",
+   "norm_label": "[aydogan2023] aydoğan, r., baarslag, t., fujita, k., hoos, h.h., jonker, c.m., mohammad, y., renting, b.m. (2023). the 13th international automated negotiating agent competit",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Aydoğan, R., Baarslag, T., Fujita, K., Hoos, H.H., Jonker, C.M., Mohammad, Y., Renting, B.M. (2023). The 13th International Automated Negotiating Agent Competition Challenges and Results. In: Recent Advances in Agent-Based Negotiation: Applications and Competition Challenges. IJCAI 2022. Studies in Computational Intelligence, vol 1092. Springer, Singapore. <https://doi.org/10.1007/978-981-99-0561-4_5>"
+  },
+  {
+   "id": "paper_fujita2017",
+   "label": "[Fujita2017] Fujita, K., Aydoğan, R., Baarslag, T., Hindriks, K., Ito, T., Jonker, C. (2017). The Sixth Automated Negotiating Agents Competition (ANAC 2015). In: Fujita, K.,",
+   "norm_label": "[fujita2017] fujita, k., aydoğan, r., baarslag, t., hindriks, k., ito, t., jonker, c. (2017). the sixth automated negotiating agents competition (anac 2015). in: fujita, k.,",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Fujita, K., Aydoğan, R., Baarslag, T., Hindriks, K., Ito, T., Jonker, C. (2017). The Sixth Automated Negotiating Agents Competition (ANAC 2015). In: Fujita, K., et al. Modern Approaches to Agent-based Complex Automated Negotiation. Studies in Computational Intelligence, vol 674. Springer, Cham. https://doi.org/10.1007/978-3-319-51563-2_9"
+  },
+  {
+   "id": "paper_aydogan2020",
+   "label": "[Aydogan2020] Aydoğan, R. et al. (2020). Challenges and Main Results of the Automated Negotiating Agents Competition (ANAC) 2019. In: Bassiliades, N., Chalkiadakis, G., de Jo",
+   "norm_label": "[aydogan2020] aydoğan, r. et al. (2020). challenges and main results of the automated negotiating agents competition (anac) 2019. in: bassiliades, n., chalkiadakis, g., de jo",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Aydoğan, R. et al. (2020). Challenges and Main Results of the Automated Negotiating Agents Competition (ANAC) 2019. In: Bassiliades, N., Chalkiadakis, G., de Jonge, D. (eds) Multi-Agent Systems and Agreement Technologies. EUMAS AT 2020 2020. Lecture Notes in Computer Science(), vol 12520. Springer, Cham. <https://doi.org/10.1007/978-3-030-66412-1_23>"
+  },
+  {
+   "id": "paper_kawaguchi2012",
+   "label": "[Kawaguchi2012] Kawaguchi, S., Fujita, K., Ito, T. (2012). AgentK: Compromising Strategy Based on Estimated Maximum Utility for Automated Negotiating Agents. In: Ito, T., Zhang",
+   "norm_label": "[kawaguchi2012] kawaguchi, s., fujita, k., ito, t. (2012). agentk: compromising strategy based on estimated maximum utility for automated negotiating agents. in: ito, t., zhang",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Kawaguchi, S., Fujita, K., Ito, T. (2012). AgentK: Compromising Strategy Based on Estimated Maximum Utility for Automated Negotiating Agents. In: Ito, T., Zhang, M., Robu, V., Fatima, S., Matsuo, T. (eds) New Trends in Agent-Based Complex Automated Negotiations. Studies in Computational Intelligence, vol 383. Springer, Berlin, Heidelberg. <https://doi.org/10.1007/978-3-642-24696-8_8>"
+  },
+  {
+   "id": "paper_aydogan2021",
+   "label": "[Aydogan2021] Reyhan Aydoğan, Katsuhide Fujita, Tim Baarslag, Catholijn M. Jonker, and Takayuki Ito. ANAC 2017: Repeated multilateral negotiation league. In Advances in Auto-",
+   "norm_label": "[aydogan2021] reyhan aydoğan, katsuhide fujita, tim baarslag, catholijn m. jonker, and takayuki ito. anac 2017: repeated multilateral negotiation league. in advances in auto-",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Reyhan Aydoğan, Katsuhide Fujita, Tim Baarslag, Catholijn M. Jonker, and Takayuki Ito. ANAC 2017: Repeated multilateral negotiation league. In Advances in Auto- mated Negotiations, pages 101–115, Singapore, 2021. Springer Singapore."
+  },
+  {
+   "id": "paper_williams2014",
+   "label": "[Williams2014] Williams, C.R., Robu, V., Gerding, E.H., Jennings, N.R. (2014). An Overview of the Results and Insights from the Third Automated Negotiating Agents Competition ",
+   "norm_label": "[williams2014] williams, c.r., robu, v., gerding, e.h., jennings, n.r. (2014). an overview of the results and insights from the third automated negotiating agents competition ",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Williams, C.R., Robu, V., Gerding, E.H., Jennings, N.R. (2014). An Overview of the Results and Insights from the Third Automated Negotiating Agents Competition (ANAC2012). In: Marsa-Maestre, I., Lopez-Carmona, M., Ito, T., Zhang, M., Bai, Q., Fujita, K. (eds) Novel Insights in Agent-based Complex Automated Negotiation. Studies in Computational Intelligence, vol 535. Springer, Tokyo. <https://doi.org/10.1007/978-4-431-54758-7_9>"
+  },
+  {
+   "id": "paper_yildirim2023",
+   "label": "[Yildirim2023] Yıldırım, A.B., Sunman, N., Aydoğan, R. (2023). AhBuNe Agent: Winner of the Eleventh International Automated Negotiating Agent Competition (ANAC 2020). In: Hadf",
+   "norm_label": "[yildirim2023] yıldırım, a.b., sunman, n., aydoğan, r. (2023). ahbune agent: winner of the eleventh international automated negotiating agent competition (anac 2020). in: hadf",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Yıldırım, A.B., Sunman, N., Aydoğan, R. (2023). AhBuNe Agent: Winner of the Eleventh International Automated Negotiating Agent Competition (ANAC 2020). In: Hadfi, R., Aydoğan, R., Ito, T., Arisaka, R. (eds) Recent Advances in Agent-Based Negotiation: Applications and Competition Challenges. IJCAI 2022. Studies in Computational Intelligence, vol 1092. Springer, Singapore. <https://doi.org/10.1007/978-981-99-0561-4_6>"
+  },
+  {
+   "id": "paper_dejonge2022",
+   "label": "[deJonge2022] Dave de Jonge. An analysis of the linear bilateral ANAC domains using the MiCRO benchmark strategy. In Luc De Raedt, editor, Proceedings of the Thirty-First Int",
+   "norm_label": "[dejonge2022] dave de jonge. an analysis of the linear bilateral anac domains using the micro benchmark strategy. in luc de raedt, editor, proceedings of the thirty-first int",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Dave de Jonge. An analysis of the linear bilateral ANAC domains using the MiCRO benchmark strategy. In Luc De Raedt, editor, Proceedings of the Thirty-First International Joint Conference on Artificial Intelligence, IJCAI 2022, Vienna, Austria, 23-29 July 2022, pages 223–229. ijcai.org, 2022."
+  },
+  {
+   "id": "paper_anac2023",
+   "label": "[ANAC2023] ANAC 2023 Automated Negotiation League (ANL) results. <https://web.tuat.ac.jp/~katfuji/ANAC2023/>",
+   "norm_label": "[anac2023] anac 2023 automated negotiation league (anl) results. <https://web.tuat.ac.jp/~katfuji/anac2023/>",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "ANAC 2023 Automated Negotiation League (ANL) results. <https://web.tuat.ac.jp/~katfuji/ANAC2023/>"
+  },
+  {
+   "id": "paper_mori2017",
+   "label": "[Mori2017] Mori, A., Ito, T. (2017). Atlas3: A Negotiating Agent Based on Expecting Lower Limit of Concession Function. In: Fujita, K., et al. Modern Approaches to Agent-b",
+   "norm_label": "[mori2017] mori, a., ito, t. (2017). atlas3: a negotiating agent based on expecting lower limit of concession function. in: fujita, k., et al. modern approaches to agent-b",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Mori, A., Ito, T. (2017). Atlas3: A Negotiating Agent Based on Expecting Lower Limit of Concession Function. In: Fujita, K., et al. Modern Approaches to Agent-based Complex Automated Negotiation. Studies in Computational Intelligence, vol 674. Springer, Cham. <https://doi.org/10.1007/978-3-319-51563-2_11>"
+  },
+  {
+   "id": "paper_mori2015",
+   "label": "[Mori2015] Mori, A., & Ito, T. (2015). A compromising strategy based on expected utility of evolutionary stable strategy in bilateral closed bargaining problem. Proceeding",
+   "norm_label": "[mori2015] mori, a., & ito, t. (2015). a compromising strategy based on expected utility of evolutionary stable strategy in bilateral closed bargaining problem. proceeding",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Mori, A., & Ito, T. (2015). A compromising strategy based on expected utility of evolutionary stable strategy in bilateral closed bargaining problem. Proceedings of agent-based complex automated negotiations, 58-65."
+  },
+  {
+   "id": "paper_faratin1998",
+   "label": "[Faratin1998] Peyman Faratin, Carles Sierra, and Nick R. Jennings. 1998. Negotiation decision functions for autonomous agents. Robotics and Autonomous Systems 24, 3 (1998), 1",
+   "norm_label": "[faratin1998] peyman faratin, carles sierra, and nick r. jennings. 1998. negotiation decision functions for autonomous agents. robotics and autonomous systems 24, 3 (1998), 1",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Peyman Faratin, Carles Sierra, and Nick R. Jennings. 1998. Negotiation decision functions for autonomous agents. Robotics and Autonomous Systems 24, 3 (1998), 159–182."
+  },
+  {
+   "id": "paper_vahidov2017",
+   "label": "[Vahidov2017] Rustam M. Vahidov, Gregory E. Kersten, and Bo Yu. 2017. Human-Agent Ne-gotiations: The Impact Agents’ Concession Schedule and Task Complexity onAgreements. In 5",
+   "norm_label": "[vahidov2017] rustam m. vahidov, gregory e. kersten, and bo yu. 2017. human-agent ne-gotiations: the impact agents’ concession schedule and task complexity onagreements. in 5",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Rustam M. Vahidov, Gregory E. Kersten, and Bo Yu. 2017. Human-Agent Ne-gotiations: The Impact Agents’ Concession Schedule and Task Complexity onAgreements. In 50th Hawaii International Conference on System Sciences, HICSS2017, Tung Bui (Ed.). ScholarSpace / AIS Electronic Library (AISeL), Hawaii, 1–9"
+  },
+  {
+   "id": "paper_keskin2023",
+   "label": "[Keskin2023] Mehmet Onur Keskin, Berk Buzcu, and Reyhan Aydoğan. Conflict-based negotiation strategy for human-agent negotiation. Applied Intelligence, 53(24):29741–29757, d",
+   "norm_label": "[keskin2023] mehmet onur keskin, berk buzcu, and reyhan aydoğan. conflict-based negotiation strategy for human-agent negotiation. applied intelligence, 53(24):29741–29757, d",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Mehmet Onur Keskin, Berk Buzcu, and Reyhan Aydoğan. Conflict-based negotiation strategy for human-agent negotiation. Applied Intelligence, 53(24):29741–29757, dec 2023. <https://doi.org/10.1007/s10489-023-05001-9>"
+  },
+  {
+   "id": "paper_keskin2021",
+   "label": "[Keskin2021] Mehmet Onur Keskin, Umut Çakan, and Reyhan Aydoğan. 2021. Solver Agent: Towards Emotional and Opponent-Aware Agent for Human-Robot Negotiation. In Proceedings o",
+   "norm_label": "[keskin2021] mehmet onur keskin, umut çakan, and reyhan aydoğan. 2021. solver agent: towards emotional and opponent-aware agent for human-robot negotiation. in proceedings o",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Mehmet Onur Keskin, Umut Çakan, and Reyhan Aydoğan. 2021. Solver Agent: Towards Emotional and Opponent-Aware Agent for Human-Robot Negotiation. In Proceedings of the 20th International Conference on Autonomous Agents and MultiAgent Systems (AAMAS '21). International Foundation for Autonomous Agents and Multiagent Systems, Richland, SC, 1557–1559."
+  },
+  {
+   "id": "paper_hao2014",
+   "label": "[Hao2014] Hao, J., Leung, Hf. (2014). CUHKAgent: An Adaptive Negotiation Strategy for Bilateral Negotiations over Multiple Items. In: Marsa-Maestre, I., Lopez-Carmona, M.",
+   "norm_label": "[hao2014] hao, j., leung, hf. (2014). cuhkagent: an adaptive negotiation strategy for bilateral negotiations over multiple items. in: marsa-maestre, i., lopez-carmona, m.",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Hao, J., Leung, Hf. (2014). CUHKAgent: An Adaptive Negotiation Strategy for Bilateral Negotiations over Multiple Items. In: Marsa-Maestre, I., Lopez-Carmona, M., Ito, T., Zhang, M., Bai, Q., Fujita, K. (eds) Novel Insights in Agent-based Complex Automated Negotiation. Studies in Computational Intelligence, vol 535. Springer, Tokyo. <https://doi.org/10.1007/978-4-431-54758-7_11>"
+  },
+  {
+   "id": "paper_gunes2017",
+   "label": "[Gunes2017] Güneş, T.D., Arditi, E., Aydoğan, R. (2017). Collective Voice of Experts in Multilateral Negotiation. In: An, B., Bazzan, A., Leite, J., Villata, S., van der To",
+   "norm_label": "[gunes2017] güneş, t.d., arditi, e., aydoğan, r. (2017). collective voice of experts in multilateral negotiation. in: an, b., bazzan, a., leite, j., villata, s., van der to",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Güneş, T.D., Arditi, E., Aydoğan, R. (2017). Collective Voice of Experts in Multilateral Negotiation. In: An, B., Bazzan, A., Leite, J., Villata, S., van der Torre, L. (eds) PRIMA 2017: Principles and Practice of Multi-Agent Systems. PRIMA 2017. Lecture Notes in Computer Science(), vol 10621. Springer, Cham. <https://doi.org/10.1007/978-3-319-69131-2_27>"
+  },
+  {
+   "id": "paper_shymanski2025",
+   "label": "[Shymanski2025] Joe Shymanski. ChargingBoul: A Competitive Negotiating Agent with Novel Opponent Modeling. arXiv preprint arXiv:2512.06595, 2025. <https://arxiv.org/abs/2512.06",
+   "norm_label": "[shymanski2025] joe shymanski. chargingboul: a competitive negotiating agent with novel opponent modeling. arxiv preprint arxiv:2512.06595, 2025. <https://arxiv.org/abs/2512.06",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Joe Shymanski. ChargingBoul: A Competitive Negotiating Agent with Novel Opponent Modeling. arXiv preprint arXiv:2512.06595, 2025. <https://arxiv.org/abs/2512.06595>"
+  },
+  {
+   "id": "paper_renting2023",
+   "label": "[Renting2023] Bram M. Renting. ExploitAgent, ANAC 2023 Automated Negotiation League. <https://web.tuat.ac.jp/~katfuji/ANAC2023/>",
+   "norm_label": "[renting2023] bram m. renting. exploitagent, anac 2023 automated negotiation league. <https://web.tuat.ac.jp/~katfuji/anac2023/>",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Bram M. Renting. ExploitAgent, ANAC 2023 Automated Negotiation League. <https://web.tuat.ac.jp/~katfuji/ANAC2023/>"
+  },
+  {
+   "id": "paper_benadar2013",
+   "label": "[BenAdar2013] Ben Adar, M., Sofy, N., Elimelech, A. (2013). Gahboninho: Strategy for Balancing Pressure and Compromise in Automated Negotiation. In: Ito, T., Zhang, M., Robu,",
+   "norm_label": "[benadar2013] ben adar, m., sofy, n., elimelech, a. (2013). gahboninho: strategy for balancing pressure and compromise in automated negotiation. in: ito, t., zhang, m., robu,",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Ben Adar, M., Sofy, N., Elimelech, A. (2013). Gahboninho: Strategy for Balancing Pressure and Compromise in Automated Negotiation. In: Ito, T., Zhang, M., Robu, V., Matsuo, T. (eds) Complex Automated Negotiations: Theories, Models, and Software Competitions. Studies in Computational Intelligence, vol 435. Springer, Berlin, Heidelberg. <https://doi.org/10.1007/978-3-642-30737-9_13>"
+  },
+  {
+   "id": "paper_krimpen2013",
+   "label": "[Krimpen2013] van Krimpen, T., Looije, D., Hajizadeh, S. (2013). HardHeaded. In: Ito, T., Zhang, M., Robu, V., Matsuo, T. (eds) Complex Automated Negotiations: Theories, Mode",
+   "norm_label": "[krimpen2013] van krimpen, t., looije, d., hajizadeh, s. (2013). hardheaded. in: ito, t., zhang, m., robu, v., matsuo, t. (eds) complex automated negotiations: theories, mode",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "van Krimpen, T., Looije, D., Hajizadeh, S. (2013). HardHeaded. In: Ito, T., Zhang, M., Robu, V., Matsuo, T. (eds) Complex Automated Negotiations: Theories, Models, and Software Competitions. Studies in Computational Intelligence, vol 435. Springer, Berlin, Heidelberg. <https://doi.org/10.1007/978-3-642-30737-9_17>"
+  },
+  {
+   "id": "paper_dogru2025",
+   "label": "[Dogru2025] Anıl Doğru, Mehmet Onur Keskin, and Reyhan Aydoğan. 2025. Taking into Account Opponent's Arguments in Human-Agent Negotiations. ACM Transactions on Interactive ",
+   "norm_label": "[dogru2025] anıl doğru, mehmet onur keskin, and reyhan aydoğan. 2025. taking into account opponent's arguments in human-agent negotiations. acm transactions on interactive ",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Anıl Doğru, Mehmet Onur Keskin, and Reyhan Aydoğan. 2025. Taking into Account Opponent's Arguments in Human-Agent Negotiations. ACM Transactions on Interactive Intelligent Systems 15, 1, 1–35. <https://doi.org/10.1145/3691643>"
+  },
+  {
+   "id": "paper_tunali2017",
+   "label": "[Tunali2017] Tunalı, O., Aydoğan, R., Sanchez-Anguix, V. (2017). Rethinking Frequency Opponent Modeling in Automated Negotiation. In: An, B., Bazzan, A., Leite, J., Villata,",
+   "norm_label": "[tunali2017] tunalı, o., aydoğan, r., sanchez-anguix, v. (2017). rethinking frequency opponent modeling in automated negotiation. in: an, b., bazzan, a., leite, j., villata,",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Tunalı, O., Aydoğan, R., Sanchez-Anguix, V. (2017). Rethinking Frequency Opponent Modeling in Automated Negotiation. In: An, B., Bazzan, A., Leite, J., Villata, S., van der Torre, L. (eds) PRIMA 2017: Principles and Practice of Multi-Agent Systems. PRIMA 2017. Lecture Notes in Computer Science(), vol 10621. Springer, Cham. <https://doi.org/10.1007/978-3-319-69131-2_16>"
+  },
+  {
+   "id": "paper_yesevi2022",
+   "label": "[Yesevi2022] Yesevi, G., Keskin, M.O., Doğru, A., Aydoğan, R. (2023). Time Series Predictive Models for Opponent Behavior Modeling in Bilateral Negotiations. In: Aydoğan, R.",
+   "norm_label": "[yesevi2022] yesevi, g., keskin, m.o., doğru, a., aydoğan, r. (2023). time series predictive models for opponent behavior modeling in bilateral negotiations. in: aydoğan, r.",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Yesevi, G., Keskin, M.O., Doğru, A., Aydoğan, R. (2023). Time Series Predictive Models for Opponent Behavior Modeling in Bilateral Negotiations. In: Aydoğan, R., Criado, N., Lang, J., Sanchez-Anguix, V., Serramia, M. (eds) PRIMA 2022: Principles and Practice of Multi-Agent Systems. PRIMA 2022. Lecture Notes in Computer Science(), vol 13753. Springer, Cham. <https://doi.org/10.1007/978-3-031-21203-1_23>"
+  },
+  {
+   "id": "paper_williams2012",
+   "label": "[Williams2012] Williams, C.R., Robu, V., Gerding, E.H., Jennings, N.R. (2012). IAMhaggler: A Negotiation Agent for Complex Environments. In: Ito, T., Zhang, M., Robu, V., Fati",
+   "norm_label": "[williams2012] williams, c.r., robu, v., gerding, e.h., jennings, n.r. (2012). iamhaggler: a negotiation agent for complex environments. in: ito, t., zhang, m., robu, v., fati",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Williams, C.R., Robu, V., Gerding, E.H., Jennings, N.R. (2012). IAMhaggler: A Negotiation Agent for Complex Environments. In: Ito, T., Zhang, M., Robu, V., Fatima, S., Matsuo, T. (eds) New Trends in Agent-Based Complex Automated Negotiations. Studies in Computational Intelligence, vol 383. Springer, Berlin, Heidelberg. <https://doi.org/10.1007/978-3-642-24696-8_10>"
+  },
+  {
+   "id": "paper_oshrat2009",
+   "label": "[Oshrat2009] Oshrat, Y., Lin, R., Kraus, S. (2009). Facing the Challenge of Human-Agent Negotiations via Effective General Opponent Modeling. In: Proceedings of the 8th Inte",
+   "norm_label": "[oshrat2009] oshrat, y., lin, r., kraus, s. (2009). facing the challenge of human-agent negotiations via effective general opponent modeling. in: proceedings of the 8th inte",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Oshrat, Y., Lin, R., Kraus, S. (2009). Facing the Challenge of Human-Agent Negotiations via Effective General Opponent Modeling. In: Proceedings of the 8th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2009), pp. 377–384. <https://www.ifaamas.org/Proceedings/aamas09/pdf/01_Full%20Papers/05b_18_99_FP_0405.pdf>"
+  },
+  {
+   "id": "paper_baarslag2015",
+   "label": "[Baarslag2015] Baarslag, T., Aydoğan, R., Hindriks, K. V., Fujita, K., Ito, T., & Jonker, C. M. (2015). The Automated Negotiating Agents Competition, 2010–2015. AI Magazine, 3",
+   "norm_label": "[baarslag2015] baarslag, t., aydoğan, r., hindriks, k. v., fujita, k., ito, t., & jonker, c. m. (2015). the automated negotiating agents competition, 2010–2015. ai magazine, 3",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Baarslag, T., Aydoğan, R., Hindriks, K. V., Fujita, K., Ito, T., & Jonker, C. M. (2015). The Automated Negotiating Agents Competition, 2010–2015. AI Magazine, 36(4), 115-118. <https://doi.org/10.1609/aimag.v36i4.2609>"
+  },
+  {
+   "id": "paper_ebrahimnezhad2022",
+   "label": "[Ebrahimnezhad2022] A. Ebrahimnezhad and F. Nassiri-Mofakham, LuckyAgent2022: A Stop-Learning Multi-Armed Bandit Automated Negotiating Agent. 2022 13th International Conference on ",
+   "norm_label": "[ebrahimnezhad2022] a. ebrahimnezhad and f. nassiri-mofakham, luckyagent2022: a stop-learning multi-armed bandit automated negotiating agent. 2022 13th international conference on ",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "A. Ebrahimnezhad and F. Nassiri-Mofakham, LuckyAgent2022: A Stop-Learning Multi-Armed Bandit Automated Negotiating Agent. 2022 13th International Conference on Information and Knowledge Technology (IKT), Karaj, Iran, Islamic Republic of, 2022, pp. 1-6, doi: 10.1109/IKT57960.2022.10039035."
+  },
+  {
+   "id": "paper_baarslag2013",
+   "label": "[Baarslag2013] Tim Baarslag, Koen Hindriks, and Catholijn Jonker. A tit for tat negotiation strategy for real-time bilateral negotiations. Studies in Computational Intelligenc",
+   "norm_label": "[baarslag2013] tim baarslag, koen hindriks, and catholijn jonker. a tit for tat negotiation strategy for real-time bilateral negotiations. studies in computational intelligenc",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Tim Baarslag, Koen Hindriks, and Catholijn Jonker. A tit for tat negotiation strategy for real-time bilateral negotiations. Studies in Computational Intelligence, 435:229–233, 2013."
+  },
+  {
+   "id": "paper_baarslag2012",
+   "label": "[Baarslag2012] Baarslag, T., Hindriks, K., Jonker, C., Kraus, S., Lin, R. (2012). The First Automated Negotiating Agents Competition (ANAC 2010). In: Ito, T., Zhang, M., Robu,",
+   "norm_label": "[baarslag2012] baarslag, t., hindriks, k., jonker, c., kraus, s., lin, r. (2012). the first automated negotiating agents competition (anac 2010). in: ito, t., zhang, m., robu,",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Baarslag, T., Hindriks, K., Jonker, C., Kraus, S., Lin, R. (2012). The First Automated Negotiating Agents Competition (ANAC 2010). In: Ito, T., Zhang, M., Robu, V., Fatima, S., Matsuo, T. (eds) New Trends in Agent-Based Complex Automated Negotiations. Studies in Computational Intelligence, vol 383. Springer, Berlin, Heidelberg. <https://doi.org/10.1007/978-3-642-24696-8_7>"
+  },
+  {
+   "id": "paper_khosravimehr2017",
+   "label": "[Khosravimehr2017] Khosravimehr, Z., Nassiri-Mofakham, F. (2017). Pars Agent: Hybrid Time-Dependent, Random and Frequency-Based Bidding and Acceptance Strategies in Multilateral N",
+   "norm_label": "[khosravimehr2017] khosravimehr, z., nassiri-mofakham, f. (2017). pars agent: hybrid time-dependent, random and frequency-based bidding and acceptance strategies in multilateral n",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Khosravimehr, Z., Nassiri-Mofakham, F. (2017). Pars Agent: Hybrid Time-Dependent, Random and Frequency-Based Bidding and Acceptance Strategies in Multilateral Negotiations. In: Fujita, K., et al. Modern Approaches to Agent-based Complex Automated Negotiation. Studies in Computational Intelligence, vol 674. Springer, Cham. <https://doi.org/10.1007/978-3-319-51563-2_12>"
+  },
+  {
+   "id": "paper_kakimoto2017",
+   "label": "[Kakimoto2017] Kakimoto, S., Fujita, K. (2017). RandomDance: Compromising Strategy Considering Interdependencies of Issues with Randomness. In: Fujita, K., et al. Modern Appro",
+   "norm_label": "[kakimoto2017] kakimoto, s., fujita, k. (2017). randomdance: compromising strategy considering interdependencies of issues with randomness. in: fujita, k., et al. modern appro",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Kakimoto, S., Fujita, K. (2017). RandomDance: Compromising Strategy Considering Interdependencies of Issues with Randomness. In: Fujita, K., et al. Modern Approaches to Agent-based Complex Automated Negotiation. Studies in Computational Intelligence, vol 674. Springer, Cham. <https://doi.org/10.1007/978-3-319-51563-2_13>"
+  },
+  {
+   "id": "paper_an2012",
+   "label": "[An2012] An, B., Lesser, V. (2012). Yushu: A Heuristic-Based Agent for Automated Negotiating Competition. In: Ito, T., Zhang, M., Robu, V., Fatima, S., Matsuo, T. (eds) ",
+   "norm_label": "[an2012] an, b., lesser, v. (2012). yushu: a heuristic-based agent for automated negotiating competition. in: ito, t., zhang, m., robu, v., fatima, s., matsuo, t. (eds) ",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "An, B., Lesser, V. (2012). Yushu: A Heuristic-Based Agent for Automated Negotiating Competition. In: Ito, T., Zhang, M., Robu, V., Fatima, S., Matsuo, T. (eds) New Trends in Agent-Based Complex Automated Negotiations. Studies in Computational Intelligence, vol 383. Springer, Berlin, Heidelberg. <https://doi.org/10.1007/978-3-642-24696-8_9>"
+  },
+  {
+   "id": "kind_models",
+   "label": "Opponent model",
+   "norm_label": "opponent model",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: component kinds",
+   "kind": "component kinds",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "paper_renting2022",
+   "label": "[Renting2022] Bram M. Renting. ANL 2022 template agent. <https://github.com/brenting/ANL-2022-example-agent>",
+   "norm_label": "[renting2022] bram m. renting. anl 2022 template agent. <https://github.com/brenting/anl-2022-example-agent>",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Bram M. Renting. ANL 2022 template agent. <https://github.com/brenting/ANL-2022-example-agent>"
+  },
+  {
+   "id": "paper_hindriks2008",
+   "label": "[Hindriks2008] Hindriks, Koen & Tykhonov, Dmytro. (2008). Opponent modelling in automated multi-issue negotiation using Bayesian learning. Proceedings of the 7th International",
+   "norm_label": "[hindriks2008] hindriks, koen & tykhonov, dmytro. (2008). opponent modelling in automated multi-issue negotiation using bayesian learning. proceedings of the 7th international",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Hindriks, Koen & Tykhonov, Dmytro. (2008). Opponent modelling in automated multi-issue negotiation using Bayesian learning. Proceedings of the 7th International Joint Conference on Autonomous Agents and Multiagent Systems. 1. 331-338."
+  },
+  {
+   "id": "paper_chang2024",
+   "label": "[Chang2024] Chang, S., Fujita, K. (2024). COMB: Scalable Concession-Driven Opponent Models Using Bayesian Learning for Preference Learning in Bilateral Multi-Issue Automate",
+   "norm_label": "[chang2024] chang, s., fujita, k. (2024). comb: scalable concession-driven opponent models using bayesian learning for preference learning in bilateral multi-issue automate",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Chang, S., Fujita, K. (2024). COMB: Scalable Concession-Driven Opponent Models Using Bayesian Learning for Preference Learning in Bilateral Multi-Issue Automated Negotiation. Group Decision and Negotiation 33, 1143–1190. <https://doi.org/10.1007/s10726-024-09889-7>"
+  },
+  {
+   "id": "paper_geniusweb",
+   "label": "[GeniusWeb] GeniusWeb: An open architecture for negotiation via the internet. <https://tracinsy.ewi.tudelft.nl/pubtrac/GeniusWeb>",
+   "norm_label": "[geniusweb] geniusweb: an open architecture for negotiation via the internet. <https://tracinsy.ewi.tudelft.nl/pubtrac/geniusweb>",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "GeniusWeb: An open architecture for negotiation via the internet. <https://tracinsy.ewi.tudelft.nl/pubtrac/GeniusWeb>"
+  },
+  {
+   "id": "paper_vangalenlast2012",
+   "label": "[vanGalenLast2012] van Galen Last, N. (2012). Agent Smith: Opponent Model Estimation in Bilateral Multi-issue Negotiation. In: Ito, T., Zhang, M., Robu, V., Fatima, S., Matsuo, T.",
+   "norm_label": "[vangalenlast2012] van galen last, n. (2012). agent smith: opponent model estimation in bilateral multi-issue negotiation. in: ito, t., zhang, m., robu, v., fatima, s., matsuo, t.",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "van Galen Last, N. (2012). Agent Smith: Opponent Model Estimation in Bilateral Multi-issue Negotiation. In: Ito, T., Zhang, M., Robu, V., Fatima, S., Matsuo, T. (eds) New Trends in Agent-Based Complex Automated Negotiations. Studies in Computational Intelligence, vol 383. Springer, Berlin, Heidelberg. <https://doi.org/10.1007/978-3-642-24696-8_12>"
+  },
+  {
+   "id": "paper_sanchezanguix2021",
+   "label": "[SanchezAnguix2021] Sanchez-Anguix, V., Tunalı, O., Aydoğan, R., Julian, V. (2021). Can Social Agents Efficiently Perform in Automated Negotiation?. Applied Sciences, 11(13), 6022.",
+   "norm_label": "[sanchezanguix2021] sanchez-anguix, v., tunalı, o., aydoğan, r., julian, v. (2021). can social agents efficiently perform in automated negotiation?. applied sciences, 11(13), 6022.",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Sanchez-Anguix, V., Tunalı, O., Aydoğan, R., Julian, V. (2021). Can Social Agents Efficiently Perform in Automated Negotiation?. Applied Sciences, 11(13), 6022. <https://doi.org/10.3390/app11136022>"
+  },
+  {
+   "id": "kind_loggers",
+   "label": "Logger",
+   "norm_label": "logger",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: component kinds",
+   "kind": "component kinds",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "paper_phipsonsmyth2010",
+   "label": "[PhipsonSmyth2010] Phipson, B., Smyth, G. K. (2010). Permutation p-values should never be zero: Calculating exact p-values when permutations are randomly drawn. Statistical Applic",
+   "norm_label": "[phipsonsmyth2010] phipson, b., smyth, g. k. (2010). permutation p-values should never be zero: calculating exact p-values when permutations are randomly drawn. statistical applic",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Phipson, B., Smyth, G. K. (2010). Permutation p-values should never be zero: Calculating exact p-values when permutations are randomly drawn. Statistical Applications in Genetics and Molecular Biology, 9(1), Article 39. <https://doi.org/10.2202/1544-6115.1585>"
+  },
+  {
+   "id": "paper_oweneckles2012",
+   "label": "[OwenEckles2012] Owen, A. B., Eckles, D. (2012). Bootstrapping data arrays of arbitrary order. The Annals of Applied Statistics, 6(3), 895-927. <https://doi.org/10.1214/12-AOAS5",
+   "norm_label": "[oweneckles2012] owen, a. b., eckles, d. (2012). bootstrapping data arrays of arbitrary order. the annals of applied statistics, 6(3), 895-927. <https://doi.org/10.1214/12-aoas5",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Owen, A. B., Eckles, D. (2012). Bootstrapping data arrays of arbitrary order. The Annals of Applied Statistics, 6(3), 895-927. <https://doi.org/10.1214/12-AOAS547>"
+  },
+  {
+   "id": "paper_owen2007",
+   "label": "[Owen2007] Owen, A. B. (2007). The pigeonhole bootstrap. The Annals of Applied Statistics, 1(2), 386-411. <https://doi.org/10.1214/07-AOAS122>",
+   "norm_label": "[owen2007] owen, a. b. (2007). the pigeonhole bootstrap. the annals of applied statistics, 1(2), 386-411. <https://doi.org/10.1214/07-aoas122>",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Owen, A. B. (2007). The pigeonhole bootstrap. The Annals of Applied Statistics, 1(2), 386-411. <https://doi.org/10.1214/07-AOAS122>"
+  },
+  {
+   "id": "paper_holm1979",
+   "label": "[Holm1979] Holm, S. (1979). A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics, 6(2), 65-70. <https://www.jstor.org/stable/4615733",
+   "norm_label": "[holm1979] holm, s. (1979). a simple sequentially rejective multiple test procedure. scandinavian journal of statistics, 6(2), 65-70. <https://www.jstor.org/stable/4615733",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Holm, S. (1979). A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics, 6(2), 65-70. <https://www.jstor.org/stable/4615733>"
+  },
+  {
+   "id": "kind_pairing",
+   "label": "Pairing scheme",
+   "norm_label": "pairing scheme",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: component kinds",
+   "kind": "component kinds",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "technique_time_dependent_concession_boulware_conceder",
+   "label": "Time-dependent concession (Boulware / Conceder)",
+   "norm_label": "time-dependent concession (boulware / conceder)",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: techniques",
+   "kind": "techniques",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "technique_hardliner_strategy",
+   "label": "Hardliner strategy",
+   "norm_label": "hardliner strategy",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: techniques",
+   "kind": "techniques",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "technique_tit_for_tat_behavior_based_concession",
+   "label": "Tit-for-tat / behavior-based concession",
+   "norm_label": "tit-for-tat / behavior-based concession",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: techniques",
+   "kind": "techniques",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "technique_estimating_the_opponent_s_concession",
+   "label": "Estimating the opponent's concession",
+   "norm_label": "estimating the opponent's concession",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: techniques",
+   "kind": "techniques",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "technique_time_series_prediction_of_the_opponent",
+   "label": "Time-series prediction of the opponent",
+   "norm_label": "time-series prediction of the opponent",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: techniques",
+   "kind": "techniques",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "technique_nash_kalai_seeking_bid_selection",
+   "label": "Nash / Kalai seeking bid selection",
+   "norm_label": "nash / kalai seeking bid selection",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: techniques",
+   "kind": "techniques",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "technique_iso_utility_trade_off_with_an_opponent_model",
+   "label": "Iso-utility trade-off with an opponent model",
+   "norm_label": "iso-utility trade-off with an opponent model",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: techniques",
+   "kind": "techniques",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "technique_stochastic_pattern_switching",
+   "label": "Stochastic / pattern switching",
+   "norm_label": "stochastic / pattern switching",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: techniques",
+   "kind": "techniques",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "technique_bid_search_simulated_annealing_genetic_algorithm",
+   "label": "Bid search (simulated annealing / genetic algorithm)",
+   "norm_label": "bid search (simulated annealing / genetic algorithm)",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: techniques",
+   "kind": "techniques",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "technique_meta_agent_portfolio_of_experts",
+   "label": "Meta-agent (portfolio of experts)",
+   "norm_label": "meta-agent (portfolio of experts)",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: techniques",
+   "kind": "techniques",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "technique_learning_across_sessions_repeated_negotiation",
+   "label": "Learning across sessions (repeated negotiation)",
+   "norm_label": "learning across sessions (repeated negotiation)",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: techniques",
+   "kind": "techniques",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "technique_knowledge_base_of_past_negotiations",
+   "label": "Knowledge base of past negotiations",
+   "norm_label": "knowledge base of past negotiations",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: techniques",
+   "kind": "techniques",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "technique_human_agent_negotiation",
+   "label": "Human-agent negotiation",
+   "norm_label": "human-agent negotiation",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: techniques",
+   "kind": "techniques",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "technique_self_preference_estimation",
+   "label": "Self-preference estimation",
+   "norm_label": "self-preference estimation",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: techniques",
+   "kind": "techniques",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "technique_ac_next_acceptance",
+   "label": "AC_next acceptance",
+   "norm_label": "ac_next acceptance",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: techniques",
+   "kind": "techniques",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "technique_constant_threshold_acceptance",
+   "label": "Constant-threshold acceptance",
+   "norm_label": "constant-threshold acceptance",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: techniques",
+   "kind": "techniques",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "technique_end_game_acceptance_of_the_best_received_offer",
+   "label": "End-game acceptance of the best received offer",
+   "norm_label": "end-game acceptance of the best received offer",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: techniques",
+   "kind": "techniques",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "technique_frequency_opponent_model",
+   "label": "Frequency opponent model",
+   "norm_label": "frequency opponent model",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: techniques",
+   "kind": "techniques",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "technique_bayesian_opponent_model",
+   "label": "Bayesian opponent model",
+   "norm_label": "bayesian opponent model",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: techniques",
+   "kind": "techniques",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "technique_preference_ordering_opponent_model",
+   "label": "Preference-ordering opponent model",
+   "norm_label": "preference-ordering opponent model",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: techniques",
+   "kind": "techniques",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "technique_statistical_significance_tests",
+   "label": "Statistical significance tests",
+   "norm_label": "statistical significance tests",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: techniques",
+   "kind": "techniques",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "technique_opponent_model_evaluation",
+   "label": "Opponent model evaluation",
+   "norm_label": "opponent model evaluation",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: techniques",
+   "kind": "techniques",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  },
+  {
+   "id": "technique_negotiation_dynamics_moves",
+   "label": "Negotiation dynamics (moves)",
+   "norm_label": "negotiation dynamics (moves)",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: techniques",
+   "kind": "techniques",
+   "source_file": "",
+   "source_location": "",
+   "text": ""
+  }
+ ],
+ "links": [
+  {
+   "source": "agents_agent007_agent007_agent007",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agent007_agent007_agent007",
+   "target": "paper_aydogan2023",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agentbuyog_agentbuyog_agentbuyog",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agentbuyog_agentbuyog_agentbuyog",
+   "target": "paper_fujita2017",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agentgg_agentgg_agentgg",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agentgg_agentgg_agentgg",
+   "target": "paper_aydogan2020",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agentk_agentk_agentk",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agentk_agentk_agentk",
+   "target": "paper_kawaguchi2012",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agentkn_agentkn_agentkn",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agentkn_agentkn_agentkn",
+   "target": "paper_aydogan2021",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agentlg_agentlg_agentlg",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agentlg_agentlg_agentlg",
+   "target": "paper_williams2014",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_ahbuneagent_ahbuneagent_ahbuneagent",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_ahbuneagent_ahbuneagent_ahbuneagent",
+   "target": "paper_yildirim2023",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_antheart_antheartagent_antheartagent",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_antheart_antheartagent_antheartagent",
+   "target": "paper_dejonge2022",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_antheart_antheartagent_antheartagent",
+   "target": "paper_anac2023",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_atlas3_atlas3agent_atlas3agent",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_atlas3_atlas3agent_atlas3agent",
+   "target": "paper_mori2017",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_atlas3_atlas3agent_atlas3agent",
+   "target": "paper_mori2015",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_boulware_boulware_boulwareagent",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_boulware_boulware_boulwareagent",
+   "target": "paper_faratin1998",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_boulware_boulware_boulwareagent",
+   "target": "paper_vahidov2017",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_cbom_cbomagent_cbomagent",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_cbom_cbomagent_cbomagent",
+   "target": "paper_keskin2023",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_cbom_cbomagent_cbomagent",
+   "target": "paper_keskin2021",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_cuhkagent_cuhkagent_cuhkagent",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_cuhkagent_cuhkagent_cuhkagent",
+   "target": "paper_hao2014",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_caduceus_caduceus_caduceus",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_caduceus_caduceus_caduceus",
+   "target": "paper_gunes2017",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_caduceus2015_caduceus_caduceus2015",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_caduceus2015_caduceus_caduceus2015",
+   "target": "paper_gunes2017",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_chargingboul_chargingboul_chargingboul",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_chargingboul_chargingboul_chargingboul",
+   "target": "paper_shymanski2025",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_conceder_conceder_concederagent",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_conceder_conceder_concederagent",
+   "target": "paper_faratin1998",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_conceder_conceder_concederagent",
+   "target": "paper_vahidov2017",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_dreamteam109_dreamteam109agent_dreamteam109agent",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_dreamteam109_dreamteam109agent_dreamteam109agent",
+   "target": "paper_aydogan2023",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_exploitagent_exploitagent_exploitagent",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_exploitagent_exploitagent_exploitagent",
+   "target": "paper_renting2023",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_gahboninho_gahboninho_gahboninho",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_gahboninho_gahboninho_gahboninho",
+   "target": "paper_benadar2013",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_hardheaded_klh_hardheaded",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_hardheaded_klh_hardheaded",
+   "target": "paper_krimpen2013",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_hybridagent_hybridagent_hybridagent",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_hybridagent_hybridagent_hybridagent",
+   "target": "paper_keskin2021",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_hybridagent_hybridagentwithoppmodel_hybridagentwithoppmodel",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_hybridagent_hybridagentwithoppmodel_hybridagentwithoppmodel",
+   "target": "paper_dogru2025",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_hybridagent_hybridagentwithoppmodel_hybridagentwithoppmodel",
+   "target": "paper_tunali2017",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_hybridagent_hybridagentwithoppmodel_hybridagentwithoppmodel",
+   "target": "paper_yesevi2022",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_hybridagent_hybridagentwithoppmodel_hybridagentwithoppmodel",
+   "target": "paper_keskin2021",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_iamhaggler_iamhaggler_iamhaggler",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_iamhaggler_iamhaggler_iamhaggler",
+   "target": "paper_williams2012",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_kbagent_kbagent_kbagent",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_kbagent_kbagent_kbagent",
+   "target": "paper_oshrat2009",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_kawaii_kawaii_kawaii",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_kawaii_kawaii_kawaii",
+   "target": "paper_baarslag2015",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_linearagent_linearagent_linearagent",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_linearagent_linearagent_linearagent",
+   "target": "paper_faratin1998",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_linearagent_linearagent_linearagent",
+   "target": "paper_vahidov2017",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_luckyagent2022_luckyagent2022_luckyagent2022",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_luckyagent2022_luckyagent2022_luckyagent2022",
+   "target": "paper_ebrahimnezhad2022",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_micro_micro_microagent",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_micro_micro_microagent",
+   "target": "paper_dejonge2022",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_nicetitfortat_nicetitfortat_nicetitfortat",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_nicetitfortat_nicetitfortat_nicetitfortat",
+   "target": "paper_baarslag2013",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_nozomi_nozomi_nozomi",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_nozomi_nozomi_nozomi",
+   "target": "paper_baarslag2012",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_parsagent_parsagent_parsagent",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_parsagent_parsagent_parsagent",
+   "target": "paper_khosravimehr2017",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_parscat_parscat_parscatagent",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_parscat_parscat_parscatagent",
+   "target": "paper_aydogan2021",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_ponpoko_ponpoko_ponpokoagent",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_ponpoko_ponpoko_ponpokoagent",
+   "target": "paper_aydogan2021",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_randomdance_randomdance_randomdance",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_randomdance_randomdance_randomdance",
+   "target": "paper_kakimoto2017",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_rubick_rubick_rubick",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_rubick_rubick_rubick",
+   "target": "paper_aydogan2021",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_saga_sagaagent_sagaagent",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_saga_sagaagent_sagaagent",
+   "target": "paper_aydogan2020",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_yxagent_yxagent_yxagent",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_yxagent_yxagent_yxagent",
+   "target": "paper_aydogan2021",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_yushu_yushu_yushu",
+   "target": "kind_agents",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_yushu_yushu_yushu",
+   "target": "paper_an2012",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_anlfrequencyopponentmodel_anlfrequencyopponentmodel",
+   "target": "kind_models",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_anlfrequencyopponentmodel_anlfrequencyopponentmodel",
+   "target": "paper_renting2022",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_anlfrequencyopponentmodel_anlfrequencyopponentmodel",
+   "target": "paper_aydogan2023",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_bayesianopponentmodel_bayesianopponentmodel",
+   "target": "kind_models",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_bayesianopponentmodel_bayesianopponentmodel",
+   "target": "paper_hindriks2008",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_buyogopponentmodel_buyogopponentmodel",
+   "target": "kind_models",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_buyogopponentmodel_buyogopponentmodel",
+   "target": "paper_fujita2017",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_cuhkopponentmodel_cuhkopponentmodel",
+   "target": "kind_models",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_cuhkopponentmodel_cuhkopponentmodel",
+   "target": "paper_hao2014",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_classicfrequencyopponentmodel_classicfrequencyopponentmodel",
+   "target": "kind_models",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_classicfrequencyopponentmodel_classicfrequencyopponentmodel",
+   "target": "paper_krimpen2013",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_conflictbasedopponentmodel_conflictbasedopponentmodel",
+   "target": "kind_models",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_conflictbasedopponentmodel_conflictbasedopponentmodel",
+   "target": "paper_keskin2023",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_expectationcombopponentmodel_expectationcombopponentmodel",
+   "target": "kind_models",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_expectationcombopponentmodel_expectationcombopponentmodel",
+   "target": "paper_chang2024",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_gahboninhoopponentmodel_gahboninhoopponentmodel",
+   "target": "kind_models",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_gahboninhoopponentmodel_gahboninhoopponentmodel",
+   "target": "paper_benadar2013",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_geniuswebfrequencyopponentmodel_geniuswebfrequencyopponentmodel",
+   "target": "kind_models",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_geniuswebfrequencyopponentmodel_geniuswebfrequencyopponentmodel",
+   "target": "paper_geniusweb",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_geniuswebfrequencyopponentmodel_geniuswebfrequencyopponentmodel",
+   "target": "paper_ebrahimnezhad2022",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_regressioncombopponentmodel_regressioncombopponentmodel",
+   "target": "kind_models",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_regressioncombopponentmodel_regressioncombopponentmodel",
+   "target": "paper_chang2024",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_smithfrequencyopponentmodel_smithfrequencyopponentmodel",
+   "target": "kind_models",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_smithfrequencyopponentmodel_smithfrequencyopponentmodel",
+   "target": "paper_vangalenlast2012",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_stepwisecombopponentmodel_stepwisecombopponentmodel",
+   "target": "kind_models",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_stepwisecombopponentmodel_stepwisecombopponentmodel",
+   "target": "paper_chang2024",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_windowedfrequencyopponentmodel_windowedfrequencyopponentmodel",
+   "target": "kind_models",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_windowedfrequencyopponentmodel_windowedfrequencyopponentmodel",
+   "target": "paper_tunali2017",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_windowedfrequencyopponentmodel_windowedfrequencyopponentmodel",
+   "target": "paper_sanchezanguix2021",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_bidspacelogger_bidspacelogger",
+   "target": "kind_loggers",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_domaincorrelationlogger_domaincorrelationlogger",
+   "target": "kind_loggers",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_domaincorrelationlogger_domaincorrelationlogger",
+   "target": "paper_phipsonsmyth2010",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_domaingraphslogger_domaingraphslogger",
+   "target": "kind_loggers",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_estimatedbidspacelogger_estimatedbidspacelogger",
+   "target": "kind_loggers",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_estimatedmovelogger_estimatedmovelogger",
+   "target": "kind_loggers",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_estimatedparetologger_estimatedparetologger",
+   "target": "kind_loggers",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_estimatedutilitylogger_estimatedutilitylogger",
+   "target": "kind_loggers",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_estimatordomaincorrelationlogger_estimatordomaincorrelationlogger",
+   "target": "kind_loggers",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_estimatormetriclogger_estimatormetriclogger",
+   "target": "kind_loggers",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_estimatormetriclogger_estimatormetriclogger",
+   "target": "paper_baarslag2013",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_estimatormetriclogger_estimatormetriclogger",
+   "target": "paper_keskin2023",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_estimatoronlyfinalmetriclogger_estimatoronlyfinalmetriclogger",
+   "target": "kind_loggers",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_estimatorstatisticaltestlogger_estimatorstatisticaltestlogger",
+   "target": "kind_loggers",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_estimatorstatisticaltestlogger_estimatorstatisticaltestlogger",
+   "target": "paper_oweneckles2012",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_finalgraphslogger_finalgraphslogger",
+   "target": "kind_loggers",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_moveanalyzelogger_moveanalyzelogger",
+   "target": "kind_loggers",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_statisticaltestlogger_statisticaltestlogger",
+   "target": "kind_loggers",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_statisticaltestlogger_statisticaltestlogger",
+   "target": "paper_owen2007",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_statisticaltestlogger_statisticaltestlogger",
+   "target": "paper_holm1979",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_tournamentsummarylogger_tournamentsummarylogger",
+   "target": "kind_loggers",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_utilitydistributionlogger_utilitydistributionlogger",
+   "target": "kind_loggers",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_pairingscheme_onevsall_onevsall",
+   "target": "kind_pairing",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_pairingscheme_roundrobin_roundrobin",
+   "target": "kind_pairing",
+   "relation": "is_a",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_boulware_boulware_boulwareagent",
+   "target": "technique_time_dependent_concession_boulware_conceder",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_conceder_conceder_concederagent",
+   "target": "technique_time_dependent_concession_boulware_conceder",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_linearagent_linearagent_linearagent",
+   "target": "technique_time_dependent_concession_boulware_conceder",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_chargingboul_chargingboul_chargingboul",
+   "target": "technique_time_dependent_concession_boulware_conceder",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_kawaii_kawaii_kawaii",
+   "target": "technique_time_dependent_concession_boulware_conceder",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_parscat_parscat_parscatagent",
+   "target": "technique_time_dependent_concession_boulware_conceder",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_rubick_rubick_rubick",
+   "target": "technique_time_dependent_concession_boulware_conceder",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_hybridagent_hybridagent_hybridagent",
+   "target": "technique_time_dependent_concession_boulware_conceder",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_hardheaded_klh_hardheaded",
+   "target": "technique_hardliner_strategy",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_dreamteam109_dreamteam109agent_dreamteam109agent",
+   "target": "technique_hardliner_strategy",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_yxagent_yxagent_yxagent",
+   "target": "technique_hardliner_strategy",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_gahboninho_gahboninho_gahboninho",
+   "target": "technique_hardliner_strategy",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agentlg_agentlg_agentlg",
+   "target": "technique_hardliner_strategy",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_nicetitfortat_nicetitfortat_nicetitfortat",
+   "target": "technique_tit_for_tat_behavior_based_concession",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_hybridagent_hybridagent_hybridagent",
+   "target": "technique_tit_for_tat_behavior_based_concession",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_micro_micro_microagent",
+   "target": "technique_tit_for_tat_behavior_based_concession",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_antheart_antheartagent_antheartagent",
+   "target": "technique_tit_for_tat_behavior_based_concession",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_nozomi_nozomi_nozomi",
+   "target": "technique_tit_for_tat_behavior_based_concession",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agentk_agentk_agentk",
+   "target": "technique_estimating_the_opponent_s_concession",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_yushu_yushu_yushu",
+   "target": "technique_estimating_the_opponent_s_concession",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_cuhkagent_cuhkagent_cuhkagent",
+   "target": "technique_estimating_the_opponent_s_concession",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agentkn_agentkn_agentkn",
+   "target": "technique_estimating_the_opponent_s_concession",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_gahboninho_gahboninho_gahboninho",
+   "target": "technique_estimating_the_opponent_s_concession",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_atlas3_atlas3agent_atlas3agent",
+   "target": "technique_estimating_the_opponent_s_concession",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_iamhaggler_iamhaggler_iamhaggler",
+   "target": "technique_estimating_the_opponent_s_concession",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agentbuyog_agentbuyog_agentbuyog",
+   "target": "technique_estimating_the_opponent_s_concession",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_iamhaggler_iamhaggler_iamhaggler",
+   "target": "technique_time_series_prediction_of_the_opponent",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agentbuyog_agentbuyog_agentbuyog",
+   "target": "technique_time_series_prediction_of_the_opponent",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_regressioncombopponentmodel_regressioncombopponentmodel",
+   "target": "technique_time_series_prediction_of_the_opponent",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_nicetitfortat_nicetitfortat_nicetitfortat",
+   "target": "technique_nash_kalai_seeking_bid_selection",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_caduceus2015_caduceus_caduceus2015",
+   "target": "technique_nash_kalai_seeking_bid_selection",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_hybridagent_hybridagentwithoppmodel_hybridagentwithoppmodel",
+   "target": "technique_nash_kalai_seeking_bid_selection",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_cbom_cbomagent_cbomagent",
+   "target": "technique_nash_kalai_seeking_bid_selection",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agentbuyog_agentbuyog_agentbuyog",
+   "target": "technique_nash_kalai_seeking_bid_selection",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_hardheaded_klh_hardheaded",
+   "target": "technique_iso_utility_trade_off_with_an_opponent_model",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_cuhkagent_cuhkagent_cuhkagent",
+   "target": "technique_iso_utility_trade_off_with_an_opponent_model",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_exploitagent_exploitagent_exploitagent",
+   "target": "technique_iso_utility_trade_off_with_an_opponent_model",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agentkn_agentkn_agentkn",
+   "target": "technique_iso_utility_trade_off_with_an_opponent_model",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_atlas3_atlas3agent_atlas3agent",
+   "target": "technique_iso_utility_trade_off_with_an_opponent_model",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_randomdance_randomdance_randomdance",
+   "target": "technique_iso_utility_trade_off_with_an_opponent_model",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_rubick_rubick_rubick",
+   "target": "technique_iso_utility_trade_off_with_an_opponent_model",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agent007_agent007_agent007",
+   "target": "technique_iso_utility_trade_off_with_an_opponent_model",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_ponpoko_ponpoko_ponpokoagent",
+   "target": "technique_stochastic_pattern_switching",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_randomdance_randomdance_randomdance",
+   "target": "technique_stochastic_pattern_switching",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_chargingboul_chargingboul_chargingboul",
+   "target": "technique_stochastic_pattern_switching",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agent007_agent007_agent007",
+   "target": "technique_stochastic_pattern_switching",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agentkn_agentkn_agentkn",
+   "target": "technique_bid_search_simulated_annealing_genetic_algorithm",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_kawaii_kawaii_kawaii",
+   "target": "technique_bid_search_simulated_annealing_genetic_algorithm",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_atlas3_atlas3agent_atlas3agent",
+   "target": "technique_bid_search_simulated_annealing_genetic_algorithm",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_saga_sagaagent_sagaagent",
+   "target": "technique_bid_search_simulated_annealing_genetic_algorithm",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_caduceus_caduceus_caduceus",
+   "target": "technique_meta_agent_portfolio_of_experts",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_chargingboul_chargingboul_chargingboul",
+   "target": "technique_learning_across_sessions_repeated_negotiation",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_exploitagent_exploitagent_exploitagent",
+   "target": "technique_learning_across_sessions_repeated_negotiation",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_luckyagent2022_luckyagent2022_luckyagent2022",
+   "target": "technique_learning_across_sessions_repeated_negotiation",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_dreamteam109_dreamteam109agent_dreamteam109agent",
+   "target": "technique_learning_across_sessions_repeated_negotiation",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_antheart_antheartagent_antheartagent",
+   "target": "technique_learning_across_sessions_repeated_negotiation",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_rubick_rubick_rubick",
+   "target": "technique_learning_across_sessions_repeated_negotiation",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_kbagent_kbagent_kbagent",
+   "target": "technique_knowledge_base_of_past_negotiations",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_kbagent_kbagent_kbagent",
+   "target": "technique_human_agent_negotiation",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_hybridagent_hybridagent_hybridagent",
+   "target": "technique_human_agent_negotiation",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_cbom_cbomagent_cbomagent",
+   "target": "technique_human_agent_negotiation",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agentgg_agentgg_agentgg",
+   "target": "technique_self_preference_estimation",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_ahbuneagent_ahbuneagent_ahbuneagent",
+   "target": "technique_self_preference_estimation",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_saga_sagaagent_sagaagent",
+   "target": "technique_self_preference_estimation",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_boulware_boulware_boulwareagent",
+   "target": "technique_ac_next_acceptance",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_conceder_conceder_concederagent",
+   "target": "technique_ac_next_acceptance",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_linearagent_linearagent_linearagent",
+   "target": "technique_ac_next_acceptance",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_hybridagent_hybridagent_hybridagent",
+   "target": "technique_ac_next_acceptance",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_chargingboul_chargingboul_chargingboul",
+   "target": "technique_ac_next_acceptance",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_antheart_antheartagent_antheartagent",
+   "target": "technique_ac_next_acceptance",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_yxagent_yxagent_yxagent",
+   "target": "technique_constant_threshold_acceptance",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_dreamteam109_dreamteam109agent_dreamteam109agent",
+   "target": "technique_constant_threshold_acceptance",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agentlg_agentlg_agentlg",
+   "target": "technique_end_game_acceptance_of_the_best_received_offer",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_gahboninho_gahboninho_gahboninho",
+   "target": "technique_end_game_acceptance_of_the_best_received_offer",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_yushu_yushu_yushu",
+   "target": "technique_end_game_acceptance_of_the_best_received_offer",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_cuhkagent_cuhkagent_cuhkagent",
+   "target": "technique_end_game_acceptance_of_the_best_received_offer",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_chargingboul_chargingboul_chargingboul",
+   "target": "technique_end_game_acceptance_of_the_best_received_offer",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agent007_agent007_agent007",
+   "target": "technique_end_game_acceptance_of_the_best_received_offer",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_classicfrequencyopponentmodel_classicfrequencyopponentmodel",
+   "target": "technique_frequency_opponent_model",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_smithfrequencyopponentmodel_smithfrequencyopponentmodel",
+   "target": "technique_frequency_opponent_model",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_cuhkopponentmodel_cuhkopponentmodel",
+   "target": "technique_frequency_opponent_model",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_geniuswebfrequencyopponentmodel_geniuswebfrequencyopponentmodel",
+   "target": "technique_frequency_opponent_model",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_anlfrequencyopponentmodel_anlfrequencyopponentmodel",
+   "target": "technique_frequency_opponent_model",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_buyogopponentmodel_buyogopponentmodel",
+   "target": "technique_frequency_opponent_model",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_gahboninhoopponentmodel_gahboninhoopponentmodel",
+   "target": "technique_frequency_opponent_model",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_windowedfrequencyopponentmodel_windowedfrequencyopponentmodel",
+   "target": "technique_frequency_opponent_model",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_bayesianopponentmodel_bayesianopponentmodel",
+   "target": "technique_bayesian_opponent_model",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_stepwisecombopponentmodel_stepwisecombopponentmodel",
+   "target": "technique_bayesian_opponent_model",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_expectationcombopponentmodel_expectationcombopponentmodel",
+   "target": "technique_bayesian_opponent_model",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_regressioncombopponentmodel_regressioncombopponentmodel",
+   "target": "technique_bayesian_opponent_model",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "opponent_models_conflictbasedopponentmodel_conflictbasedopponentmodel",
+   "target": "technique_preference_ordering_opponent_model",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_statisticaltestlogger_statisticaltestlogger",
+   "target": "technique_statistical_significance_tests",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_estimatorstatisticaltestlogger_estimatorstatisticaltestlogger",
+   "target": "technique_statistical_significance_tests",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_domaincorrelationlogger_domaincorrelationlogger",
+   "target": "technique_statistical_significance_tests",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_estimatordomaincorrelationlogger_estimatordomaincorrelationlogger",
+   "target": "technique_statistical_significance_tests",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_estimatormetriclogger_estimatormetriclogger",
+   "target": "technique_opponent_model_evaluation",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_estimatoronlyfinalmetriclogger_estimatoronlyfinalmetriclogger",
+   "target": "technique_opponent_model_evaluation",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_estimatedparetologger_estimatedparetologger",
+   "target": "technique_opponent_model_evaluation",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_estimatedbidspacelogger_estimatedbidspacelogger",
+   "target": "technique_opponent_model_evaluation",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_estimatedutilitylogger_estimatedutilitylogger",
+   "target": "technique_opponent_model_evaluation",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_estimatedmovelogger_estimatedmovelogger",
+   "target": "technique_opponent_model_evaluation",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_moveanalyzelogger_moveanalyzelogger",
+   "target": "technique_negotiation_dynamics_moves",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_estimatedmovelogger_estimatedmovelogger",
+   "target": "technique_negotiation_dynamics_moves",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agentbuyog_agentbuyog_agentbuyog",
+   "target": "opponent_models_buyogopponentmodel_buyogopponentmodel",
+   "relation": "uses_opponent_model",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_antheart_antheartagent_antheartagent",
+   "target": "opponent_models_anlfrequencyopponentmodel_anlfrequencyopponentmodel",
+   "relation": "uses_opponent_model",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_cbom_cbomagent_cbomagent",
+   "target": "opponent_models_conflictbasedopponentmodel_conflictbasedopponentmodel",
+   "relation": "uses_opponent_model",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_cuhkagent_cuhkagent_cuhkagent",
+   "target": "opponent_models_cuhkopponentmodel_cuhkopponentmodel",
+   "relation": "uses_opponent_model",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_chargingboul_chargingboul_chargingboul",
+   "target": "opponent_models_anlfrequencyopponentmodel_anlfrequencyopponentmodel",
+   "relation": "uses_opponent_model",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_exploitagent_exploitagent_exploitagent",
+   "target": "opponent_models_anlfrequencyopponentmodel_anlfrequencyopponentmodel",
+   "relation": "uses_opponent_model",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_gahboninho_gahboninho_gahboninho",
+   "target": "opponent_models_gahboninhoopponentmodel_gahboninhoopponentmodel",
+   "relation": "uses_opponent_model",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_hardheaded_klh_hardheaded",
+   "target": "opponent_models_classicfrequencyopponentmodel_classicfrequencyopponentmodel",
+   "relation": "uses_opponent_model",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_hybridagent_hybridagent_hybridagent",
+   "target": "opponent_models_windowedfrequencyopponentmodel_windowedfrequencyopponentmodel",
+   "relation": "uses_opponent_model",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_hybridagent_hybridagentwithoppmodel_hybridagentwithoppmodel",
+   "target": "opponent_models_windowedfrequencyopponentmodel_windowedfrequencyopponentmodel",
+   "relation": "uses_opponent_model",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_kbagent_kbagent_kbagent",
+   "target": "opponent_models_classicfrequencyopponentmodel_classicfrequencyopponentmodel",
+   "relation": "uses_opponent_model",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_luckyagent2022_luckyagent2022_luckyagent2022",
+   "target": "opponent_models_geniuswebfrequencyopponentmodel_geniuswebfrequencyopponentmodel",
+   "relation": "uses_opponent_model",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_nicetitfortat_nicetitfortat_nicetitfortat",
+   "target": "opponent_models_bayesianopponentmodel_bayesianopponentmodel",
+   "relation": "uses_opponent_model",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_domaincorrelationlogger_domaincorrelationlogger",
+   "target": "nenv_logger_bidspacelogger_bidspacelogger",
+   "relation": "depends_on",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_domaingraphslogger_domaingraphslogger",
+   "target": "nenv_logger_bidspacelogger_bidspacelogger",
+   "relation": "depends_on",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_estimatedmovelogger_estimatedmovelogger",
+   "target": "nenv_logger_moveanalyzelogger_moveanalyzelogger",
+   "relation": "depends_on",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_estimatordomaincorrelationlogger_estimatordomaincorrelationlogger",
+   "target": "nenv_logger_estimatoronlyfinalmetriclogger_estimatoronlyfinalmetriclogger",
+   "relation": "depends_on",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_estimatorstatisticaltestlogger_estimatorstatisticaltestlogger",
+   "target": "nenv_logger_estimatoronlyfinalmetriclogger_estimatoronlyfinalmetriclogger",
+   "relation": "depends_on",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_finalgraphslogger_finalgraphslogger",
+   "target": "nenv_logger_bidspacelogger_bidspacelogger",
+   "relation": "depends_on",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_statisticaltestlogger_statisticaltestlogger",
+   "target": "nenv_logger_bidspacelogger_bidspacelogger",
+   "relation": "depends_on",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "nenv_logger_tournamentsummarylogger_tournamentsummarylogger",
+   "target": "nenv_logger_bidspacelogger_bidspacelogger",
+   "relation": "depends_on",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  }
+ ]
+}

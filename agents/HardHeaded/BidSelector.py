@@ -13,7 +13,8 @@ class BidSelector:
     def __init__(self, pref: nenv.Preference):
         """
             Constructor. It also generates the BidList dictionary.
-        :param pref: Preferences of the agent
+
+            :param pref: Preferences of the agent
         """
         self.pref = pref
         self.BidList = {}
@@ -40,4 +41,4 @@ class BidSelector:
 
                     d -= 0.00000001
 
-                self.BidList = TempBids
+            self.BidList = TempBids

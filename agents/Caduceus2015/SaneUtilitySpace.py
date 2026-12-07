@@ -1,7 +1,7 @@
-import nenv.OpponentModel
+import nenv
 
 
-class SaneUtilitySpace(nenv.OpponentModel.CBOMEstimatedPreference):
+class SaneUtilitySpace(nenv.EstimatedPreference):
     def __init__(self, reference: nenv.Preference):
         super().__init__(reference)
 

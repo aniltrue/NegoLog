@@ -5,15 +5,26 @@ from typing import List, Optional
 import nenv
 from agents.CUHKAgent.OwnBidHistory import OwnBidHistory
 from agents.CUHKAgent.OpponentBidHistory import OpponentBidHistory
+from nenv.utils import reservation_floor
 
 
 class CUHKAgent(nenv.AbstractAgent):
     """
-        ANAC 2012 Winner [Hao2014]_
+        **CUHKAgent by Jianye Hao**:
+            CUHKAgent adapts its concession degree to the opponent's concession, which it estimates from the opponent's
+            bidding history. It offers the bid that the opponent most likely prefers (via a frequency-based opponent
+            model) among the bids above its utility threshold, or the best received bid if it is above the threshold.
+            Near the deadline, it may concede to the best received bid. [Hao2014]_
+
+        ANAC 2012 winner.
+
+        **Note**: NegoLog has no discount mechanism, thus *discountingFactor* is set to ``1``. In that case, the
+        utility threshold stays at the maximum utility as in the original implementation. ANAC 2012 used ``1.00``,
+        ``0.75`` and ``0.50`` as discounting factors; setting *discountingFactor* to a lower value in *initiate*
+        applies the discounted concession strategy of the original paper.
 
         .. [Hao2014] Hao, J., Leung, Hf. (2014). CUHKAgent: An Adaptive Negotiation Strategy for Bilateral Negotiations over Multiple Items. In: Marsa-Maestre, I., Lopez-Carmona, M., Ito, T., Zhang, M., Bai, Q., Fujita, K. (eds) Novel Insights in Agent-based Complex Automated Negotiation. Studies in Computational Intelligence, vol 535. Springer, Tokyo. <https://doi.org/10.1007/978-4-431-54758-7_11>
     """
-    totalTime: float
     ActionOfOpponent: Optional[nenv.Action]
     maximumOfBid: float
     ownBidHistory: OwnBidHistory
@@ -40,7 +51,9 @@ class CUHKAgent(nenv.AbstractAgent):
 
     def initiate(self, opponent_name: Optional[str]):
         self.ActionOfOpponent = None
-        self.rnd = random.Random()
+        # NOTE: Own Random object as in the original implementation, which also fixed its seed. It is not seeded by the
+        # tournament seed; thus, the sessions of this agent are not exactly reproducible.
+        self.rnd = random.Random(random.getrandbits(64))
         self.maximumOfBid = len(self.preference.bids)
         self.ownBidHistory = OwnBidHistory()
         self.opponentBidHistory = OpponentBidHistory()
@@ -50,7 +63,6 @@ class CUHKAgent(nenv.AbstractAgent):
         self.MaximumUtility = self.utilityThreshold
         self.timeLeftAfter = 0
         self.timeLeftBefore = 0
-        self.totalTime = self.session_time
         self.maximumTimeOfOpponent = 0
         self.maximumTimeOwn = 0
         self.minConcedeToDiscountingFactor = 0.08
@@ -73,6 +85,7 @@ class CUHKAgent(nenv.AbstractAgent):
     def name(self) -> str:
         return "CUHKAgent"
 
+    @reservation_floor
     def act(self, t: float) -> nenv.Action:
         action: nenv.Action
 
@@ -83,7 +96,7 @@ class CUHKAgent(nenv.AbstractAgent):
             bid = self.bid_maximum_utility
             action = nenv.Offer(bid)
         else:
-            self.opponentBidHistory.updateOpponentModel(self.ActionOfOpponent.bid, self.preference)
+            self.opponentBidHistory.updateOpponentModel(self.ActionOfOpponent.bid, self.preference, t)
             self.updateConcedeDegree()
 
             if len(self.ownBidHistory.BidHistory) == 0:
@@ -159,9 +172,7 @@ class CUHKAgent(nenv.AbstractAgent):
             if self.utilityThreshold > minimumOfBid:
                 self.utilityThreshold = minimumOfBid
         else:
-            if self.discountingFactor == 1:
-                self.utilityThreshold = maximumOfBid - (maximumOfBid - self.reservationValue) * math.pow(t, self.alpha1)
-            elif t <= self.concedeToDiscountingFactor:
+            if t <= self.concedeToDiscountingFactor:
                 minThershold = (maximumOfBid * self.discountingFactor) / math.pow(self.discountingFactor, self.concedeToDiscountingFactor)
 
                 self.utilityThreshold = maximumOfBid - (maximumOfBid - minThershold) * math.pow(t / self.concedeToDiscountingFactor, self.alpha1)
@@ -223,7 +234,7 @@ class CUHKAgent(nenv.AbstractAgent):
         if total_round == 0:
             return float('inf')
 
-        round = (self.totalTime - t * self.totalTime) // (total_round)
+        round = (1. - t) // total_round
 
         return round
 

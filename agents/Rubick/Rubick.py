@@ -1,12 +1,21 @@
+import json
 import math
+import os
 import random
 from typing import List, Dict, Optional
 import nenv
+from nenv.utils import reservation_floor
 
 
 class Rubick(nenv.AbstractAgent):
     """
         **Rubick by Okan Tunalı**:
+            Rubick Agent is a time-based conceder with a randomized *Boulware* pace. Its target utility, the lower bound
+            of its offers and acceptance, is the highest utility received from the opponent. It offers bids above the
+            target utility with the most common values in the opponent's offers (i.e., frequency-based opponent
+            model). With learning, the highest utility offered by the opponent in the previous negotiations raises its
+            target utility. [Aydogan2021]_
+
             Rubick Agent is a complex time-based conceder enriched by derivations of well studied heuristics in
             automated negotiation field. The main component of the agent is the target utility, which is actually
             lower boundary in the bid generation and in acceptance condition. If the history is not available yet,
@@ -21,32 +30,48 @@ class Rubick(nenv.AbstractAgent):
             utility requirements while having the most common values. That is, it employs a frequency-based opponent
             modeling. Finally, the model keeps a list of bids accepted by only one of the opponents in the previous
             negotiations, which is sorted according to the gained utility by the Rubick agent. Elements of this list
-            is used in bid generation only if there is almost no time left. [Aydogan2021]_
+            is used in bid generation only if there is almost no time left.
 
-        ANAC 2017 individual utility category finalist.
+        ANAC 2017 individual utility category third place.
+
+        **Learning**: As the persistent data of Genius (*StandardInfoList*), Rubick saves the offers of each negotiation
+        (the party and its own utility of each offer) for its preference profile (i.e.,
+        *<storage_dir>/history_<domain folder>_<profile>.json*). In the next negotiations with this profile, it analyzes
+        the previous negotiations whose first offers are made by the same parties in the same order (as in the original,
+        the offers before a mismatch are also analyzed), and takes the highest utility offered by the opponent as its
+        acceptance limit. If the history is available, its target utility is between 90% of the highest of the maximum
+        received utility and the acceptance limit, and 1. Without learning (or history), it is between the maximum
+        received utility (at least 0.8) and 1.
+
+        *Note*: The original is a multilateral agent which checks the first three offers (one for each party); the
+        first two offers are checked in a bilateral negotiation. The parties are ordered by their turns as the party
+        IDs in Genius. The opponent is called *Opponent* without learning or in a self-negotiation.
 
         .. [Aydogan2021] Reyhan Aydoğan, Katsuhide Fujita, Tim Baarslag, Catholijn M. Jonker, and Takayuki Ito. ANAC 2017: Repeated multilateral negotiation league. In Advances in Auto- mated Negotiations, pages 101–115, Singapore, 2021. Springer Singapore.
     """
-    lastReceivedBid: nenv.Bid  # Last received bid
-    history: List[nenv.Bid]  # Negotiation history of the previous negotiation session
-    parties: List[str]  # List of part names
-    histOpp0: List[List[float]]  # History of opponent0
-    histOpp1: List[List[float]]  # History of opponent1
-    isHistoryAnalyzed: bool  # Check if the previous history is analyzed, or not
-    numberOfReceivedOffer: int  # The number of received bids
-    profileOrder: List[int]  # List of party ids
-    opponentNames: List[str]  # List of opponent names
-    acceptanceLimits: List[float]  # Decided acceptance limits
-    maxReceivedBidutil: float  # Maximum utility of the received bid
-    lastpartyname: str  # The name of last opponent
-    bestAcceptedBids: List[nenv.Bid]  # List of best accepted bids
-    threshold: float  # Reservation value
+    lastReceivedBid: nenv.Bid                   #: Last received bid
+    history: List[dict]                         #: Previous negotiation sessions with the profile, each with the offers
+    offers: List[list]                          #: Offers of this session as [party name, own utility]
+    opponentPartyName: str                      #: Name of the opponent party
+    historyPath: Optional[str]                  #: File of the history in the storage, None without learning
+    parties: List[str]                          #: List of party names
+    histOpp0: List[List[float]]                 #: History of opponent0
+    histOpp1: List[List[float]]                 #: History of opponent1
+    isHistoryAnalyzed: bool                     #: Check if the previous history is analyzed, or not
+    numberOfReceivedOffer: int                  #: The number of received bids
+    profileOrder: List[int]                     #: List of party ids
+    opponentNames: List[str]                    #: List of opponent names
+    acceptanceLimits: List[float]               #: Decided acceptance limits
+    maxReceivedBidutil: float                   #: Maximum utility of the received bid
+    lastpartyname: str                          #: The name of last opponent
+    bestAcceptedBids: List[nenv.Bid]            #: List of best accepted bids
+    threshold: float                            #: Reservation value
 
-    frequentValuesList0: List[Dict[str, int]]  # Frequencies of values for opponent0
-    frequentValuesList1: List[Dict[str, int]]  # Frequencies of values for opponent0
+    frequentValuesList0: List[Dict[str, int]]   #: Frequencies of values for opponent0
+    frequentValuesList1: List[Dict[str, int]]   #: Frequencies of values for opponent1
 
-    opp0bag = List[str]  # Bag of values for opponent0
-    opp1bag = List[str]  # Bag of values for opponent1
+    opp0bag: List[str]                          #: Bag of values for opponent0
+    opp1bag: List[str]                          #: Bag of values for opponent1
 
     @property
     def name(self) -> str:
@@ -74,6 +99,25 @@ class Rubick(nenv.AbstractAgent):
         self.opp0bag = []
         self.opp1bag = []
 
+        self.offers = []
+        self.historyPath = None
+        self.opponentPartyName = "Opponent"
+
+        if self.storage_dir is not None and opponent_name is not None:  # Learning is enabled
+            if opponent_name != self.name:  # Both parties have the same name in a self-negotiation
+                self.opponentPartyName = opponent_name
+
+            profile = os.path.splitext(os.path.basename(self.preference.profile_json_path))[0]
+            domain = os.path.basename(os.path.dirname(os.path.abspath(self.preference.profile_json_path)))
+            self.historyPath = os.path.join(self.storage_dir, f"history_{domain}_{profile}.json")
+
+            if os.path.isfile(self.historyPath):
+                with open(self.historyPath, "r") as f:
+                    self.history = json.load(f)
+
+        # Add the agent itself to the party list as in the original implementation
+        self.sortPartyProfiles(self.name)
+
         # Initiate opponent model
         self.initializeOpponentModelling()
 
@@ -81,7 +125,8 @@ class Rubick(nenv.AbstractAgent):
         """
             This agent applies a frequentist opponent model approach for each opponent agents. This method initiates
             the opponent models.
-        :return: Nothing
+
+            :return: Nothing
         """
         issueSize = len(self.preference.issues)
 
@@ -100,9 +145,8 @@ class Rubick(nenv.AbstractAgent):
                 issuecnt += 1
 
     def receive_offer(self, bid: nenv.Bid, t: float):
-        # TODO: This method will be changed when Multilateral or Repeated Negotiation features are implemented.
-
         self.lastReceivedBid = bid.copy()
+        self.offers.append([self.opponentPartyName, bid.utility])
 
         # Update maximum received utility
         if self.maxReceivedBidutil < self.preference.get_utility(self.lastReceivedBid):
@@ -110,33 +154,45 @@ class Rubick(nenv.AbstractAgent):
 
         self.numberOfReceivedOffer += 1
 
-        # Framework does not support Multilateral and Repeated Negotiations yet.
-        self.lastpartyname = "Opponent"
+        self.lastpartyname = self.opponentPartyName
 
         # Update opponent model
-        self.BidResolver(self.lastReceivedBid, "Opponent")
+        self.BidResolver(self.lastReceivedBid, self.opponentPartyName)
 
-        if "Opponent" not in self.parties:
-            self.sortPartyProfiles("Opponent")
+        if self.opponentPartyName not in self.parties:
+            self.sortPartyProfiles(self.opponentPartyName)
 
         if len(self.parties) >= 2 and len(self.history) != 0 and not self.isHistoryAnalyzed:
             self.analyzeHistory()
 
+    @reservation_floor
     def act(self, t: float) -> nenv.Action:
         decisiveUtil = self.checkAcceptance(t)
 
-        if decisiveUtil == -1:
+        if self.can_accept() and decisiveUtil == -1:
             return self.accept_action
 
         bid = self.generateBid(decisiveUtil, t)
 
+        self.offers.append([self.name, self.preference.get_utility(bid)])
+
         return nenv.Offer(bid)
+
+    def terminate(self, is_accepted: bool, opponent_name: Optional[str], t: float):
+        if self.historyPath is None:  # Learning is disabled
+            return
+
+        self.history.append({"utilities": self.offers})
+
+        with open(self.historyPath, "w") as f:
+            json.dump(self.history, f, indent=2)
 
     def takeTheChange(self, maxReceived: float) -> float:
         """
             This method randomly selects a power value based on the maximum received utility.
-        :param maxReceived: Maximum received utility
-        :return: Power value
+
+            :param maxReceived: Maximum received utility
+            :return: Power value
         """
         pow = 1
         chance = random.random()
@@ -153,8 +209,9 @@ class Rubick(nenv.AbstractAgent):
     def checkAcceptance(self, t: float) -> int:
         """
             This method applies acceptance strategy which is a Time-Based approach.
-        :param t: Current negotiation time
-        :return: -1: Acceptable, Otherwise: Unacceptable
+
+            :param t: Current negotiation time
+            :return: -1: Acceptable, Otherwise: Unacceptable
         """
         pow = self.takeTheChange(self.maxReceivedBidutil)
 
@@ -189,9 +246,10 @@ class Rubick(nenv.AbstractAgent):
     def generateBid(self, targetUtil: float, t: float) -> nenv.Bid:
         """
             This method makes an offer based on the given target utility.
-        :param targetUtil: Target utility
-        :param t: Current negotiation time
-        :return: Bid
+
+            :param targetUtil: Target utility
+            :param t: Current negotiation time
+            :return: Bid
         """
         if t > 0.995 and len(self.bestAcceptedBids) != 0:  # Near to deadline
             s = len(self.bestAcceptedBids)
@@ -215,7 +273,8 @@ class Rubick(nenv.AbstractAgent):
     def checkSearchable(self) -> bool:
         """
             For search a bid, the bags of the opponent must not be empty.
-        :return: Check for conditions
+
+            :return: Check for conditions
         """
 
         # For bilateral: only check opp0bag
@@ -234,8 +293,9 @@ class Rubick(nenv.AbstractAgent):
         """
             This method tries to find a bid which not only is beneficial for both opponents but also has a higher
             utility than the given target utility.
-        :param targetUtil: Target utility
-        :return: Selected bid
+
+            :param targetUtil: Target utility
+            :return: Selected bid
         """
         bu = 0.
         valu = None
@@ -278,9 +338,10 @@ class Rubick(nenv.AbstractAgent):
     def BidResolver(self, bid: nenv.Bid, partyname: str):
         """
             This method updates the opponent model.
-        :param bid: Received bid
-        :param partyname: Name of the opponent
-        :return: Nothing
+
+            :param bid: Received bid
+            :param partyname: Name of the opponent
+            :return: Nothing
         """
         valu = None
 
@@ -301,7 +362,8 @@ class Rubick(nenv.AbstractAgent):
     def extractOpponentPreferences(self):
         """
             This method extracts a common preferences from the estimated value weights of the opponents.
-        :return: Nothing
+
+            :return: Nothing
         """
         opp0priors = []
         opp1priors = []
@@ -313,8 +375,8 @@ class Rubick(nenv.AbstractAgent):
         medianEvalValues1 = []
 
         for i in range(len(self.frequentValuesList0)):
-            medianEvalValues0.append(self.mean(self.frequentValuesList0[i]))
-            medianEvalValues1.append(self.mean(self.frequentValuesList1[i]))
+            medianEvalValues0.append(self.median(self.frequentValuesList0[i]))
+            medianEvalValues1.append(self.median(self.frequentValuesList1[i]))
 
         for i in range(len(self.frequentValuesList0)):
             opp0priors = []
@@ -333,17 +395,12 @@ class Rubick(nenv.AbstractAgent):
             if len(opp1priors) > 0:
                 self.opp1bag.append(random.choice(opp1priors))
 
-    def mean(self, fvl: dict) -> float:
-        """Return the mean frequency of values in one issue."""
-        if len(fvl) == 0:
-            return 0.0
-        return sum(fvl.values()) / len(fvl)
-
     def median(self, fvl: dict) -> float:
         """
             This method finds the median value
-        :param fvl: Frequencies of values in an issue.
-        :return: Median value
+
+            :param fvl: Frequencies of values in an issue.
+            :return: Median value
         """
         valFreqs = [v for v in fvl.values()]
 
@@ -358,29 +415,42 @@ class Rubick(nenv.AbstractAgent):
 
     def analyzeHistory(self):
         """
-            This method analyzes the previous negotiation history. This method will be change when Multilateral or
-            Repeated Negotiation features are implemented in the framework.
-        :return: Nothing
+            This method analyzes the previous negotiations (from older to recent). The highest utility offered by each
+            opponent becomes its acceptance limit. A negotiation whose first offers are not made by the same parties in
+            the same order is skipped from the mismatching offer.
+
+            :return: Nothing
         """
-
-        # TODO: This method will be changed when Multilateral or Repeated Negotiation features are implemented.
-
         self.isHistoryAnalyzed = True
 
-        for h in range(len(self.history)):
-            utilsOp1 = []
-            utilsOp2 = []
+        for info in self.history:
+            for cnt, (partyname, util) in enumerate(info["utilities"]):
+                if cnt < len(self.parties) and partyname != self.parties[cnt]:  # History does not match
+                    break
+
+                if partyname == self.opponentNames[0]:
+                    self.acceptanceLimits[0] = max(self.acceptanceLimits[0], util)
+                elif partyname == self.opponentNames[1]:
+                    self.acceptanceLimits[1] = max(self.acceptanceLimits[1], util)
 
     def sortPartyProfiles(self, partyID: str):
         """
-            This method sorts opponents. This method will be change when Multilateral or Repeated Negotiation features
-            are implemented in the framework.
-        :param partyID: Name of the opponent
-        :return: Nothing
+            This method adds a party in the order of the turns, as the party IDs in Genius. The opponent is placed first
+            if it made an offer before the agent.
+
+            :param partyID: Name of the party
+            :return: Nothing
         """
+        if partyID != self.name and not any(party == self.name for party, _ in self.offers):
+            self.parties.insert(0, partyID)  # The opponent starts the negotiation
+        else:
+            self.parties.append(partyID)
 
-        # TODO: This method will be changed when Multilateral or Repeated Negotiation features are implemented.
+        self.profileOrder = list(range(len(self.parties)))
 
-        self.profileOrder.append(0)
-        self.parties.append(partyID)
-        self.opponentNames[0] = partyID
+        # Opponent names are the parties except the agent itself
+        p = 0
+        for party in self.parties:
+            if party != self.name:
+                self.opponentNames[p] = party
+                p += 1
