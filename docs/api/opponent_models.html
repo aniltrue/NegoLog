@@ -1267,16 +1267,21 @@ also the opponent model of LuckyAgent2022 <a class="reference internal" href="#o
 <dd><p>Bases: <a class="reference internal" href="#nenv.OpponentModel.AbstractOpponentModel" title="nenv.OpponentModel.AbstractOpponentModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractOpponentModel</span></code></a></p>
 <dl>
 <dt><strong>Buyog opponent model</strong>:</dt><dd><p>The frequency-based opponent model of AgentBuyog (ANAC 2015). It extends the frequency model of HardHeaded
-with time-dependent learning rates: the issue weights are learned mostly at the beginning of the
-negotiation, while the evaluation values are learned mostly near the deadline. <a class="reference internal" href="#opponent-models-buyogopponentmodel-buyogopponentmodel-fujita2017" id="id15"><span>[opponent_models-BuyogOpponentModel-BuyogOpponentModel-Fujita2017]</span></a></p>
+with a learning rate decreasing over time: both the issue weights and the evaluation values are learned
+mostly at the beginning of the negotiation, and nothing is learned at the deadline. <a class="reference internal" href="#opponent-models-buyogopponentmodel-buyogopponentmodel-fujita2017" id="id15"><span>[opponent_models-BuyogOpponentModel-BuyogOpponentModel-Fujita2017]</span></a></p>
 <p>The learning rates are as follows:</p>
 <ul class="simple">
-<li><p><strong>Issue weight</strong>: The <em>golden value</em> <span class="math notranslate nohighlight">\(c_w (1 - t^{L + 1}) / n\)</span> is added to the weights of the issues whose values do not change between two consecutive offers, and then the weights are normalized. The issue weights are learned mostly at the beginning of the negotiation.</p></li>
-<li><p><strong>Evaluation value</strong>: <span class="math notranslate nohighlight">\(c_v t^{L + 1}\)</span> is added to the evaluation of the offered value, and the evaluation values are normalized by the maximum under each issue. The offers near the deadline are assumed to be more informative.</p></li>
+<li><p><strong>Issue weight</strong>: The <em>golden value</em> <span class="math notranslate nohighlight">\(c_w (1 - t^{L + 1}) / n\)</span> is added to the weights of the issues whose values do not change between two consecutive offers, and then the weights are normalized.</p></li>
+<li><p><strong>Evaluation value</strong>: <span class="math notranslate nohighlight">\(\lfloor c_v (1 - t^{L + 1}) \rfloor\)</span> is added to the non-normalized (integer) evaluation of each offered value, which starts from 1. The estimated evaluation values are these evaluations divided by their maximum under each issue.</p></li>
 </ul>
-<p>where <span class="math notranslate nohighlight">\(c_w = 0.3\)</span>, <span class="math notranslate nohighlight">\(c_v = 100\)</span> and <span class="math notranslate nohighlight">\(L = 1.3\)</span>.</p>
+<p>where <span class="math notranslate nohighlight">\(n\)</span> is the number of issues, <span class="math notranslate nohighlight">\(c_w = 0.3\)</span>, <span class="math notranslate nohighlight">\(c_v = 100\)</span> and <span class="math notranslate nohighlight">\(L = 1.3\)</span> (the
+original adds its discount factor, i.e., 1 in NegoLog, to <span class="math notranslate nohighlight">\(L\)</span>). The first offer only initiates the
+comparison; the model is updated from the second offer on.</p>
 </dd>
 </dl>
+<p>As in the original, the issue weights are set one by one via the Genius utility space, which renormalizes the
+weights of all issues after each change (see <em>setWeight</em>). Without it, the issue weights differ about
+<span class="math notranslate nohighlight">\(10^{-3}\)</span> from the original, which shifts the estimated Kalai point of AgentBuyog.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="opponent-models-buyogopponentmodel-buyogopponentmodel-fujita2017" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id15">opponent_models-BuyogOpponentModel-BuyogOpponentModel-Fujita2017</a><span class="fn-bracket">]</span></span>
@@ -1302,9 +1307,21 @@ negotiation, while the evaluation values are learned mostly near the deadline. <
 </dd></dl>
 
 <dl class="py attribute">
+<dt class="sig sig-object py" id="opponent_models.BuyogOpponentModel.BuyogOpponentModel.RENORMALCORR">
+<span class="sig-name descname"><span class="pre">RENORMALCORR</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.05</span></span><a class="headerlink" href="#opponent_models.BuyogOpponentModel.BuyogOpponentModel.RENORMALCORR" title="Link to this definition">¶</a></dt>
+<dd><p>Correction term of the weight renormalization in Genius</p>
+</dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="opponent_models.BuyogOpponentModel.BuyogOpponentModel.opponent_bids">
 <span class="sig-name descname"><span class="pre">opponent_bids</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="core.html#nenv.Bid.Bid" title="nenv.Bid.Bid"><span class="pre">Bid</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#opponent_models.BuyogOpponentModel.BuyogOpponentModel.opponent_bids" title="Link to this definition">¶</a></dt>
 <dd><p>The list of received bids</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="opponent_models.BuyogOpponentModel.BuyogOpponentModel.evaluations">
+<span class="sig-name descname"><span class="pre">evaluations</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="core.html#nenv.Issue.Issue" title="nenv.Issue.Issue"><span class="pre">Issue</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#opponent_models.BuyogOpponentModel.BuyogOpponentModel.evaluations" title="Link to this definition">¶</a></dt>
+<dd><p>Non-normalized (integer) evaluation of each value under each issue</p>
 </dd></dl>
 
 <dl class="py property">
@@ -1327,6 +1344,25 @@ negotiation, while the evaluation values are learned mostly near the deadline. <
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>bid</strong> – Received bid</p></li>
 <li><p><strong>t</strong> – Negotiation time</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Nothing</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="opponent_models.BuyogOpponentModel.BuyogOpponentModel.setWeight">
+<span class="sig-name descname"><span class="pre">setWeight</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">issue</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="core.html#nenv.Issue.Issue" title="nenv.Issue.Issue"><span class="pre">Issue</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opponent_models/BuyogOpponentModel.html#BuyogOpponentModel.setWeight"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#opponent_models.BuyogOpponentModel.BuyogOpponentModel.setWeight" title="Link to this definition">¶</a></dt>
+<dd><p>Set the weight of the issue as the Genius utility space does (<em>AdditiveUtilitySpace.setWeight</em>): after the
+change, the weights of all issues are renormalized to sum to 1 (<em>normalizeChildren</em>), and the weight of the
+issue is set back if the sum is still not about 1.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>issue</strong> – The issue</p></li>
+<li><p><strong>weight</strong> – The new weight of the issue</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1892,9 +1928,12 @@ sliding window of the most recent bids. <a class="reference internal" href="#opp
 <li><a class="reference internal" href="#opponent_models.BuyogOpponentModel.BuyogOpponentModel.issueWeightsConstant"><code class="docutils literal notranslate"><span class="pre">BuyogOpponentModel.issueWeightsConstant</span></code></a></li>
 <li><a class="reference internal" href="#opponent_models.BuyogOpponentModel.BuyogOpponentModel.issueValuesConstant"><code class="docutils literal notranslate"><span class="pre">BuyogOpponentModel.issueValuesConstant</span></code></a></li>
 <li><a class="reference internal" href="#opponent_models.BuyogOpponentModel.BuyogOpponentModel.learningTimeController"><code class="docutils literal notranslate"><span class="pre">BuyogOpponentModel.learningTimeController</span></code></a></li>
+<li><a class="reference internal" href="#opponent_models.BuyogOpponentModel.BuyogOpponentModel.RENORMALCORR"><code class="docutils literal notranslate"><span class="pre">BuyogOpponentModel.RENORMALCORR</span></code></a></li>
 <li><a class="reference internal" href="#opponent_models.BuyogOpponentModel.BuyogOpponentModel.opponent_bids"><code class="docutils literal notranslate"><span class="pre">BuyogOpponentModel.opponent_bids</span></code></a></li>
+<li><a class="reference internal" href="#opponent_models.BuyogOpponentModel.BuyogOpponentModel.evaluations"><code class="docutils literal notranslate"><span class="pre">BuyogOpponentModel.evaluations</span></code></a></li>
 <li><a class="reference internal" href="#opponent_models.BuyogOpponentModel.BuyogOpponentModel.name"><code class="docutils literal notranslate"><span class="pre">BuyogOpponentModel.name</span></code></a></li>
 <li><a class="reference internal" href="#opponent_models.BuyogOpponentModel.BuyogOpponentModel.update"><code class="docutils literal notranslate"><span class="pre">BuyogOpponentModel.update()</span></code></a></li>
+<li><a class="reference internal" href="#opponent_models.BuyogOpponentModel.BuyogOpponentModel.setWeight"><code class="docutils literal notranslate"><span class="pre">BuyogOpponentModel.setWeight()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1960,7 +1999,7 @@ sliding window of the most recent bids. <a class="reference internal" href="#opp
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=51b770b3"></script>
+</div><script src="../_static/documentation_options.js?v=f5cff4aa"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

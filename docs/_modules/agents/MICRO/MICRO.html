@@ -3,8 +3,10 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html">
+        <link rel="prefetch" href="../../../_static/negolog-light.svg" as="image">
+        <link rel="prefetch" href="../../../_static/negolog-dark.svg" as="image">
 
-    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+    <link rel="shortcut icon" href="../../../_static/favicon.svg"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>agents.MICRO.MICRO - NegoLog 2.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
@@ -188,6 +190,10 @@
     <div class="sidebar-container">
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../../_static/negolog-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../../_static/negolog-dark.svg" alt="Dark Logo"/>
+  </div>
   
   <span class="sidebar-brand-text">NegoLog 2.0</span>
   
@@ -273,7 +279,7 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for agents.MICRO.MICRO</h1><div class="highlight"><pre>
 <span></span><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Set</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Set</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">nenv</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">nenv</span><span class="w"> </span><span class="kn">import</span> <span class="n">Action</span><span class="p">,</span> <span class="n">Bid</span>
@@ -286,14 +292,22 @@
 <span class="sd">        **MiCRO agent by Dave de Jonge**:</span>
 <span class="sd">            MiCRO Agent concedes only when the opponent concedes. [deJonge2022]_</span>
 
+<span class="sd">            It proposes its bids one by one in the order of decreasing utility, as long as the opponent keeps making new</span>
+<span class="sd">            proposals as well: if the number of its unique proposals (*m*) is not higher than the number of the unique</span>
+<span class="sd">            offers received from the opponent (*n*), it proposes its next bid; otherwise, it repeats one of its</span>
+<span class="sd">            previous proposals randomly. It accepts an offer which is at least as good as its next bid (if</span>
+<span class="sd">            :math:`m \\leq n`) or as its lowest proposal so far (if :math:`m &gt; n`), and above the reservation value.</span>
+
 <span class="sd">        ANAC 2023 (ANL) individual utility runner-up.</span>
+
+<span class="sd">        *Note*: As in the ANAC 2023 implementation, among the bids with the same utility, a bid which has been already</span>
+<span class="sd">        offered by the opponent is proposed first.</span>
 
 <span class="sd">        .. [deJonge2022] Dave de Jonge. An analysis of the linear bilateral ANAC domains using the MiCRO benchmark strategy. In Luc De Raedt, editor, Proceedings of the Thirty-First International Joint Conference on Artificial Intelligence, IJCAI 2022, Vienna, Austria, 23-29 July 2022, pages 223–229. ijcai.org, 2022.</span>
 <span class="sd">    """</span>
-    <span class="n">my_last_bid</span><span class="p">:</span> <span class="n">nenv</span><span class="o">.</span><span class="n">Bid</span>           <span class="c1">#: My last offered bid</span>
-    <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>                      <span class="c1">#: Number of unique proposals made by me</span>
-    <span class="n">increase</span><span class="p">:</span> <span class="nb">int</span>                   <span class="c1">#: Increase amount</span>
-    <span class="n">received_bids</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="n">nenv</span><span class="o">.</span><span class="n">Bid</span><span class="p">]</span>    <span class="c1">#: Unique received bids</span>
+    <span class="n">bids</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Bid</span><span class="p">]</span>                 <span class="c1">#: All bids in the order of decreasing utility</span>
+    <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>                      <span class="c1">#: Number of the unique proposals made by the agent (m)</span>
+    <span class="n">received_bids</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="n">Bid</span><span class="p">]</span>         <span class="c1">#: Unique received bids</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -302,78 +316,65 @@
 <div class="viewcode-block" id="MICROAgent.initiate">
 <a class="viewcode-back" href="../../../api/agents.html#agents.MICRO.MICRO.MICROAgent.initiate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">initiate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">opponent_name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]):</span>
-        <span class="c1"># Set default values</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">my_last_bid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">bids</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="mi">1</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">increase</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bids</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">bids</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">received_bids</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="MICROAgent.receive_offer">
 <a class="viewcode-back" href="../../../api/agents.html#agents.MICRO.MICRO.MICROAgent.receive_offer">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">receive_offer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bid</span><span class="p">:</span> <span class="n">Bid</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
-        <span class="c1"># Store unique received bids</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">received_bids</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">bid</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="MICROAgent.act">
 <a class="viewcode-back" href="../../../api/agents.html#agents.MICRO.MICRO.MICROAgent.act">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">act</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Action</span><span class="p">:</span>
-        <span class="c1"># If MiCRO agent starts, offer the bid with the highest utility</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">last_received_bids</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">nenv</span><span class="o">.</span><span class="n">Offer</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">my_last_bid</span><span class="p">)</span>
-
-        <span class="c1"># If the opponent makes enough number of unique bid, then concede</span>
         <span class="n">ready_to_concede</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">received_bids</span><span class="p">)</span>
+        <span class="n">reservation_value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">reservation_value</span>
 
-        <span class="c1"># Next bid to offer</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">my_last_bid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">bids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="c1"># Accept if the offer is at least as good as the lowest bid that the agent is willing to propose</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">can_accept</span><span class="p">():</span>
+            <span class="n">utility</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">last_received_bids</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">utility</span>
+            <span class="n">lowest_acceptable</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bids</span><span class="p">[</span><span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bids</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)]</span> <span class="k">if</span> <span class="n">ready_to_concede</span> \
+                <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">bids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
 
-        <span class="c1"># AC_Next strategy to decide accepting or not</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">can_accept</span><span class="p">()</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">my_last_bid</span><span class="o">.</span><span class="n">utility</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">last_received_bids</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">reservation_value</span><span class="p">:</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">accept_action</span>
+            <span class="k">if</span> <span class="n">utility</span> <span class="o">&gt;</span> <span class="n">reservation_value</span> <span class="ow">and</span> <span class="n">utility</span> <span class="o">&gt;=</span> <span class="n">lowest_acceptable</span><span class="o">.</span><span class="n">utility</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">accept_action</span>
 
-        <span class="c1"># If the opponent conceded</span>
-        <span class="k">if</span> <span class="n">ready_to_concede</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">my_last_bid</span><span class="o">.</span><span class="n">utility</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">reservation_value</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">bids</span><span class="p">):</span>
-            <span class="c1"># Increase the number of unique proposals made by me</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">increase</span>
+        <span class="c1"># Propose the next bid if the opponent made enough new offers</span>
+        <span class="k">if</span> <span class="n">ready_to_concede</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bids</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">bids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">utility</span> <span class="o">&gt;</span> <span class="n">reservation_value</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">propose_received_alternative</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">+=</span> <span class="mi">1</span>
 
-            <span class="c1"># Make concession</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">my_last_bid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">bids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+            <span class="k">return</span> <span class="n">nenv</span><span class="o">.</span><span class="n">Offer</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span>
 
-<span class="w">            </span><span class="sd">''' If the opponent has not yet proposed the next bid, then check if there exists some alternative bid </span>
-<span class="sd">                with the same utility and that has been proposed by the opponent. </span>
-<span class="sd">                If we can find such a bid then that one should be proposed first.</span>
-<span class="sd">            '''</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">my_last_bid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">find_alternative_bid</span><span class="p">()</span>
+        <span class="c1"># Otherwise, repeat a random previous proposal</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">nenv</span><span class="o">.</span><span class="n">Offer</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bids</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 
-            <span class="k">return</span> <span class="n">nenv</span><span class="o">.</span><span class="n">Offer</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">my_last_bid</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="c1"># Select a random bid</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">my_last_bid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">bids</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">bids</span><span class="p">[:</span><span class="bp">self</span><span class="o">.</span><span class="n">index</span><span class="p">])</span>
-
-            <span class="k">return</span> <span class="n">nenv</span><span class="o">.</span><span class="n">Offer</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">my_last_bid</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">nenv</span><span class="o">.</span><span class="n">Offer</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bids</span><span class="p">[</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)])</span></div>
 
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">find_alternative_bid</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Bid</span><span class="p">:</span>
-        <span class="c1"># If the next bid has been already proposed by the opponent, then offer it</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">my_last_bid</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">received_bids</span><span class="p">:</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">my_last_bid</span>
+<div class="viewcode-block" id="MICROAgent.propose_received_alternative">
+<a class="viewcode-back" href="../../../api/agents.html#agents.MICRO.MICRO.MICROAgent.propose_received_alternative">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">propose_received_alternative</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            If a bid with the same utility as the next bid has been already offered by the opponent, swap it with the</span>
+<span class="sd">            next bid, so that it is proposed first.</span>
 
-        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">bids</span><span class="p">)):</span>
-            <span class="n">alternative_bid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">bids</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+<span class="sd">            :return: Nothing</span>
+<span class="sd">        """</span>
+        <span class="n">next_utility</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">utility</span>
 
-            <span class="k">if</span> <span class="n">alternative_bid</span><span class="o">.</span><span class="n">utility</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">my_last_bid</span><span class="o">.</span><span class="n">utility</span><span class="p">:</span>
-                <span class="c1"># All alternative offers have been already tested</span>
-                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">my_last_bid</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bids</span><span class="p">)):</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">bids</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">utility</span> <span class="o">!=</span> <span class="n">next_utility</span><span class="p">:</span>
+                <span class="k">break</span>
 
-            <span class="k">if</span> <span class="n">alternative_bid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">received_bids</span><span class="p">:</span>
-                <span class="c1"># Candidate bid has been not proposed yet.</span>
-                <span class="k">continue</span>
-
-            <span class="k">return</span> <span class="n">alternative_bid</span>
-
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">my_last_bid</span></div>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">bids</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">received_bids</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">bids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">index</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">bids</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bids</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">bids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">index</span><span class="p">]</span>
+                <span class="k">break</span></div>
+</div>
 
 </pre></div>
         </article>
@@ -410,7 +411,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=51b770b3"></script>
+</div><script src="../../../_static/documentation_options.js?v=f5cff4aa"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

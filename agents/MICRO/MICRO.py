@@ -1,5 +1,5 @@
 import random
-from typing import Optional, Set
+from typing import List, Optional, Set
 
 import nenv
 from nenv import Action, Bid
@@ -10,82 +10,74 @@ class MICROAgent(nenv.AbstractAgent):
         **MiCRO agent by Dave de Jonge**:
             MiCRO Agent concedes only when the opponent concedes. [deJonge2022]_
 
+            It proposes its bids one by one in the order of decreasing utility, as long as the opponent keeps making new
+            proposals as well: if the number of its unique proposals (*m*) is not higher than the number of the unique
+            offers received from the opponent (*n*), it proposes its next bid; otherwise, it repeats one of its
+            previous proposals randomly. It accepts an offer which is at least as good as its next bid (if
+            :math:`m \\leq n`) or as its lowest proposal so far (if :math:`m > n`), and above the reservation value.
+
         ANAC 2023 (ANL) individual utility runner-up.
+
+        *Note*: As in the ANAC 2023 implementation, among the bids with the same utility, a bid which has been already
+        offered by the opponent is proposed first.
 
         .. [deJonge2022] Dave de Jonge. An analysis of the linear bilateral ANAC domains using the MiCRO benchmark strategy. In Luc De Raedt, editor, Proceedings of the Thirty-First International Joint Conference on Artificial Intelligence, IJCAI 2022, Vienna, Austria, 23-29 July 2022, pages 223–229. ijcai.org, 2022.
     """
-    my_last_bid: nenv.Bid           #: My last offered bid
-    index: int                      #: Number of unique proposals made by me
-    increase: int                   #: Increase amount
-    received_bids: Set[nenv.Bid]    #: Unique received bids
+    bids: List[Bid]                 #: All bids in the order of decreasing utility
+    index: int                      #: Number of the unique proposals made by the agent (m)
+    received_bids: Set[Bid]         #: Unique received bids
 
     @property
     def name(self) -> str:
         return "MiCRO"
 
     def initiate(self, opponent_name: Optional[str]):
-        # Set default values
-        self.my_last_bid = self.preference.bids[0]
-        self.index = 1
-        self.increase = 1
+        self.bids = list(self.preference.bids)
+        self.index = 0
         self.received_bids = set()
 
     def receive_offer(self, bid: Bid, t: float):
-        # Store unique received bids
         self.received_bids.add(bid)
 
     def act(self, t: float) -> Action:
-        # If MiCRO agent starts, offer the bid with the highest utility
-        if len(self.last_received_bids) == 0:
-            return nenv.Offer(self.my_last_bid)
-
-        # If the opponent makes enough number of unique bid, then concede
         ready_to_concede = self.index <= len(self.received_bids)
+        reservation_value = self.preference.reservation_value
 
-        # Next bid to offer
-        self.my_last_bid = self.preference.bids[self.index - 1]
+        # Accept if the offer is at least as good as the lowest bid that the agent is willing to propose
+        if self.can_accept():
+            utility = self.last_received_bids[-1].utility
+            lowest_acceptable = self.bids[min(self.index, len(self.bids) - 1)] if ready_to_concede \
+                else self.bids[self.index - 1]
 
-        # AC_Next strategy to decide accepting or not
-        if self.can_accept() and self.my_last_bid.utility <= self.last_received_bids[-1] >= self.preference.reservation_value:
-            return self.accept_action
+            if utility > reservation_value and utility >= lowest_acceptable.utility:
+                return self.accept_action
 
-        # If the opponent conceded
-        if ready_to_concede and self.my_last_bid.utility > self.preference.reservation_value and self.index < len(self.preference.bids):
-            # Increase the number of unique proposals made by me
-            self.index += self.increase
+        # Propose the next bid if the opponent made enough new offers
+        if ready_to_concede and self.index < len(self.bids) and self.bids[self.index].utility > reservation_value:
+            self.propose_received_alternative()
+            self.index += 1
 
-            # Make concession
-            self.my_last_bid = self.preference.bids[self.index - 1]
+            return nenv.Offer(self.bids[self.index - 1])
 
-            ''' If the opponent has not yet proposed the next bid, then check if there exists some alternative bid 
-                with the same utility and that has been proposed by the opponent. 
-                If we can find such a bid then that one should be proposed first.
-            '''
-            self.my_last_bid = self.find_alternative_bid()
+        # Otherwise, repeat a random previous proposal
+        if self.index == 0:
+            return nenv.Offer(self.bids[0])
 
-            return nenv.Offer(self.my_last_bid)
-        else:
-            # Select a random bid
-            self.my_last_bid = self.preference.bids[0] if self.index == 1 else random.choice(self.preference.bids[:self.index])
+        return nenv.Offer(self.bids[random.randint(0, self.index - 1)])
 
-            return nenv.Offer(self.my_last_bid)
+    def propose_received_alternative(self):
+        """
+            If a bid with the same utility as the next bid has been already offered by the opponent, swap it with the
+            next bid, so that it is proposed first.
 
-    def find_alternative_bid(self) -> Bid:
-        # If the next bid has been already proposed by the opponent, then offer it
-        if self.my_last_bid in self.received_bids:
-            return self.my_last_bid
+            :return: Nothing
+        """
+        next_utility = self.bids[self.index].utility
 
-        for i in range(self.index, len(self.preference.bids)):
-            alternative_bid = self.preference.bids[i]
+        for i in range(self.index + 1, len(self.bids)):
+            if self.bids[i].utility != next_utility:
+                break
 
-            if alternative_bid.utility < self.my_last_bid.utility:
-                # All alternative offers have been already tested
-                return self.my_last_bid
-
-            if alternative_bid not in self.received_bids:
-                # Candidate bid has been not proposed yet.
-                continue
-
-            return alternative_bid
-
-        return self.my_last_bid
+            if self.bids[i] in self.received_bids:
+                self.bids[self.index], self.bids[i] = self.bids[i], self.bids[self.index]
+                break

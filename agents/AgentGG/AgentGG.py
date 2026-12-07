@@ -49,6 +49,7 @@ class AgentGG(nenv.AbstractAgent):
         self.offerRandomly = True
         self.maxOppoBidImpForMeGot = False
         self.initialTimePass = False
+        self.lastReceivedBid = None
         self.maxOppoBidImpForMe = 0.
         self.estimatedNashPoint = 0.
 
@@ -135,9 +136,9 @@ class AgentGG(nenv.AbstractAgent):
                 self.estimatedNashPoint = (1 - maxOppoBidRatioForMe) / 1.7 + maxOppoBidRatioForMe
 
                 self.maxOppoBidImpForMeGot = True
-            elif self.lastReceivedBid != self.receivedBid:  # If it is the first received bid.
-                self.initialTimePass = True
-                self.startTime = time
+        elif self.lastReceivedBid != self.receivedBid:  # If it is the first received bid.
+            self.initialTimePass = True
+            self.startTime = time
 
     def getThreshold(self, time: float):
         """
@@ -157,6 +158,10 @@ class AgentGG(nenv.AbstractAgent):
             p2 = 0.3 * (1 - self.estimatedNashPoint) + self.estimatedNashPoint
             self.offerLowerRatio = 0.9 - (0.9 - p2) / (0.5 - 0.2) * (time - 0.2)
         elif time < 0.9:
+            p1 = 0.3 * (1 - self.estimatedNashPoint) + self.estimatedNashPoint
+            p2 = 0.15 * (1 - self.estimatedNashPoint) + self.estimatedNashPoint
+            self.offerLowerRatio = p1 - (p1 - p2) / (0.9 - 0.5) * (time - 0.5)
+        elif time < 0.98:
             p1 = 0.15 * (1 - self.estimatedNashPoint) + self.estimatedNashPoint
             p2 = 0.05 * (1 - self.estimatedNashPoint) + self.estimatedNashPoint
             possibleRatio = p1 - (p1 - p2) / (0.98 - 0.9) * (time - 0.9)
@@ -288,8 +293,8 @@ class AgentGG(nenv.AbstractAgent):
         if len(bids) == 0:
             return self.preference.get_random_bid(self.offerLowerRatio)
 
-        # NOTE: Own Random object as in the original implementation, which also fixed its seed. It is not seeded by the
-        # tournament seed; thus, the sessions of this agent are not exactly reproducible.
+        # NOTE: Own Random object as in the original implementation. It is seeded by the global random module, which
+        # the tournament seeds for each session; thus, the sessions of this agent are reproducible.
         rnd = random.Random(random.getrandbits(64))
 
         return rnd.choice(bids)

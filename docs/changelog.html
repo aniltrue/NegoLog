@@ -292,7 +292,25 @@
 <h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">¶</a></h1>
 <p>All notable changes of NegoLog are documented in this file.</p>
 <section id="id1">
-<span id="200---2026-12-07"></span><h2>[2.0.0] - 2026-12-07<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<span id="201---2026-12-08"></span><h2>[2.0.1] - 2026-12-08<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<section id="fixed">
+<h3>Fixed<a class="headerlink" href="#fixed" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>BidSpace</strong>: Pareto-Frontier calculation with a floating-point tolerance.</p></li>
+<li><p>Fixes in <strong>AgentBuyog</strong>, <strong>BuyogOpponentModel</strong>, <strong>AgentGG</strong>, <strong>Atlas3</strong>, <strong>HardHeaded</strong>, <strong>IAMhaggler</strong>, <strong>LuckyAgent2022</strong>, <strong>MiCRO</strong>, <strong>NiceTitForTat</strong>, <strong>ParsAgent</strong> and <strong>ParsCat</strong>.</p></li>
+</ul>
+</section>
+<section id="changed">
+<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>AgentBuyog</strong>: The multilateral logic of the original (two opponents, the bids offered by both opponents) is kept
+via <code class="docutils literal notranslate"><span class="pre">NUMBER_OF_OPPONENTS</span></code> (1 in bilateral NegoLog sessions) and <code class="docutils literal notranslate"><span class="pre">receive_message(sender,</span> <span class="pre">bid,</span> <span class="pre">t)</span></code>. The Kalai point is
+updated at every <code class="docutils literal notranslate"><span class="pre">KALAI_UPDATE_INTERVAL</span></code> (5) offers of the opponent, instead of every offer, for large domains.</p></li>
+</ul>
+</section>
+</section>
+<section id="id2">
+<span id="200---2026-12-07"></span><h2>[2.0.0] - 2026-12-07<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <p>NegoLog 2.0 is a major revision of 1.0.2. The tournament mechanism, the log files, the opponent models and several
 agents (incl. bug fixes and the reservation value) have been reworked. Therefore, <strong>the results of 2.0 are not directly
 comparable with the results obtained by 1.0.2</strong>. See <a class="reference internal" href="#migrating-from-1-0-2">Migrating from 1.0.2</a>.</p>
@@ -873,8 +891,8 @@ replaced by <code class="docutils literal notranslate"><span class="pre">generat
 <li><p>Python 3.10 support.</p></li>
 </ul>
 </section>
-<section id="fixed">
-<h3>Fixed<a class="headerlink" href="#fixed" title="Link to this heading">¶</a></h3>
+<section id="id3">
+<span id="fixed-1"></span><h3>Fixed<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Errors raised in the agent callbacks (including <code class="docutils literal notranslate"><span class="pre">initiate</span></code>) are reported as <code class="docutils literal notranslate"><span class="pre">Error</span></code> outcome.</p></li>
 <li><p>Several Web UI and domain management bugs (e.g., manual domain generation, custom ports, missing opponent models
@@ -904,14 +922,14 @@ otherwise, the opponent name is <code class="docutils literal notranslate"><span
 </ol>
 </section>
 </section>
-<section id="id2">
-<span id="102---2025-01-31"></span><h2>[1.0.2] - 2025-01-31<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<section id="id4">
+<span id="102---2025-01-31"></span><h2>[1.0.2] - 2025-01-31<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Agent updates, macOS bug fixes and up-to-date MiCRO agent.</p></li>
 </ul>
 </section>
-<section id="id3">
-<span id="100---2024-02-27"></span><h2>[1.0.0] - 2024-02-27<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<section id="id5">
+<span id="100---2024-02-27"></span><h2>[1.0.0] - 2024-02-27<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>First release of NegoLog, presented in IJCAI 2024 Demo Track.</p></li>
 </ul>
@@ -977,7 +995,12 @@ otherwise, the opponent name is <code class="docutils literal notranslate"><span
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Changelog</a><ul>
-<li><a class="reference internal" href="#id1">[2.0.0] - 2026-12-07</a><ul>
+<li><a class="reference internal" href="#id1">[2.0.1] - 2026-12-08</a><ul>
+<li><a class="reference internal" href="#fixed">Fixed</a></li>
+<li><a class="reference internal" href="#changed">Changed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id2">[2.0.0] - 2026-12-07</a><ul>
 <li><a class="reference internal" href="#breaking-changes">Breaking Changes</a></li>
 <li><a class="reference internal" href="#changes">Changes</a><ul>
 <li><a class="reference internal" href="#core">Core</a></li>
@@ -990,12 +1013,12 @@ otherwise, the opponent name is <code class="docutils literal notranslate"><span
 </ul>
 </li>
 <li><a class="reference internal" href="#removed">Removed</a></li>
-<li><a class="reference internal" href="#fixed">Fixed</a></li>
+<li><a class="reference internal" href="#id3">Fixed</a></li>
 <li><a class="reference internal" href="#migrating-from-1-0-2">Migrating from 1.0.2</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id2">[1.0.2] - 2025-01-31</a></li>
-<li><a class="reference internal" href="#id3">[1.0.0] - 2024-02-27</a></li>
+<li><a class="reference internal" href="#id4">[1.0.2] - 2025-01-31</a></li>
+<li><a class="reference internal" href="#id5">[1.0.0] - 2024-02-27</a></li>
 </ul>
 </li>
 </ul>
@@ -1007,7 +1030,7 @@ otherwise, the opponent name is <code class="docutils literal notranslate"><span
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=51b770b3"></script>
+</div><script src="_static/documentation_options.js?v=f5cff4aa"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

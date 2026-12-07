@@ -466,22 +466,141 @@ averages.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">agents.AgentBuyog.AgentBuyog.</span></span><span class="sig-name descname"><span class="pre">AgentBuyog</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">preference</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="core.html#nenv.Preference.Preference" title="nenv.Preference.Preference"><span class="pre">Preference</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">session_time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">estimators</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="opponent_models.html#nenv.OpponentModel.AbstractOpponentModel" title="nenv.OpponentModel.AbstractOpponentModel"><span class="pre">AbstractOpponentModel</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/agents/AgentBuyog/AgentBuyog.html#AgentBuyog"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="core.html#nenv.Agent.AbstractAgent" title="nenv.Agent.AbstractAgent"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractAgent</span></code></a></p>
 <dl class="simple">
-<dt><strong>AgentBuyog</strong>:</dt><dd><p>AgentBuyog estimates the concession function of the opponent via a weighted regression on the opponent’s
-offers, and the opponent’s preferences via the Buyog opponent model. It concedes over time towards a
-minimum utility depending on the opponent’s leniency and the estimated Kalai point, and offers the bid
-closest to the Kalai point above its threshold. <a class="reference internal" href="#agents-agentbuyog-agentbuyog-agentbuyog-fujita2017" id="id2"><span>[agents-AgentBuyog-AgentBuyog-AgentBuyog-Fujita2017]</span></a></p>
+<dt><strong>AgentBuyog</strong>:</dt><dd><p>AgentBuyog estimates the concession of the opponent via a regression on the opponent’s best offers so far,
+and the opponent’s preferences via the Buyog opponent model. It concedes over time towards a minimum utility
+depending on the opponent’s leniency and the estimated Kalai point, and offers the bid closest to the best
+bid of the opponent above its threshold. <a class="reference internal" href="#agents-agentbuyog-agentbuyog-agentbuyog-fujita2017" id="id2"><span>[agents-AgentBuyog-AgentBuyog-AgentBuyog-Fujita2017]</span></a> <a class="reference internal" href="#agents-agentbuyog-agentbuyog-agentbuyog-sosale2017" id="id3"><span>[agents-AgentBuyog-AgentBuyog-AgentBuyog-Sosale2017]</span></a></p>
 </dd>
 </dl>
 <p>ANAC 2015 individual utility category finalist.</p>
-<p><strong>Note</strong>: The original agent was developed for multilateral negotiations (i.e., two opponents). Since NegoLog
-provides bilateral negotiations, the agent models a single opponent and the common bids of the opponents are
-ignored.</p>
+<p><strong>Note</strong>: The original agent was developed for multilateral negotiations with two opponents: it concedes to
+the opponent with the lowest difficulty, prefers the bids offered by both opponents, and offers the bid closest
+to the best bids of both opponents. This logic is kept for <em>NUMBER_OF_OPPONENTS</em> opponents, where the sender of
+each offer is given to <em>receive_message</em>. NegoLog sessions are bilateral, i.e., <em>NUMBER_OF_OPPONENTS = 1</em>; then,
+the agent models a single opponent. (Run bilaterally in Genius, the original handles the same opponent as two
+opponents and only models the first one, so it never leaves its initial random bidding.)</p>
+<p><strong>Note</strong>: The Kalai point and the difficulty of the opponent are updated at every <em>KALAI_UPDATE_INTERVAL</em>
+offers of the opponent, instead of every offer in the original, since the calculation of the Kalai point is
+expensive in large domains. The original ends the negotiation if its threshold is below its reservation value
+under a discount factor; NegoLog has no discount factor.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-agentbuyog-agentbuyog-agentbuyog-fujita2017" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">agents-AgentBuyog-AgentBuyog-AgentBuyog-Fujita2017</a><span class="fn-bracket">]</span></span>
 <p>Fujita, K., Aydoğan, R., Baarslag, T., Hindriks, K., Ito, T., Jonker, C. (2017). The Sixth Automated Negotiating Agents Competition (ANAC 2015). In: Fujita, K., et al. Modern Approaches to Agent-based Complex Automated Negotiation. Studies in Computational Intelligence, vol 674. Springer, Cham. <a class="reference external" href="https://doi.org/10.1007/978-3-319-51563-2_9">https://doi.org/10.1007/978-3-319-51563-2_9</a></p>
 </div>
+<div class="citation" id="agents-agentbuyog-agentbuyog-agentbuyog-sosale2017" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">agents-AgentBuyog-AgentBuyog-AgentBuyog-Sosale2017</a><span class="fn-bracket">]</span></span>
+<p>Sosale, B., Satish, S., An, B. (2017). Agent Buyog: A Negotiation Strategy for Tri-Party Multi Issue Negotiation. In: Fujita, K., et al. Modern Approaches to Agent-based Complex Automated Negotiation. Studies in Computational Intelligence, vol 674. Springer, Cham. <a class="reference external" href="https://doi.org/10.1007/978-3-319-51563-2_14">https://doi.org/10.1007/978-3-319-51563-2_14</a></p>
 </div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.NUMBER_OF_OPPONENTS">
+<span class="sig-name descname"><span class="pre">NUMBER_OF_OPPONENTS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.NUMBER_OF_OPPONENTS" title="Link to this definition">¶</a></dt>
+<dd><p>Number of opponents (2 in the original; 1 in bilateral NegoLog sessions)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.KALAI_UPDATE_INTERVAL">
+<span class="sig-name descname"><span class="pre">KALAI_UPDATE_INTERVAL</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.KALAI_UPDATE_INTERVAL" title="Link to this definition">¶</a></dt>
+<dd><p>The Kalai point is updated at every given number of offers (1 in the original)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.BILATERAL_SENDER">
+<span class="sig-name descname"><span class="pre">BILATERAL_SENDER</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'OpponentAgent'</span></span><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.BILATERAL_SENDER" title="Link to this definition">¶</a></dt>
+<dd><p>The ID of the opponent in bilateral sessions</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.alphaDefault">
+<span class="sig-name descname"><span class="pre">alphaDefault</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.alphaDefault" title="Link to this definition">¶</a></dt>
+<dd><p>Initial estimate of the first parameter of the regression</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.betaDefault">
+<span class="sig-name descname"><span class="pre">betaDefault</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.betaDefault" title="Link to this definition">¶</a></dt>
+<dd><p>Initial estimate of the second parameter of the regression</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.minimumHistorySize">
+<span class="sig-name descname"><span class="pre">minimumHistorySize</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.minimumHistorySize" title="Link to this definition">¶</a></dt>
+<dd><p>Minimum number of offers of an opponent for the regression</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.maxWeightForBidPoint">
+<span class="sig-name descname"><span class="pre">maxWeightForBidPoint</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.maxWeightForBidPoint" title="Link to this definition">¶</a></dt>
+<dd><p>Weight of the data points of the regression</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.leniencyAdjuster">
+<span class="sig-name descname"><span class="pre">leniencyAdjuster</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.leniencyAdjuster" title="Link to this definition">¶</a></dt>
+<dd><p>Adjustment of the leniency</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.domainWeightController">
+<span class="sig-name descname"><span class="pre">domainWeightController</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.domainWeightController" title="Link to this definition">¶</a></dt>
+<dd><p>Weight of the domain competitiveness in the difficulty</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.timeConcessionController">
+<span class="sig-name descname"><span class="pre">timeConcessionController</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.timeConcessionController" title="Link to this definition">¶</a></dt>
+<dd><p>Concession exponent over time</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.lastSecondConcessionFactor">
+<span class="sig-name descname"><span class="pre">lastSecondConcessionFactor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.lastSecondConcessionFactor" title="Link to this definition">¶</a></dt>
+<dd><p>Factor of the threshold in the last rounds</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.kalaiPointCorrection">
+<span class="sig-name descname"><span class="pre">kalaiPointCorrection</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.kalaiPointCorrection" title="Link to this definition">¶</a></dt>
+<dd><p>Correction of a low estimated Kalai point</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.opponents">
+<span class="sig-name descname"><span class="pre">opponents</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">OpponentInfo</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.opponents" title="Link to this definition">¶</a></dt>
+<dd><p>The information about each opponent (infoA, infoB in the original)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.myBidHistory">
+<span class="sig-name descname"><span class="pre">myBidHistory</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">BidHistory</span></span><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.myBidHistory" title="Link to this definition">¶</a></dt>
+<dd><p>Own offers</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.AandBscommonBids">
+<span class="sig-name descname"><span class="pre">AandBscommonBids</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">BidHistory</span></span><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.AandBscommonBids" title="Link to this definition">¶</a></dt>
+<dd><p>The bids offered by all opponents</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.totalHistory">
+<span class="sig-name descname"><span class="pre">totalHistory</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">BidHistory</span></span><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.totalHistory" title="Link to this definition">¶</a></dt>
+<dd><p>All offers in the negotiation</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.initialized">
+<span class="sig-name descname"><span class="pre">initialized</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.initialized" title="Link to this definition">¶</a></dt>
+<dd><p>Whether all opponents are known</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.numberOfRounds">
+<span class="sig-name descname"><span class="pre">numberOfRounds</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.numberOfRounds" title="Link to this definition">¶</a></dt>
+<dd><p>Number of rounds so far</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.initiate">
 <span class="sig-name descname"><span class="pre">initiate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">opponent_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/agents/AgentBuyog/AgentBuyog.html#AgentBuyog.initiate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.initiate" title="Link to this definition">¶</a></dt>
@@ -504,6 +623,17 @@ You should initiate your agent in this method. Do not use constructor.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>The name of Agent as string</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.infoA">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">infoA</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">OpponentInfo</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.infoA" title="Link to this definition">¶</a></dt>
+<dd><p>The information about the first opponent (the only opponent in bilateral sessions)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>OpponentInfo of the first opponent, or <em>None</em> before its first offer</p>
 </dd>
 </dl>
 </dd></dl>
@@ -542,6 +672,67 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.allDifficultiesKnown">
+<span class="sig-name descname"><span class="pre">allDifficultiesKnown</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../_modules/agents/AgentBuyog/AgentBuyog.html#AgentBuyog.allDifficultiesKnown"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.allDifficultiesKnown" title="Link to this definition">¶</a></dt>
+<dd><p>Whether all opponents are known and their difficulties are estimated</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether the difficulties of all opponents are known</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.getBestBidFromList">
+<span class="sig-name descname"><span class="pre">getBestBidFromList</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bidsInWindow</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">BidDetails</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">BidDetails</span></span></span><a class="reference internal" href="../_modules/agents/AgentBuyog/AgentBuyog.html#AgentBuyog.getBestBidFromList"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.getBestBidFromList" title="Link to this definition">¶</a></dt>
+<dd><p>Select a random bid until the difficulties of all opponents are known; then, the closest bid to the Kalai
+targets of the opponents</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>bidsInWindow</strong> – The bids above the threshold</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Selected bid</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.findNearestBidToKalai">
+<span class="sig-name descname"><span class="pre">findNearestBidToKalai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bidsInWindow</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">BidDetails</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kalaiPoints</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">BidDetails</span></span></span><a class="reference internal" href="../_modules/agents/AgentBuyog/AgentBuyog.html#AgentBuyog.findNearestBidToKalai"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.findNearestBidToKalai" title="Link to this definition">¶</a></dt>
+<dd><p>Find the closest bid to the given utilities of the opponents (the first one in a tie)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bidsInWindow</strong> – The candidate bids</p></li>
+<li><p><strong>kalaiPoints</strong> – The target utility of each opponent (1 for each opponent in the original)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The closest bid</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.getDistance">
+<span class="sig-name descname"><span class="pre">getDistance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">BidDetails</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kalaiPoints</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="../_modules/agents/AgentBuyog/AgentBuyog.html#AgentBuyog.getDistance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.getDistance" title="Link to this definition">¶</a></dt>
+<dd><p>The distance of the estimated utilities of the opponents to their targets, weighted by their easiness
+(i.e., one minus the difficulty)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bid</strong> – The bid</p></li>
+<li><p><strong>kalaiPoints</strong> – The target utility of each opponent</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The distance</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.receive_offer">
 <span class="sig-name descname"><span class="pre">receive_offer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="core.html#nenv.Bid.Bid" title="nenv.Bid.Bid"><span class="pre">Bid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/agents/AgentBuyog/AgentBuyog.html#AgentBuyog.receive_offer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.receive_offer" title="Link to this definition">¶</a></dt>
 <dd><p>This method is called when a bid received from the opponent. Implement your strategy in this method.</p>
@@ -550,6 +741,108 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>bid</strong> – Received bid from the opponent</p></li>
 <li><p><strong>t</strong> – Current negotiation time</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Nothing</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.receive_message">
+<span class="sig-name descname"><span class="pre">receive_message</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sender</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="core.html#nenv.Bid.Bid" title="nenv.Bid.Bid"><span class="pre">Bid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/agents/AgentBuyog/AgentBuyog.html#AgentBuyog.receive_message"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.receive_message" title="Link to this definition">¶</a></dt>
+<dd><p>Process an offer (or the accepted bid) of an opponent, as <em>receiveMessage</em> in the original.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sender</strong> – The ID of the opponent</p></li>
+<li><p><strong>bid</strong> – The offered (or accepted) bid</p></li>
+<li><p><strong>t</strong> – Negotiation time</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Nothing</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.updateCommonBids">
+<span class="sig-name descname"><span class="pre">updateCommonBids</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sender</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="core.html#nenv.Bid.Bid" title="nenv.Bid.Bid"><span class="pre">Bid</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/agents/AgentBuyog/AgentBuyog.html#AgentBuyog.updateCommonBids"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.updateCommonBids" title="Link to this definition">¶</a></dt>
+<dd><p>Add the bid into the common bids if all other opponents have offered it</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sender</strong> – The ID of the opponent which offered the bid</p></li>
+<li><p><strong>bid</strong> – The offered bid</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Nothing</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.updateOpponentModel">
+<span class="sig-name descname"><span class="pre">updateOpponentModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">senderInfo</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">OpponentInfo</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/agents/AgentBuyog/AgentBuyog.html#AgentBuyog.updateOpponentModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.updateOpponentModel" title="Link to this definition">¶</a></dt>
+<dd><p>Update the opponent model, and the domain competitiveness and the difficulty of the opponent</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>senderInfo</strong> – The information about the opponent</p></li>
+<li><p><strong>t</strong> – Negotiation time</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Nothing</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.estimateLeniency">
+<span class="sig-name descname"><span class="pre">estimateLeniency</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">senderInfo</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">OpponentInfo</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="../_modules/agents/AgentBuyog/AgentBuyog.html#AgentBuyog.estimateLeniency"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.estimateLeniency" title="Link to this definition">¶</a></dt>
+<dd><p>Estimate the leniency of the opponent from the slope of its concession, which is fitted on its offers.
+Before <em>minimumHistorySize</em> offers, the leniency is -1.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>senderInfo</strong> – The information about the opponent</p></li>
+<li><p><strong>t</strong> – Negotiation time</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The leniency of the opponent</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.initializeOpponentInfo">
+<span class="sig-name descname"><span class="pre">initializeOpponentInfo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sender</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/agents/AgentBuyog/AgentBuyog.html#AgentBuyog.initializeOpponentInfo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.initializeOpponentInfo" title="Link to this definition">¶</a></dt>
+<dd><p>Create the information about a new opponent</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>sender</strong> – The ID of the opponent</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Nothing</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agents.AgentBuyog.AgentBuyog.AgentBuyog.updateOpponentBidHistory">
+<span class="sig-name descname"><span class="pre">updateOpponentBidHistory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">opponent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">OpponentInfo</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="core.html#nenv.Bid.Bid" title="nenv.Bid.Bid"><span class="pre">Bid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/agents/AgentBuyog/AgentBuyog.html#AgentBuyog.updateOpponentBidHistory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.updateOpponentBidHistory" title="Link to this definition">¶</a></dt>
+<dd><p>Add the offer into the offers and the best offers of the opponent</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>opponent</strong> – The information about the opponent</p></li>
+<li><p><strong>bid</strong> – The offered bid</p></li>
+<li><p><strong>t</strong> – Negotiation time</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -571,13 +864,13 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 <dt><strong>AgentGG by Shaobo Xu</strong>:</dt><dd><p>AgentGG applies a frequentist opponent model to estimate both self and opponent preferences. So, it
 considers the importance of a bid instead of its utility. Besides, it randomly selects a bid based on both
 estimated self and opponent preferences. It also applies a time-based approach for the bidding strategy.
-<a class="reference internal" href="#agents-agentgg-agentgg-agentgg-aydogan2020" id="id3"><span>[agents-AgentGG-AgentGG-AgentGG-Aydogan2020]</span></a></p>
+<a class="reference internal" href="#agents-agentgg-agentgg-agentgg-aydogan2020" id="id4"><span>[agents-AgentGG-AgentGG-AgentGG-Aydogan2020]</span></a></p>
 </dd>
 </dl>
 <p>ANAC 2019 individual utility category winner.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-agentgg-agentgg-agentgg-aydogan2020" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">agents-AgentGG-AgentGG-AgentGG-Aydogan2020</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">agents-AgentGG-AgentGG-AgentGG-Aydogan2020</a><span class="fn-bracket">]</span></span>
 <p>Aydoğan, R. et al. (2020). Challenges and Main Results of the Automated Negotiating Agents Competition (ANAC) 2019. In: Bassiliades, N., Chalkiadakis, G., de Jonge, D. (eds) Multi-Agent Systems and Agreement Technologies. EUMAS AT 2020 2020. Lecture Notes in Computer Science(), vol 12520. Springer, Cham. &lt;<a class="reference external" href="https://doi.org/10.1007/978-3-030-66412-1_23">https://doi.org/10.1007/978-3-030-66412-1_23</a>&gt;</p>
 </div>
 </div>
@@ -916,13 +1209,13 @@ preferences of the opponent in account.</p>
 utilities of the received offers. It compromises towards this estimated maximum utility by the end of the
 negotiation, and it limits its concession when the opponent is not cooperative. The acceptance is
 probabilistic. If the opponent has already offered bids above its target utility, it offers one of them;
-otherwise, it searches a random bid above its bidding target. <a class="reference internal" href="#agents-agentk-agentk-agentk-kawaguchi2012" id="id4"><span>[agents-AgentK-AgentK-AgentK-Kawaguchi2012]</span></a></p>
+otherwise, it searches a random bid above its bidding target. <a class="reference internal" href="#agents-agentk-agentk-agentk-kawaguchi2012" id="id5"><span>[agents-AgentK-AgentK-AgentK-Kawaguchi2012]</span></a></p>
 </dd>
 </dl>
 <p>ANAC 2010 winner.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-agentk-agentk-agentk-kawaguchi2012" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">agents-AgentK-AgentK-AgentK-Kawaguchi2012</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">agents-AgentK-AgentK-AgentK-Kawaguchi2012</a><span class="fn-bracket">]</span></span>
 <p>Kawaguchi, S., Fujita, K., Ito, T. (2012). AgentK: Compromising Strategy Based on Estimated Maximum Utility for Automated Negotiating Agents. In: Ito, T., Zhang, M., Robu, V., Fatima, S., Matsuo, T. (eds) New Trends in Agent-Based Complex Automated Negotiations. Studies in Computational Intelligence, vol 383. Springer, Berlin, Heidelberg. &lt;<a class="reference external" href="https://doi.org/10.1007/978-3-642-24696-8_8">https://doi.org/10.1007/978-3-642-24696-8_8</a>&gt;</p>
 </div>
 </div>
@@ -1123,7 +1416,7 @@ probability of the received offer.</p>
 <dt><strong>AgentKN by Keita Nakamura</strong>:</dt><dd><p>AgentKN searches 10 bids that maximize its own utility via Simulated Annealing, and offers the one with the
 best score, which combines its own utility with how frequently the opponent has offered the values of the
 bid. It accepts an offer whose utility exceeds a threshold that concedes over time towards the estimated
-maximum utility that the opponent may offer. <a class="reference internal" href="#agents-agentkn-agentkn-agentkn-aydogan2021" id="id5"><span>[agents-AgentKN-AgentKN-AgentKN-Aydogan2021]</span></a></p>
+maximum utility that the opponent may offer. <a class="reference internal" href="#agents-agentkn-agentkn-agentkn-aydogan2021" id="id6"><span>[agents-AgentKN-AgentKN-AgentKN-Aydogan2021]</span></a></p>
 <p>In searching the local-optimal bids, it searches 10 bids that maximize its own utility while randomly
 shifting the initial bid. Then, it sorts these bids by the following score:
 <span class="math notranslate nohighlight">\(utility + 0.1^{\log_{10} frequency + 1} \cdot frequency \cdot utility\)</span>, where <em>utility</em> is its own
@@ -1144,7 +1437,7 @@ deviation of the utilities of the opponent’s offers.</p>
 <p>ANAC 2017 Nash product category runner-up.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-agentkn-agentkn-agentkn-aydogan2021" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">agents-AgentKN-AgentKN-AgentKN-Aydogan2021</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">agents-AgentKN-AgentKN-AgentKN-Aydogan2021</a><span class="fn-bracket">]</span></span>
 <p>Reyhan Aydoğan, Katsuhide Fujita, Tim Baarslag, Catholijn M. Jonker, and Takayuki Ito. ANAC 2017: Repeated multilateral negotiation league. In Advances in Auto- mated Negotiations, pages 101–115, Singapore, 2021. Springer Singapore.</p>
 </div>
 </div>
@@ -1239,13 +1532,13 @@ bid when it reaches the lowest bid it allows. It slowly allows lower bids over t
 negotiation time, one utility level in each 0.1 of the time; after that, depending on whether the opponent
 offers better bids. The bids for the extension are selected by the value frequencies of the opponent’s bids.
 It repeats its last bid once the opponent has offered it, and offers the best received bid at the very end.
-<a class="reference internal" href="#agents-agentlg-agentlg-agentlg-williams2014" id="id6"><span>[agents-AgentLG-AgentLG-AgentLG-Williams2014]</span></a></p>
+<a class="reference internal" href="#agents-agentlg-agentlg-agentlg-williams2014" id="id7"><span>[agents-AgentLG-AgentLG-AgentLG-Williams2014]</span></a></p>
 </dd>
 </dl>
 <p>ANAC 2012 runner-up.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-agentlg-agentlg-agentlg-williams2014" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">agents-AgentLG-AgentLG-AgentLG-Williams2014</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id7">agents-AgentLG-AgentLG-AgentLG-Williams2014</a><span class="fn-bracket">]</span></span>
 <p>Williams, C.R., Robu, V., Gerding, E.H., Jennings, N.R. (2014). An Overview of the Results and Insights from the Third Automated Negotiating Agents Competition (ANAC2012). In: Marsa-Maestre, I., Lopez-Carmona, M., Ito, T., Zhang, M., Bai, Q., Fujita, K. (eds) Novel Insights in Agent-based Complex Automated Negotiation. Studies in Computational Intelligence, vol 535. Springer, Tokyo. &lt;<a class="reference external" href="https://doi.org/10.1007/978-4-431-54758-7_9">https://doi.org/10.1007/978-4-431-54758-7_9</a>&gt;</p>
 </div>
 </div>
@@ -1375,7 +1668,7 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 <dl>
 <dt><strong>AhBuNeAgent by Ahmet Burak Yıldırım</strong>:</dt><dd><p>AhBuNeAgent uses the most-desired known outcome as a reference, and modifies the content of the bid with a
 fixed time-based concession, considering the estimated issue importance ranks. The Importance Map opponent
-model (a frequentist approach) estimates both self and opponent preferences. <a class="reference internal" href="#agents-ahbuneagent-ahbuneagent-ahbuneagent-yildirim2023" id="id7"><span>[agents-AhBuNeAgent-AhBuNeAgent-AhBuNeAgent-Yildirim2023]</span></a></p>
+model (a frequentist approach) estimates both self and opponent preferences. <a class="reference internal" href="#agents-ahbuneagent-ahbuneagent-ahbuneagent-yildirim2023" id="id8"><span>[agents-AhBuNeAgent-AhBuNeAgent-AhBuNeAgent-Yildirim2023]</span></a></p>
 <p>The proposed heuristic-based bidding strategy checks whether it has sufficient orderings to reason about its
 complete preferences and accordingly decides whether to sacrifice some utility in return for preference
 elicitation. While making an offer, it uses the most-desired known outcome as a reference and modifies the
@@ -1392,7 +1685,7 @@ to make a safe offers.</p>
 <p>ANAC 2020 individual utility category winner.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-ahbuneagent-ahbuneagent-ahbuneagent-yildirim2023" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id7">agents-AhBuNeAgent-AhBuNeAgent-AhBuNeAgent-Yildirim2023</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">agents-AhBuNeAgent-AhBuNeAgent-AhBuNeAgent-Yildirim2023</a><span class="fn-bracket">]</span></span>
 <p>Yıldırım, A.B., Sunman, N., Aydoğan, R. (2023). AhBuNe Agent: Winner of the Eleventh International Automated Negotiating Agent Competition (ANAC 2020). In: Hadfi, R., Aydoğan, R., Ito, T., Arisaka, R. (eds) Recent Advances in Agent-Based Negotiation: Applications and Competition Challenges. IJCAI 2022. Studies in Computational Intelligence, vol 1092. Springer, Singapore. &lt;<a class="reference external" href="https://doi.org/10.1007/978-981-99-0561-4_6">https://doi.org/10.1007/978-981-99-0561-4_6</a>&gt;</p>
 </div>
 </div>
@@ -1768,13 +2061,13 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">agents.AntHeart.AntHeartAgent.</span></span><span class="sig-name descname"><span class="pre">AntHeartAgent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">preference</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="core.html#nenv.Preference.Preference" title="nenv.Preference.Preference"><span class="pre">Preference</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">session_time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">estimators</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="opponent_models.html#nenv.OpponentModel.AbstractOpponentModel" title="nenv.OpponentModel.AbstractOpponentModel"><span class="pre">AbstractOpponentModel</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/agents/AntHeart/AntHeartAgent.html#AntHeartAgent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.AntHeart.AntHeartAgent.AntHeartAgent" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="core.html#nenv.Agent.AbstractAgent" title="nenv.Agent.AbstractAgent"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractAgent</span></code></a></p>
 <dl class="simple">
-<dt><strong>AntHeartAgent by Kaiyou Lei, Qiuhui Shi, Daqian Li, Qisong Sun and Hang Liu</strong>:</dt><dd><p>AntHeartAgent extends the MiCRO strategy <a class="reference internal" href="#agents-antheart-antheartagent-antheartagent-dejonge2022" id="id8"><span>[agents-AntHeart-AntHeartAgent-AntHeartAgent-deJonge2022]</span></a>: it proposes its bids one by one in the order of
+<dt><strong>AntHeartAgent by Kaiyou Lei, Qiuhui Shi, Daqian Li, Qisong Sun and Hang Liu</strong>:</dt><dd><p>AntHeartAgent extends the MiCRO strategy <a class="reference internal" href="#agents-antheart-antheartagent-antheartagent-dejonge2022" id="id9"><span>[agents-AntHeart-AntHeartAgent-AntHeartAgent-deJonge2022]</span></a>: it proposes its bids one by one in the order of
 decreasing utility, as long as the opponent keeps making new proposals as well; otherwise, it repeats one of
 its previous proposals. After half of the time, it may skip a bid to propose the one with the higher
 estimated utility for the opponent. After 90% of the time, it concedes in larger steps (<em>MaCRO</em>, 10 bids by
 default) in a domain with more than 30 bids. It accepts an offer which is at least as good as its next
 proposal (or its last proposal if the opponent has not made enough new proposals). With learning, it
-enlarges the MaCRO step after the failed negotiations with the same opponent. <a class="reference internal" href="#agents-antheart-antheartagent-antheartagent-anac2023" id="id9"><span>[agents-AntHeart-AntHeartAgent-AntHeartAgent-ANAC2023]</span></a></p>
+enlarges the MaCRO step after the failed negotiations with the same opponent. <a class="reference internal" href="#agents-antheart-antheartagent-antheartagent-anac2023" id="id10"><span>[agents-AntHeart-AntHeartAgent-AntHeartAgent-ANAC2023]</span></a></p>
 </dd>
 </dl>
 <p>ANAC 2023 (ANL) social welfare winner (Ant Group).</p>
@@ -1787,11 +2080,11 @@ to 20. Without learning, the default MaCRO step (10) is used.</p>
 frequency model of the ANL template agent. The index of the bid to propose is limited to the worst bid.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-antheart-antheartagent-antheartagent-dejonge2022" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">agents-AntHeart-AntHeartAgent-AntHeartAgent-deJonge2022</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id9">agents-AntHeart-AntHeartAgent-AntHeartAgent-deJonge2022</a><span class="fn-bracket">]</span></span>
 <p>Dave de Jonge. An analysis of the linear bilateral ANAC domains using the MiCRO benchmark strategy. In Luc De Raedt, editor, Proceedings of the Thirty-First International Joint Conference on Artificial Intelligence, IJCAI 2022, Vienna, Austria, 23-29 July 2022, pages 223–229. ijcai.org, 2022.</p>
 </div>
 <div class="citation" id="agents-antheart-antheartagent-antheartagent-anac2023" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id9">agents-AntHeart-AntHeartAgent-AntHeartAgent-ANAC2023</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id10">agents-AntHeart-AntHeartAgent-AntHeartAgent-ANAC2023</a><span class="fn-bracket">]</span></span>
 <p>ANAC 2023 Automated Negotiation League (ANL) results. &lt;<a class="reference external" href="https://web.tuat.ac.jp/~katfuji/ANAC2023/">https://web.tuat.ac.jp/~katfuji/ANAC2023/</a>&gt;</p>
 </div>
 </div>
@@ -2080,8 +2373,8 @@ into <em>storage_dir</em> in this method.</p>
 <dl>
 <dt><strong>Atlas3 agent by Akiyuki Mori</strong>:</dt><dd><p>Atlas3 agent searches bids based on relative utility for linear utility spaces, and replaces the issue values
 based on the frequency of the opponent’s bidding history. Its concession function has a lower limit derived
-from the expected utility of an evolutionary stable strategy. <a class="reference internal" href="#agents-atlas3-atlas3agent-atlas3agent-mori2017" id="id10"><span>[agents-Atlas3-Atlas3Agent-Atlas3Agent-Mori2017]</span></a></p>
-<p>In <a class="reference internal" href="#agents-atlas3-atlas3agent-atlas3agent-mori2015" id="id11"><span>[agents-Atlas3-Atlas3Agent-Atlas3Agent-Mori2015]</span></a>, an estimated expected utility is derived to estimate an appropriate lower limit of the
+from the expected utility of an evolutionary stable strategy. <a class="reference internal" href="#agents-atlas3-atlas3agent-atlas3agent-mori2017" id="id11"><span>[agents-Atlas3-Atlas3Agent-Atlas3Agent-Mori2017]</span></a></p>
+<p>In <a class="reference internal" href="#agents-atlas3-atlas3agent-atlas3agent-mori2015" id="id12"><span>[agents-Atlas3-Atlas3Agent-Atlas3Agent-Mori2015]</span></a>, an estimated expected utility is derived to estimate an appropriate lower limit of the
 concession function for bilateral multi-issue closed bargaining games. Atlas3 extends this concession function
 for multi-lateral multi-issue closed bargaining games.</p>
 </dd>
@@ -2089,11 +2382,11 @@ for multi-lateral multi-issue closed bargaining games.</p>
 <p>ANAC 2015 individual utility &amp; nash product category winner.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-atlas3-atlas3agent-atlas3agent-mori2017" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id10">agents-Atlas3-Atlas3Agent-Atlas3Agent-Mori2017</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id11">agents-Atlas3-Atlas3Agent-Atlas3Agent-Mori2017</a><span class="fn-bracket">]</span></span>
 <p>Mori, A., Ito, T. (2017). Atlas3: A Negotiating Agent Based on Expecting Lower Limit of Concession Function. In: Fujita, K., et al. Modern Approaches to Agent-based Complex Automated Negotiation. Studies in Computational Intelligence, vol 674. Springer, Cham. &lt;<a class="reference external" href="https://doi.org/10.1007/978-3-319-51563-2_11">https://doi.org/10.1007/978-3-319-51563-2_11</a>&gt;</p>
 </div>
 <div class="citation" id="agents-atlas3-atlas3agent-atlas3agent-mori2015" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id11">agents-Atlas3-Atlas3Agent-Atlas3Agent-Mori2015</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id12">agents-Atlas3-Atlas3Agent-Atlas3Agent-Mori2015</a><span class="fn-bracket">]</span></span>
 <p>Mori, A., &amp; Ito, T. (2015). A compromising strategy based on expected utility of evolutionary stable strategy in bilateral closed bargaining problem. Proceedings of agent-based complex automated negotiations, 58-65.</p>
 </div>
 </div>
@@ -2183,25 +2476,25 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">agents.boulware.Boulware.</span></span><span class="sig-name descname"><span class="pre">BoulwareAgent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">preference</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="core.html#nenv.Preference.Preference" title="nenv.Preference.Preference"><span class="pre">Preference</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">session_time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">estimators</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="opponent_models.html#nenv.OpponentModel.AbstractOpponentModel" title="nenv.OpponentModel.AbstractOpponentModel"><span class="pre">AbstractOpponentModel</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/agents/boulware/Boulware.html#BoulwareAgent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.boulware.Boulware.BoulwareAgent" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="core.html#nenv.Agent.AbstractAgent" title="nenv.Agent.AbstractAgent"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractAgent</span></code></a></p>
 <dl class="simple">
-<dt><strong>Boulware</strong>:</dt><dd><p>A time-based concession agent <a class="reference internal" href="#agents-boulware-boulware-boulwareagent-faratin1998" id="id12"><span>[agents-boulware-Boulware-BoulwareAgent-Faratin1998]</span></a> which concedes slowly at the beginning and quickly near the
+<dt><strong>Boulware</strong>:</dt><dd><p>A time-based concession agent <a class="reference internal" href="#agents-boulware-boulware-boulwareagent-faratin1998" id="id13"><span>[agents-boulware-Boulware-BoulwareAgent-Faratin1998]</span></a> which concedes slowly at the beginning and quickly near the
 deadline. Its target utility follows a Bézier curve from 1.0 to 0.4 (or the reservation value, if higher),
 and it offers the bid closest to the target utility. It accepts an offer whose utility is at least its
-target utility. <a class="reference internal" href="#agents-boulware-boulware-boulwareagent-vahidov2017" id="id13"><span>[agents-boulware-Boulware-BoulwareAgent-Vahidov2017]</span></a></p>
+target utility. <a class="reference internal" href="#agents-boulware-boulware-boulwareagent-vahidov2017" id="id14"><span>[agents-boulware-Boulware-BoulwareAgent-Vahidov2017]</span></a></p>
 </dd>
 </dl>
-<p><strong>Target Utility Calculation</strong> based on <a class="reference internal" href="#agents-boulware-boulware-boulwareagent-vahidov2017" id="id14"><span>[agents-boulware-Boulware-BoulwareAgent-Vahidov2017]</span></a>:</p>
+<p><strong>Target Utility Calculation</strong> based on <a class="reference internal" href="#agents-boulware-boulware-boulwareagent-vahidov2017" id="id15"><span>[agents-boulware-Boulware-BoulwareAgent-Vahidov2017]</span></a>:</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[ \begin{align}\begin{aligned}{TU} = (1 - t)^2 P_0 + 2 (1 - t) t P_1 + t^2 P_2\\P_1 \geq (P_0 + P_2) / 2\end{aligned}\end{align} \]</div>
 </div>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-boulware-boulware-boulwareagent-faratin1998" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id12">agents-boulware-Boulware-BoulwareAgent-Faratin1998</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id13">agents-boulware-Boulware-BoulwareAgent-Faratin1998</a><span class="fn-bracket">]</span></span>
 <p>Peyman Faratin, Carles Sierra, and Nick R. Jennings. 1998. Negotiation decision functions for autonomous agents. Robotics and Autonomous Systems 24, 3 (1998), 159–182.</p>
 </div>
 <div class="citation" id="agents-boulware-boulware-boulwareagent-vahidov2017" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>agents-boulware-Boulware-BoulwareAgent-Vahidov2017<span class="fn-bracket">]</span></span>
-<span class="backrefs">(<a role="doc-backlink" href="#id13">1</a>,<a role="doc-backlink" href="#id14">2</a>)</span>
+<span class="backrefs">(<a role="doc-backlink" href="#id14">1</a>,<a role="doc-backlink" href="#id15">2</a>)</span>
 <p>Rustam M. Vahidov, Gregory E. Kersten, and Bo Yu. 2017. Human-Agent Ne-gotiations: The Impact Agents’ Concession Schedule and Task Complexity onAgreements. In 50th Hawaii International Conference on System Sciences, HICSS2017, Tung Bui (Ed.). ScholarSpace / AIS Electronic Library (AISeL), Hawaii, 1–9</p>
 </div>
 </div>
@@ -2312,7 +2605,7 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 <dt><strong>Caduceus agent by Taha Güneş</strong>:</dt><dd><p>Caduceus combines a portfolio of negotiation experts (ParsAgent, RandomDance, Kawaii, Atlas3 and
 Caduceus2015) to decide what to bid and what to accept. It offers its best bid until 0.83 of the time;
 then, the experts vote by their expertise scores, and one of the suggested bids is picked stochastically
-(i.e., incremental portfolio). <a class="reference internal" href="#agents-caduceus-caduceus-caduceus-gunes2017" id="id15"><span>[agents-Caduceus-Caduceus-Caduceus-Gunes2017]</span></a></p>
+(i.e., incremental portfolio). <a class="reference internal" href="#agents-caduceus-caduceus-caduceus-gunes2017" id="id16"><span>[agents-Caduceus-Caduceus-Caduceus-Gunes2017]</span></a></p>
 <p>Inspired from the ideas such as <em>“algorithm portfolio”</em>, <em>“mixture of experts”</em>, and <em>“genetic algorithm”</em>,
 this agent presents two novel negotiation strategies, which combine multiple negotiation experts to decide
 what to bid and what to accept during the negotiation. In the first approach namely incremental portfolio,
@@ -2327,7 +2620,7 @@ Negotiation Competition in terms of the obtained average individual utility.</p>
 <p>ANAC 2016 individual utility category winner.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-caduceus-caduceus-caduceus-gunes2017" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id15">agents-Caduceus-Caduceus-Caduceus-Gunes2017</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id16">agents-Caduceus-Caduceus-Caduceus-Gunes2017</a><span class="fn-bracket">]</span></span>
 <p>Güneş, T.D., Arditi, E., Aydoğan, R. (2017). Collective Voice of Experts in Multilateral Negotiation. In: An, B., Bazzan, A., Leite, J., Villata, S., van der Torre, L. (eds) PRIMA 2017: Principles and Practice of Multi-Agent Systems. PRIMA 2017. Lecture Notes in Computer Science(), vol 10621. Springer, Cham. &lt;<a class="reference external" href="https://doi.org/10.1007/978-3-319-69131-2_27">https://doi.org/10.1007/978-3-319-69131-2_27</a>&gt;</p>
 </div>
 </div>
@@ -2419,12 +2712,12 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 <dl class="simple">
 <dt><strong>Caduceus2015 by Taha Güneş</strong>:</dt><dd><p>Caduceus2015 is developed as a sub-agent (expert) for Caduceus agent. It offers its best bid until 0.83 of
 the time; then, it generates counter offers around the estimated Nash bid, using the estimated opponent
-preferences. <a class="reference internal" href="#agents-caduceus2015-caduceus-caduceus2015-gunes2017" id="id16"><span>[agents-Caduceus2015-Caduceus-Caduceus2015-Gunes2017]</span></a></p>
+preferences. <a class="reference internal" href="#agents-caduceus2015-caduceus-caduceus2015-gunes2017" id="id17"><span>[agents-Caduceus2015-Caduceus-Caduceus2015-Gunes2017]</span></a></p>
 </dd>
 </dl>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-caduceus2015-caduceus-caduceus2015-gunes2017" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id16">agents-Caduceus2015-Caduceus-Caduceus2015-Gunes2017</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id17">agents-Caduceus2015-Caduceus-Caduceus2015-Gunes2017</a><span class="fn-bracket">]</span></span>
 <p>Güneş, T.D., Arditi, E., Aydoğan, R. (2017). Collective Voice of Experts in Multilateral Negotiation. In: An, B., Bazzan, A., Leite, J., Villata, S., van der Torre, L. (eds) PRIMA 2017: Principles and Practice of Multi-Agent Systems. PRIMA 2017. Lecture Notes in Computer Science(), vol 10621. Springer, Cham. &lt;<a class="reference external" href="https://doi.org/10.1007/978-3-319-69131-2_27">https://doi.org/10.1007/978-3-319-69131-2_27</a>&gt;</p>
 </div>
 </div>
@@ -2526,22 +2819,22 @@ window <span class="math notranslate nohighlight">\([TU - \epsilon, TU + \epsilo
 until a candidate is found. Until <em>n</em> offers are received, it selects the candidate with the maximum utility;
 then, the candidate maximizing the product of its utility and the estimated opponent utility. It accepts the
 received offer if its utility is at least the minimum utility of its offers including the candidate.
-<a class="reference internal" href="#agents-cbom-cbomagent-cbomagent-keskin2023" id="id17"><span>[agents-CBOM-CBOMAgent-CBOMAgent-Keskin2023]</span></a> <a class="reference internal" href="#agents-cbom-cbomagent-cbomagent-keskin2021" id="id18"><span>[agents-CBOM-CBOMAgent-CBOMAgent-Keskin2021]</span></a></p>
+<a class="reference internal" href="#agents-cbom-cbomagent-cbomagent-keskin2023" id="id18"><span>[agents-CBOM-CBOMAgent-CBOMAgent-Keskin2023]</span></a> <a class="reference internal" href="#agents-cbom-cbomagent-cbomagent-keskin2021" id="id19"><span>[agents-CBOM-CBOMAgent-CBOMAgent-Keskin2021]</span></a></p>
 </dd>
 </dl>
 <p>The paper gives <span class="math notranslate nohighlight">\(P_0 = 0.9\)</span>, <span class="math notranslate nohighlight">\(P_1 = 0.7\)</span> and <span class="math notranslate nohighlight">\(P_2 = 0.4\)</span>. <span class="math notranslate nohighlight">\(P_3 = 0.5\)</span> is taken from the
-Hybrid strategy <a class="reference internal" href="#agents-cbom-cbomagent-cbomagent-keskin2021" id="id19"><span>[agents-CBOM-CBOMAgent-CBOMAgent-Keskin2021]</span></a>. <em>n = 3</em> and the initial <span class="math notranslate nohighlight">\(\epsilon = 0.02\)</span> are not specified in the paper
+Hybrid strategy <a class="reference internal" href="#agents-cbom-cbomagent-cbomagent-keskin2021" id="id20"><span>[agents-CBOM-CBOMAgent-CBOMAgent-Keskin2021]</span></a>. <em>n = 3</em> and the initial <span class="math notranslate nohighlight">\(\epsilon = 0.02\)</span> are not specified in the paper
 (default values). The bids below the reservation value are not offered.</p>
 <p><em>Note</em>: When all bids have been offered, the previously offered bids can be offered again, since the sessions in
 NegoLog cannot be ended without an agreement before the deadline.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-cbom-cbomagent-cbomagent-keskin2023" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id17">agents-CBOM-CBOMAgent-CBOMAgent-Keskin2023</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id18">agents-CBOM-CBOMAgent-CBOMAgent-Keskin2023</a><span class="fn-bracket">]</span></span>
 <p>Mehmet Onur Keskin, Berk Buzcu, and Reyhan Aydoğan. Conflict-based negotiation strategy for human-agent negotiation. Applied Intelligence, 53(24):29741–29757, dec 2023. &lt;<a class="reference external" href="https://doi.org/10.1007/s10489-023-05001-9">https://doi.org/10.1007/s10489-023-05001-9</a>&gt;</p>
 </div>
 <div class="citation" id="agents-cbom-cbomagent-cbomagent-keskin2021" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>agents-CBOM-CBOMAgent-CBOMAgent-Keskin2021<span class="fn-bracket">]</span></span>
-<span class="backrefs">(<a role="doc-backlink" href="#id18">1</a>,<a role="doc-backlink" href="#id19">2</a>)</span>
+<span class="backrefs">(<a role="doc-backlink" href="#id19">1</a>,<a role="doc-backlink" href="#id20">2</a>)</span>
 <p>Mehmet Onur Keskin, Umut Çakan, and Reyhan Aydoğan. 2021. Solver Agent: Towards Emotional and Opponent-Aware Agent for Human-Robot Negotiation. In Proceedings of the 20th International Conference on Autonomous Agents and MultiAgent Systems (AAMAS ‘21). International Foundation for Autonomous Agents and Multiagent Systems, Richland, SC, 1557–1559.</p>
 </div>
 </div>
@@ -2688,7 +2981,7 @@ enlarged by 0.01 until a candidate is found.</p>
 the bid space. If the selected bid is not better than the best bid received so far, it re-proposes the best
 received bid. It accepts the received offer if it is at least as good as the bid it would offer. With
 learning, it adapts its strategy to the opponent’s strategy learned in the previous negotiations.
-<a class="reference internal" href="#agents-chargingboul-chargingboul-chargingboul-shymanski2025" id="id20"><span>[agents-ChargingBoul-ChargingBoul-ChargingBoul-Shymanski2025]</span></a></p>
+<a class="reference internal" href="#agents-chargingboul-chargingboul-chargingboul-shymanski2025" id="id21"><span>[agents-ChargingBoul-ChargingBoul-ChargingBoul-Shymanski2025]</span></a></p>
 </dd>
 </dl>
 <p>ANAC 2022 (ANL) individual utility runner-up.</p>
@@ -2708,11 +3001,11 @@ utility is higher than <em>m</em> and its estimated utility for the opponent is 
 <p><em>Note</em>: In the competition code, the learned data was never loaded (the opponent was not known when the data was
 read), and the opponent model was given the utility instead of the best received bid; the strategy of the paper is
 implemented. ChargingBoul also ranked first when the agents were stripped of their learning mechanisms
-<a class="reference internal" href="#agents-chargingboul-chargingboul-chargingboul-shymanski2025" id="id21"><span>[agents-ChargingBoul-ChargingBoul-ChargingBoul-Shymanski2025]</span></a>.</p>
+<a class="reference internal" href="#agents-chargingboul-chargingboul-chargingboul-shymanski2025" id="id22"><span>[agents-ChargingBoul-ChargingBoul-ChargingBoul-Shymanski2025]</span></a>.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-chargingboul-chargingboul-chargingboul-shymanski2025" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>agents-ChargingBoul-ChargingBoul-ChargingBoul-Shymanski2025<span class="fn-bracket">]</span></span>
-<span class="backrefs">(<a role="doc-backlink" href="#id20">1</a>,<a role="doc-backlink" href="#id21">2</a>)</span>
+<span class="backrefs">(<a role="doc-backlink" href="#id21">1</a>,<a role="doc-backlink" href="#id22">2</a>)</span>
 <p>Joe Shymanski. ChargingBoul: A Competitive Negotiating Agent with Novel Opponent Modeling. arXiv preprint arXiv:2512.06595, 2025. &lt;https://arxiv.org/abs/2512.06595&gt;</p>
 </div>
 </div>
@@ -2975,25 +3268,25 @@ are halved while the right half has more unique bids (UBI) or a higher average u
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">agents.conceder.Conceder.</span></span><span class="sig-name descname"><span class="pre">ConcederAgent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">preference</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="core.html#nenv.Preference.Preference" title="nenv.Preference.Preference"><span class="pre">Preference</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">session_time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">estimators</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="opponent_models.html#nenv.OpponentModel.AbstractOpponentModel" title="nenv.OpponentModel.AbstractOpponentModel"><span class="pre">AbstractOpponentModel</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/agents/conceder/Conceder.html#ConcederAgent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.conceder.Conceder.ConcederAgent" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="core.html#nenv.Agent.AbstractAgent" title="nenv.Agent.AbstractAgent"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractAgent</span></code></a></p>
 <dl class="simple">
-<dt><strong>Conceder</strong>:</dt><dd><p>A time-based concession agent <a class="reference internal" href="#agents-conceder-conceder-concederagent-faratin1998" id="id22"><span>[agents-conceder-Conceder-ConcederAgent-Faratin1998]</span></a> which concedes quickly at the beginning and slowly near the
+<dt><strong>Conceder</strong>:</dt><dd><p>A time-based concession agent <a class="reference internal" href="#agents-conceder-conceder-concederagent-faratin1998" id="id23"><span>[agents-conceder-Conceder-ConcederAgent-Faratin1998]</span></a> which concedes quickly at the beginning and slowly near the
 deadline. Its target utility follows a Bézier curve from 1.0 to 0.4 (or the reservation value, if higher),
 and it offers the bid closest to the target utility. It accepts an offer whose utility is at least its
-target utility. <a class="reference internal" href="#agents-conceder-conceder-concederagent-vahidov2017" id="id23"><span>[agents-conceder-Conceder-ConcederAgent-Vahidov2017]</span></a></p>
+target utility. <a class="reference internal" href="#agents-conceder-conceder-concederagent-vahidov2017" id="id24"><span>[agents-conceder-Conceder-ConcederAgent-Vahidov2017]</span></a></p>
 </dd>
 </dl>
-<p><strong>Target Utility Calculation</strong> based on <a class="reference internal" href="#agents-conceder-conceder-concederagent-vahidov2017" id="id24"><span>[agents-conceder-Conceder-ConcederAgent-Vahidov2017]</span></a>:</p>
+<p><strong>Target Utility Calculation</strong> based on <a class="reference internal" href="#agents-conceder-conceder-concederagent-vahidov2017" id="id25"><span>[agents-conceder-Conceder-ConcederAgent-Vahidov2017]</span></a>:</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[ \begin{align}\begin{aligned}{TU} = (1 - t)^2 P_0 + 2 (1 - t) t P_1 + t^2 P_2\\P_1 \leq (P_0 + P_2) / 2\end{aligned}\end{align} \]</div>
 </div>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-conceder-conceder-concederagent-faratin1998" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id22">agents-conceder-Conceder-ConcederAgent-Faratin1998</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id23">agents-conceder-Conceder-ConcederAgent-Faratin1998</a><span class="fn-bracket">]</span></span>
 <p>Peyman Faratin, Carles Sierra, and Nick R. Jennings. 1998. Negotiation decision functions for autonomous agents. Robotics and Autonomous Systems 24, 3 (1998), 159–182.</p>
 </div>
 <div class="citation" id="agents-conceder-conceder-concederagent-vahidov2017" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>agents-conceder-Conceder-ConcederAgent-Vahidov2017<span class="fn-bracket">]</span></span>
-<span class="backrefs">(<a role="doc-backlink" href="#id23">1</a>,<a role="doc-backlink" href="#id24">2</a>)</span>
+<span class="backrefs">(<a role="doc-backlink" href="#id24">1</a>,<a role="doc-backlink" href="#id25">2</a>)</span>
 <p>Rustam M. Vahidov, Gregory E. Kersten, and Bo Yu. 2017. Human-Agent Ne-gotiations: The Impact Agents’ Concession Schedule and Task Complexity onAgreements. In 50th Hawaii International Conference on System Sciences, HICSS2017, Tung Bui (Ed.). ScholarSpace / AIS Electronic Library (AISeL), Hawaii, 1–9</p>
 </div>
 </div>
@@ -3104,7 +3397,7 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 <dt><strong>CUHKAgent by Jianye Hao</strong>:</dt><dd><p>CUHKAgent adapts its concession degree to the opponent’s concession, which it estimates from the opponent’s
 bidding history. It offers the bid that the opponent most likely prefers (via a frequency-based opponent
 model) among the bids above its utility threshold, or the best received bid if it is above the threshold.
-Near the deadline, it may concede to the best received bid. <a class="reference internal" href="#agents-cuhkagent-cuhkagent-cuhkagent-hao2014" id="id25"><span>[agents-CUHKAgent-CUHKAgent-CUHKAgent-Hao2014]</span></a></p>
+Near the deadline, it may concede to the best received bid. <a class="reference internal" href="#agents-cuhkagent-cuhkagent-cuhkagent-hao2014" id="id26"><span>[agents-CUHKAgent-CUHKAgent-CUHKAgent-Hao2014]</span></a></p>
 </dd>
 </dl>
 <p>ANAC 2012 winner.</p>
@@ -3114,7 +3407,7 @@ utility threshold stays at the maximum utility as in the original implementation
 applies the discounted concession strategy of the original paper.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-cuhkagent-cuhkagent-cuhkagent-hao2014" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id25">agents-CUHKAgent-CUHKAgent-CUHKAgent-Hao2014</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id26">agents-CUHKAgent-CUHKAgent-CUHKAgent-Hao2014</a><span class="fn-bracket">]</span></span>
 <p>Hao, J., Leung, Hf. (2014). CUHKAgent: An Adaptive Negotiation Strategy for Bilateral Negotiations over Multiple Items. In: Marsa-Maestre, I., Lopez-Carmona, M., Ito, T., Zhang, M., Bai, Q., Fujita, K. (eds) Novel Insights in Agent-based Complex Automated Negotiation. Studies in Computational Intelligence, vol 535. Springer, Tokyo. &lt;<a class="reference external" href="https://doi.org/10.1007/978-4-431-54758-7_11">https://doi.org/10.1007/978-4-431-54758-7_11</a>&gt;</p>
 </div>
 </div>
@@ -3208,7 +3501,7 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 space, at least 5 bids) and accepts an offer which is at least as good as the worst of these bids. It
 learns across the negotiations with the same opponent: after failures, it offers the best received bid and
 accepts an offer in its top 20% of the bid space in the last rounds, and finally accepts any offer in the
-last round; after low utilities, it offers among more bids. <a class="reference internal" href="#agents-dreamteam109-dreamteam109agent-dreamteam109agent-aydogan2023" id="id26"><span>[agents-DreamTeam109-DreamTeam109Agent-DreamTeam109Agent-Aydogan2023]</span></a></p>
+last round; after low utilities, it offers among more bids. <a class="reference internal" href="#agents-dreamteam109-dreamteam109agent-dreamteam109agent-aydogan2023" id="id27"><span>[agents-DreamTeam109-DreamTeam109Agent-DreamTeam109Agent-Aydogan2023]</span></a></p>
 </dd>
 </dl>
 <p>ANAC 2022 (ANL) individual utility and social welfare winner (College of Management Academic Studies).</p>
@@ -3226,7 +3519,7 @@ received; since the opponent is known before the negotiation in NegoLog, it is l
 opponent model of the original is not used by its strategy, so it is not implemented.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-dreamteam109-dreamteam109agent-dreamteam109agent-aydogan2023" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id26">agents-DreamTeam109-DreamTeam109Agent-DreamTeam109Agent-Aydogan2023</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id27">agents-DreamTeam109-DreamTeam109Agent-DreamTeam109Agent-Aydogan2023</a><span class="fn-bracket">]</span></span>
 <p>Aydoğan, R., Baarslag, T., Fujita, K., Hoos, H.H., Jonker, C.M., Mohammad, Y., Renting, B.M. (2023). The 13th International Automated Negotiating Agent Competition Challenges and Results. In: Recent Advances in Agent-Based Negotiation: Applications and Competition Challenges. IJCAI 2022. Studies in Computational Intelligence, vol 1092. Springer, Singapore. &lt;<a class="reference external" href="https://doi.org/10.1007/978-981-99-0561-4_5">https://doi.org/10.1007/978-981-99-0561-4_5</a>&gt;</p>
 </div>
 </div>
@@ -3493,7 +3786,7 @@ on a quarter circle, <span class="math notranslate nohighlight">\((\cos(0.3 \pi 
 bids, and offers the bid whose own utility and estimated opponent utility are closest to these goals. The
 opponent’s utility is estimated by the frequency model of the ANL template agent. It accepts an offer whose
 utility is higher than its own utility goal. With learning, it adapts <span class="math notranslate nohighlight">\(\alpha\)</span> to the previous
-outcomes with the same opponent. <a class="reference internal" href="#agents-exploitagent-exploitagent-exploitagent-renting2023" id="id27"><span>[agents-ExploitAgent-ExploitAgent-ExploitAgent-Renting2023]</span></a></p>
+outcomes with the same opponent. <a class="reference internal" href="#agents-exploitagent-exploitagent-exploitagent-renting2023" id="id28"><span>[agents-ExploitAgent-ExploitAgent-ExploitAgent-Renting2023]</span></a></p>
 </dd>
 </dl>
 <p>ANAC 2023 (ANL) individual utility winner.</p>
@@ -3503,7 +3796,7 @@ negotiation are saved into a file for each opponent (i.e., <em>&lt;storage_dir&g
 (or in the first negotiation with an opponent), the initial value is used (<span class="math notranslate nohighlight">\(\alpha = 10\)</span>).</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-exploitagent-exploitagent-exploitagent-renting2023" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id27">agents-ExploitAgent-ExploitAgent-ExploitAgent-Renting2023</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id28">agents-ExploitAgent-ExploitAgent-ExploitAgent-Renting2023</a><span class="fn-bracket">]</span></span>
 <p>Bram M. Renting. ExploitAgent, ANAC 2023 Automated Negotiation League. &lt;<a class="reference external" href="https://web.tuat.ac.jp/~katfuji/ANAC2023/">https://web.tuat.ac.jp/~katfuji/ANAC2023/</a>&gt;</p>
 </div>
 </div>
@@ -3678,7 +3971,7 @@ offers bids above 0.925 utility. Then, its target utility depends on the estimat
 i.e., how much the opponent changes its offers in response to our offers: the more the opponent concedes, the
 more stubborn Gahboninho is. Its concession increases in the last phases of the negotiation, and it offers the
 best received bid in the very last rounds. Near the deadline, the bids are filtered by the estimated opponent
-utility via its opponent model. <a class="reference internal" href="#agents-gahboninho-gahboninho-gahboninho-benadar2013" id="id28"><span>[agents-Gahboninho-Gahboninho-Gahboninho-BenAdar2013]</span></a></p>
+utility via its opponent model. <a class="reference internal" href="#agents-gahboninho-gahboninho-gahboninho-benadar2013" id="id29"><span>[agents-Gahboninho-Gahboninho-Gahboninho-BenAdar2013]</span></a></p>
 </dd>
 </dl>
 <p>ANAC 2011 runner-up.</p>
@@ -3686,7 +3979,7 @@ utility via its opponent model. <a class="reference internal" href="#agents-gahb
 observe the time passing within a call; therefore, all relevant bids are generated.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-gahboninho-gahboninho-gahboninho-benadar2013" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id28">agents-Gahboninho-Gahboninho-Gahboninho-BenAdar2013</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id29">agents-Gahboninho-Gahboninho-Gahboninho-BenAdar2013</a><span class="fn-bracket">]</span></span>
 <p>Ben Adar, M., Sofy, N., Elimelech, A. (2013). Gahboninho: Strategy for Balancing Pressure and Compromise in Automated Negotiation. In: Ito, T., Zhang, M., Robu, V., Matsuo, T. (eds) Complex Automated Negotiations: Theories, Models, and Software Competitions. Studies in Computational Intelligence, vol 435. Springer, Berlin, Heidelberg. &lt;<a class="reference external" href="https://doi.org/10.1007/978-3-642-30737-9_13">https://doi.org/10.1007/978-3-642-30737-9_13</a>&gt;</p>
 </div>
 </div>
@@ -3829,13 +4122,13 @@ function, it generates bids in a monotonic way, which resets to a random value a
 limit is reached. In practice, this means that most of the time the agent will cycle through the same range
 of bids. Since the preferences of the opponent are not known, the agent tries to learn the opponent’s
 preference profile. It chooses bids which it thinks are optimal for the opponent in case there are
-equivalent bids for itself. <a class="reference internal" href="#agents-hardheaded-klh-hardheaded-krimpen2013" id="id29"><span>[agents-HardHeaded-KLH-HardHeaded-Krimpen2013]</span></a></p>
+equivalent bids for itself. <a class="reference internal" href="#agents-hardheaded-klh-hardheaded-krimpen2013" id="id30"><span>[agents-HardHeaded-KLH-HardHeaded-Krimpen2013]</span></a></p>
 </dd>
 </dl>
 <p>ANAC 2011 individual utility winner.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-hardheaded-klh-hardheaded-krimpen2013" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id29">agents-HardHeaded-KLH-HardHeaded-Krimpen2013</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id30">agents-HardHeaded-KLH-HardHeaded-Krimpen2013</a><span class="fn-bracket">]</span></span>
 <p>van Krimpen, T., Looije, D., Hajizadeh, S. (2013). HardHeaded. In: Ito, T., Zhang, M., Robu, V., Matsuo, T. (eds) Complex Automated Negotiations: Theories, Models, and Software Competitions. Studies in Computational Intelligence, vol 435. Springer, Berlin, Heidelberg. &lt;<a class="reference external" href="https://doi.org/10.1007/978-3-642-30737-9_17">https://doi.org/10.1007/978-3-642-30737-9_17</a>&gt;</p>
 </div>
 </div>
@@ -4072,12 +4365,12 @@ tries to offer more acceptable bids.</p>
 <dt><strong>Hybrid Agent by Mehmet Onur Keskin</strong>:</dt><dd><p>Hybrid Agent combines Time-Based and Behavior-Based strategies. The Time-Based target utility follows a
 Bézier curve, while the Behavior-Based one reacts to the opponent’s recent concessions (i.e., Tit-for-Tat
 over a window). The Behavior-Based strategy dominates early on, and the Time-Based strategy near the
-deadline. It accepts an offer whose utility is at least its target utility. <a class="reference internal" href="#agents-hybridagent-hybridagent-hybridagent-keskin2021" id="id30"><span>[agents-HybridAgent-HybridAgent-HybridAgent-Keskin2021]</span></a></p>
+deadline. It accepts an offer whose utility is at least its target utility. <a class="reference internal" href="#agents-hybridagent-hybridagent-hybridagent-keskin2021" id="id31"><span>[agents-HybridAgent-HybridAgent-HybridAgent-Keskin2021]</span></a></p>
 </dd>
 </dl>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-hybridagent-hybridagent-hybridagent-keskin2021" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id30">agents-HybridAgent-HybridAgent-HybridAgent-Keskin2021</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id31">agents-HybridAgent-HybridAgent-HybridAgent-Keskin2021</a><span class="fn-bracket">]</span></span>
 <p>Mehmet Onur Keskin, Umut Çakan, and Reyhan Aydoğan. 2021. Solver Agent: Towards Emotional and Opponent-Aware Agent for Human-Robot Negotiation. In Proceedings of the 20th International Conference on Autonomous Agents and MultiAgent Systems (AAMAS ‘21). International Foundation for Autonomous Agents and Multiagent Systems, Richland, SC, 1557–1559.</p>
 </div>
 </div>
@@ -4219,27 +4512,27 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">agents.HybridAgent.HybridAgentWithOppModel.</span></span><span class="sig-name descname"><span class="pre">HybridAgentWithOppModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">preference</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="core.html#nenv.Preference.Preference" title="nenv.Preference.Preference"><span class="pre">Preference</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">session_time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">estimators</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="opponent_models.html#nenv.OpponentModel.AbstractOpponentModel" title="nenv.OpponentModel.AbstractOpponentModel"><span class="pre">AbstractOpponentModel</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/agents/HybridAgent/HybridAgentWithOppModel.html#HybridAgentWithOppModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.HybridAgent.HybridAgentWithOppModel.HybridAgentWithOppModel" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="core.html#nenv.Agent.AbstractAgent" title="nenv.Agent.AbstractAgent"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractAgent</span></code></a></p>
 <dl class="simple">
-<dt><strong>Hybrid Agent with Opponent Model</strong>:</dt><dd><p>An extension of Hybrid Agent <a class="reference internal" href="#agents-hybridagent-hybridagentwithoppmodel-hybridagentwithoppmodel-keskin2021" id="id31"><span>[agents-HybridAgent-HybridAgentWithOppModel-HybridAgentWithOppModel-Keskin2021]</span></a> with an opponent model (Windowed Frequency <a class="reference internal" href="#agents-hybridagent-hybridagentwithoppmodel-hybridagentwithoppmodel-tunali2017" id="id32"><span>[agents-HybridAgent-HybridAgentWithOppModel-HybridAgentWithOppModel-Tunali2017]</span></a>).
+<dt><strong>Hybrid Agent with Opponent Model</strong>:</dt><dd><p>An extension of Hybrid Agent <a class="reference internal" href="#agents-hybridagent-hybridagentwithoppmodel-hybridagentwithoppmodel-keskin2021" id="id32"><span>[agents-HybridAgent-HybridAgentWithOppModel-HybridAgentWithOppModel-Keskin2021]</span></a> with an opponent model (Windowed Frequency <a class="reference internal" href="#agents-hybridagent-hybridagentwithoppmodel-hybridagentwithoppmodel-tunali2017" id="id33"><span>[agents-HybridAgent-HybridAgentWithOppModel-HybridAgentWithOppModel-Tunali2017]</span></a>).
 Instead of the bid closest to its target utility, it offers the bid with the highest estimated Nash product
 in a window around the target utility, avoiding its recent offers. It is used as a baseline agent in
-<a class="reference internal" href="#agents-hybridagent-hybridagentwithoppmodel-hybridagentwithoppmodel-yesevi2022" id="id33"><span>[agents-HybridAgent-HybridAgentWithOppModel-HybridAgentWithOppModel-Yesevi2022]</span></a> and <a class="reference internal" href="#agents-hybridagent-hybridagentwithoppmodel-hybridagentwithoppmodel-dogru2025" id="id34"><span>[agents-HybridAgent-HybridAgentWithOppModel-HybridAgentWithOppModel-Dogru2025]</span></a>.</p>
+<a class="reference internal" href="#agents-hybridagent-hybridagentwithoppmodel-hybridagentwithoppmodel-yesevi2022" id="id34"><span>[agents-HybridAgent-HybridAgentWithOppModel-HybridAgentWithOppModel-Yesevi2022]</span></a> and <a class="reference internal" href="#agents-hybridagent-hybridagentwithoppmodel-hybridagentwithoppmodel-dogru2025" id="id35"><span>[agents-HybridAgent-HybridAgentWithOppModel-HybridAgentWithOppModel-Dogru2025]</span></a>.</p>
 </dd>
 </dl>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-hybridagent-hybridagentwithoppmodel-hybridagentwithoppmodel-dogru2025" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id34">agents-HybridAgent-HybridAgentWithOppModel-HybridAgentWithOppModel-Dogru2025</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id35">agents-HybridAgent-HybridAgentWithOppModel-HybridAgentWithOppModel-Dogru2025</a><span class="fn-bracket">]</span></span>
 <p>Anıl Doğru, Mehmet Onur Keskin, and Reyhan Aydoğan. 2025. Taking into Account Opponent’s Arguments in Human-Agent Negotiations. ACM Transactions on Interactive Intelligent Systems 15, 1, 1–35. &lt;<a class="reference external" href="https://doi.org/10.1145/3691643">https://doi.org/10.1145/3691643</a>&gt;</p>
 </div>
 <div class="citation" id="agents-hybridagent-hybridagentwithoppmodel-hybridagentwithoppmodel-tunali2017" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id32">agents-HybridAgent-HybridAgentWithOppModel-HybridAgentWithOppModel-Tunali2017</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id33">agents-HybridAgent-HybridAgentWithOppModel-HybridAgentWithOppModel-Tunali2017</a><span class="fn-bracket">]</span></span>
 <p>Tunalı, O., Aydoğan, R., Sanchez-Anguix, V. (2017). Rethinking Frequency Opponent Modeling in Automated Negotiation. In: An, B., Bazzan, A., Leite, J., Villata, S., van der Torre, L. (eds) PRIMA 2017: Principles and Practice of Multi-Agent Systems. PRIMA 2017. Lecture Notes in Computer Science(), vol 10621. Springer, Cham. &lt;<a class="reference external" href="https://doi.org/10.1007/978-3-319-69131-2_16">https://doi.org/10.1007/978-3-319-69131-2_16</a>&gt;</p>
 </div>
 <div class="citation" id="agents-hybridagent-hybridagentwithoppmodel-hybridagentwithoppmodel-yesevi2022" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id33">agents-HybridAgent-HybridAgentWithOppModel-HybridAgentWithOppModel-Yesevi2022</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id34">agents-HybridAgent-HybridAgentWithOppModel-HybridAgentWithOppModel-Yesevi2022</a><span class="fn-bracket">]</span></span>
 <p>Yesevi, G., Keskin, M.O., Doğru, A., Aydoğan, R. (2023). Time Series Predictive Models for Opponent Behavior Modeling in Bilateral Negotiations. In: Aydoğan, R., Criado, N., Lang, J., Sanchez-Anguix, V., Serramia, M. (eds) PRIMA 2022: Principles and Practice of Multi-Agent Systems. PRIMA 2022. Lecture Notes in Computer Science(), vol 13753. Springer, Cham. &lt;<a class="reference external" href="https://doi.org/10.1007/978-3-031-21203-1_23">https://doi.org/10.1007/978-3-031-21203-1_23</a>&gt;</p>
 </div>
 <div class="citation" id="agents-hybridagent-hybridagentwithoppmodel-hybridagentwithoppmodel-keskin2021" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id31">agents-HybridAgent-HybridAgentWithOppModel-HybridAgentWithOppModel-Keskin2021</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id32">agents-HybridAgent-HybridAgentWithOppModel-HybridAgentWithOppModel-Keskin2021</a><span class="fn-bracket">]</span></span>
 <p>Mehmet Onur Keskin, Umut Çakan, and Reyhan Aydoğan. 2021. Solver Agent: Towards Emotional and Opponent-Aware Agent for Human-Robot Negotiation. In Proceedings of the 20th International Conference on Autonomous Agents and MultiAgent Systems (AAMAS ‘21). International Foundation for Autonomous Agents and Multiagent Systems, Richland, SC, 1557–1559.</p>
 </div>
 </div>
@@ -4415,13 +4708,13 @@ utility. Then, it returns a bid with the highest estimated Nash product.</p>
 <dd><p>Bases: <a class="reference internal" href="core.html#nenv.Agent.AbstractAgent" title="nenv.Agent.AbstractAgent"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractAgent</span></code></a></p>
 <dl class="simple">
 <dt><strong>IAMhaggler agent by Colin R. Williams</strong>:</dt><dd><p>IAMhaggler Agent predicts the negotiation time and utility when the opponent makes the highest concession.
-<a class="reference internal" href="#agents-iamhaggler-iamhaggler-iamhaggler-williams2012" id="id35"><span>[agents-IAMhaggler-IAMhaggler-IAMhaggler-Williams2012]</span></a></p>
+<a class="reference internal" href="#agents-iamhaggler-iamhaggler-iamhaggler-williams2012" id="id36"><span>[agents-IAMhaggler-IAMhaggler-IAMhaggler-Williams2012]</span></a></p>
 </dd>
 </dl>
 <p>ANAC 2012 Nash category winner</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-iamhaggler-iamhaggler-iamhaggler-williams2012" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id35">agents-IAMhaggler-IAMhaggler-IAMhaggler-Williams2012</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id36">agents-IAMhaggler-IAMhaggler-IAMhaggler-Williams2012</a><span class="fn-bracket">]</span></span>
 <p>Williams, C.R., Robu, V., Gerding, E.H., Jennings, N.R. (2012). IAMhaggler: A Negotiation Agent for Complex Environments. In: Ito, T., Zhang, M., Robu, V., Fatima, S., Matsuo, T. (eds) New Trends in Agent-Based Complex Automated Negotiations. Studies in Computational Intelligence, vol 383. Springer, Berlin, Heidelberg. &lt;<a class="reference external" href="https://doi.org/10.1007/978-3-642-24696-8_10">https://doi.org/10.1007/978-3-642-24696-8_10</a>&gt;</p>
 </div>
 </div>
@@ -4517,8 +4810,14 @@ utility. Then, it returns a bid with the highest estimated Nash product.</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="agents.IAMhaggler.IAMhaggler.IAMhaggler.gp">
-<span class="sig-name descname"><span class="pre">gp</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">GaussianProcessRegressor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#agents.IAMhaggler.IAMhaggler.IAMhaggler.gp" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">gp</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">GaussianProcess</span></span><a class="headerlink" href="#agents.IAMhaggler.IAMhaggler.IAMhaggler.gp" title="Link to this definition">¶</a></dt>
 <dd><p>Gaussian Process state</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="agents.IAMhaggler.IAMhaggler.IAMhaggler.bidUtilities">
+<span class="sig-name descname"><span class="pre">bidUtilities</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#agents.IAMhaggler.IAMhaggler.IAMhaggler.bidUtilities" title="Link to this definition">¶</a></dt>
+<dd><p>Utilities of all bids (in the order of the bids)</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -4663,6 +4962,24 @@ predict the opponent’s future concession via Gaussian Process.</p>
 </dl>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="agents.IAMhaggler.IAMhaggler.IAMhaggler.getRandomBid">
+<span class="sig-name descname"><span class="pre">getRandomBid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lower_bound</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upper_bound</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="core.html#nenv.Bid.Bid" title="nenv.Bid.Bid"><span class="pre">Bid</span></a></span></span><a class="reference internal" href="../_modules/agents/IAMhaggler/IAMhaggler.html#IAMhaggler.getRandomBid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.IAMhaggler.IAMhaggler.IAMhaggler.getRandomBid" title="Link to this definition">¶</a></dt>
+<dd><p>This method randomly selects a bid in the given utility range. If there is no bid in the range, the range is
+expanded upwards as in the original implementation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lower_bound</strong> – Minimum utility</p></li>
+<li><p><strong>upper_bound</strong> – Maximum utility</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Randomly selected bid</p>
+</dd>
+</dl>
+</dd></dl>
+
 </dd></dl>
 
 </section>
@@ -4678,7 +4995,7 @@ estimates the probability of each offer to be proposed by the opponent in each p
 estimation (KDE), the probability of each offer to be accepted by the opponent, and the average utility of
 the opponent in the agreements. It proposes offers sorted by their QOValue with a concession rate reaching
 this average utility at 80% of the negotiation, and accepts an offer above a time-dependent threshold
-calculated via backward induction. <a class="reference internal" href="#agents-kbagent-kbagent-kbagent-oshrat2009" id="id36"><span>[agents-KBAgent-KBAgent-KBAgent-Oshrat2009]</span></a> This is not the original agent; its KB and some details are
+calculated via backward induction. <a class="reference internal" href="#agents-kbagent-kbagent-kbagent-oshrat2009" id="id37"><span>[agents-KBAgent-KBAgent-KBAgent-Oshrat2009]</span></a> This is not the original agent; its KB and some details are
 adapted to NegoLog, as listed below.</p>
 </dd>
 <dt>Adaptations to NegoLog:</dt><dd><ul class="simple">
@@ -4703,7 +5020,7 @@ the end of the offer list, the agent repeats its last offer.</p></li>
 </dl>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-kbagent-kbagent-kbagent-oshrat2009" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id36">agents-KBAgent-KBAgent-KBAgent-Oshrat2009</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id37">agents-KBAgent-KBAgent-KBAgent-Oshrat2009</a><span class="fn-bracket">]</span></span>
 <p>Oshrat, Y., Lin, R., Kraus, S. (2009). Facing the Challenge of Human-Agent Negotiations via Effective General Opponent Modeling. In: Proceedings of the 8th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2009), pp. 377–384. &lt;<a class="reference external" href="https://www.ifaamas.org/Proceedings/aamas09/pdf/01_Full%20Papers/05b_18_99_FP_0405.pdf">https://www.ifaamas.org/Proceedings/aamas09/pdf/01_Full%20Papers/05b_18_99_FP_0405.pdf</a>&gt;</p>
 </div>
 </div>
@@ -4935,13 +5252,13 @@ backward induction (Eq. 4-7) with the estimated utility of the opponent.</p>
 <dl class="simple">
 <dt><strong>Kawaii</strong>:</dt><dd><p>Kawaii accepts an offer whose utility is above its threshold, which decreases from 1 to 0.8 over time
 (<span class="math notranslate nohighlight">\(1 - 0.2 t^2\)</span>). It offers a bid above this threshold, searched by relative utility in linear
-utility spaces and by Simulated Annealing otherwise. <a class="reference internal" href="#agents-kawaii-kawaii-kawaii-baarslag2015" id="id37"><span>[agents-Kawaii-Kawaii-Kawaii-Baarslag2015]</span></a></p>
+utility spaces and by Simulated Annealing otherwise. <a class="reference internal" href="#agents-kawaii-kawaii-kawaii-baarslag2015" id="id38"><span>[agents-Kawaii-Kawaii-Kawaii-Baarslag2015]</span></a></p>
 </dd>
 </dl>
 <p>ANAC 2015 individual utility category finalist.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-kawaii-kawaii-kawaii-baarslag2015" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id37">agents-Kawaii-Kawaii-Kawaii-Baarslag2015</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id38">agents-Kawaii-Kawaii-Kawaii-Baarslag2015</a><span class="fn-bracket">]</span></span>
 <p>Baarslag, T., Aydoğan, R., Hindriks, K. V., Fujita, K., Ito, T., &amp; Jonker, C. M. (2015). The Automated Negotiating Agents Competition, 2010–2015. AI Magazine, 36(4), 115-118. &lt;<a class="reference external" href="https://doi.org/10.1609/aimag.v36i4.2609">https://doi.org/10.1609/aimag.v36i4.2609</a>&gt;</p>
 </div>
 </div>
@@ -5031,24 +5348,24 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">agents.LinearAgent.LinearAgent.</span></span><span class="sig-name descname"><span class="pre">LinearAgent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">preference</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="core.html#nenv.Preference.Preference" title="nenv.Preference.Preference"><span class="pre">Preference</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">session_time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">estimators</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="opponent_models.html#nenv.OpponentModel.AbstractOpponentModel" title="nenv.OpponentModel.AbstractOpponentModel"><span class="pre">AbstractOpponentModel</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/agents/LinearAgent/LinearAgent.html#LinearAgent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.LinearAgent.LinearAgent.LinearAgent" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="core.html#nenv.Agent.AbstractAgent" title="nenv.Agent.AbstractAgent"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractAgent</span></code></a></p>
 <dl class="simple">
-<dt><strong>LinearAgent</strong>:</dt><dd><p>A time-based concession agent <a class="reference internal" href="#agents-linearagent-linearagent-linearagent-faratin1998" id="id38"><span>[agents-LinearAgent-LinearAgent-LinearAgent-Faratin1998]</span></a> which concedes linearly over time. Its target utility
+<dt><strong>LinearAgent</strong>:</dt><dd><p>A time-based concession agent <a class="reference internal" href="#agents-linearagent-linearagent-linearagent-faratin1998" id="id39"><span>[agents-LinearAgent-LinearAgent-LinearAgent-Faratin1998]</span></a> which concedes linearly over time. Its target utility
 decreases from 1.0 to 0.4 (or the reservation value, if higher), and it offers the bid closest to the
-target utility. It accepts an offer whose utility is at least its target utility. <a class="reference internal" href="#agents-linearagent-linearagent-linearagent-vahidov2017" id="id39"><span>[agents-LinearAgent-LinearAgent-LinearAgent-Vahidov2017]</span></a></p>
+target utility. It accepts an offer whose utility is at least its target utility. <a class="reference internal" href="#agents-linearagent-linearagent-linearagent-vahidov2017" id="id40"><span>[agents-LinearAgent-LinearAgent-LinearAgent-Vahidov2017]</span></a></p>
 </dd>
 </dl>
-<p><strong>Target Utility Calculation</strong> based on <a class="reference internal" href="#agents-linearagent-linearagent-linearagent-vahidov2017" id="id40"><span>[agents-LinearAgent-LinearAgent-LinearAgent-Vahidov2017]</span></a>:</p>
+<p><strong>Target Utility Calculation</strong> based on <a class="reference internal" href="#agents-linearagent-linearagent-linearagent-vahidov2017" id="id41"><span>[agents-LinearAgent-LinearAgent-LinearAgent-Vahidov2017]</span></a>:</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[ \begin{align}\begin{aligned}{TU} = (1 - t)^2 P_0 + 2 (1 - t) t P_1 + t^2 P_2\\P_1 = (P_0 + P_2) / 2\end{aligned}\end{align} \]</div>
 </div>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-linearagent-linearagent-linearagent-faratin1998" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id38">agents-LinearAgent-LinearAgent-LinearAgent-Faratin1998</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id39">agents-LinearAgent-LinearAgent-LinearAgent-Faratin1998</a><span class="fn-bracket">]</span></span>
 <p>Peyman Faratin, Carles Sierra, and Nick R. Jennings. 1998. Negotiation decision functions for autonomous agents. Robotics and Autonomous Systems 24, 3 (1998), 159–182.</p>
 </div>
 <div class="citation" id="agents-linearagent-linearagent-linearagent-vahidov2017" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>agents-LinearAgent-LinearAgent-LinearAgent-Vahidov2017<span class="fn-bracket">]</span></span>
-<span class="backrefs">(<a role="doc-backlink" href="#id39">1</a>,<a role="doc-backlink" href="#id40">2</a>)</span>
+<span class="backrefs">(<a role="doc-backlink" href="#id40">1</a>,<a role="doc-backlink" href="#id41">2</a>)</span>
 <p>Rustam M. Vahidov, Gregory E. Kersten, and Bo Yu. 2017. Human-Agent Ne-gotiations: The Impact Agents’ Concession Schedule and Task Complexity onAgreements. In 50th Hawaii International Conference on System Sciences, HICSS2017, Tung Bui (Ed.). ScholarSpace / AIS Electronic Library (AISeL), Hawaii, 1–9</p>
 </div>
 </div>
@@ -5159,7 +5476,7 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 <dt><strong>LuckyAgent2022 by Arash Ebrahimnezhad</strong>:</dt><dd><p>LuckyAgent2022 has BOA components and its learning methods over negotiation sessions. To improve its utility
 over sessions, it proposes SLM, a LSN Stop-Learning mechanism, to prevent overfitting by adapting it to a
 multi-armed bandit problem. It finds the best value for variables of a time-dependent bidding strategy for
-the opponent. <a class="reference internal" href="#agents-luckyagent2022-luckyagent2022-luckyagent2022-ebrahimnezhad2022" id="id41"><span>[agents-LuckyAgent2022-LuckyAgent2022-LuckyAgent2022-Ebrahimnezhad2022]</span></a></p>
+the opponent. <a class="reference internal" href="#agents-luckyagent2022-luckyagent2022-luckyagent2022-ebrahimnezhad2022" id="id42"><span>[agents-LuckyAgent2022-LuckyAgent2022-LuckyAgent2022-Ebrahimnezhad2022]</span></a></p>
 </dd>
 </dl>
 <p>ANAC 2022 (ANL) participant.</p>
@@ -5172,12 +5489,18 @@ probability when the outcome has not changed. Without learning (or in the first 
 the default parameters are used (<em>min = 0.6</em>, <em>e = 0.05</em>).</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-luckyagent2022-luckyagent2022-luckyagent2022-ebrahimnezhad2022" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id41">agents-LuckyAgent2022-LuckyAgent2022-LuckyAgent2022-Ebrahimnezhad2022</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id42">agents-LuckyAgent2022-LuckyAgent2022-LuckyAgent2022-Ebrahimnezhad2022</a><span class="fn-bracket">]</span></span>
 <ol class="upperalpha simple">
 <li><p>Ebrahimnezhad and F. Nassiri-Mofakham, LuckyAgent2022: A Stop-Learning Multi-Armed Bandit Automated Negotiating Agent. 2022 13th International Conference on Information and Knowledge Technology (IKT), Karaj, Iran, Islamic Republic of, 2022, pp. 1-6, doi: 10.1109/IKT57960.2022.10039035.</p></li>
 </ol>
 </div>
 </div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="agents.LuckyAgent2022.LuckyAgent2022.LuckyAgent2022.tolerance">
+<span class="sig-name descname"><span class="pre">tolerance</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#agents.LuckyAgent2022.LuckyAgent2022.LuckyAgent2022.tolerance" title="Link to this definition">¶</a></dt>
+<dd><p>Granularity of the bid space</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="agents.LuckyAgent2022.LuckyAgent2022.LuckyAgent2022.other">
 <span class="sig-name descname"><span class="pre">other</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#agents.LuckyAgent2022.LuckyAgent2022.LuckyAgent2022.other" title="Link to this definition">¶</a></dt>
@@ -5282,6 +5605,20 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="agents.LuckyAgent2022.LuckyAgent2022.LuckyAgent2022.get_bids">
+<span class="sig-name descname"><span class="pre">get_bids</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">utility_goal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="core.html#nenv.Bid.Bid" title="nenv.Bid.Bid"><span class="pre">Bid</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/agents/LuckyAgent2022/LuckyAgent2022.html#LuckyAgent2022.get_bids"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.LuckyAgent2022.LuckyAgent2022.LuckyAgent2022.get_bids" title="Link to this definition">¶</a></dt>
+<dd><p>The bids in the window below the utility goal, as in the original implementation (<em>ExtendedUtilSpace</em>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>utility_goal</strong> – Utility goal</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>List of bids in <span class="math notranslate nohighlight">\([goal - tolerance, goal]\)</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="agents.LuckyAgent2022.LuckyAgent2022.LuckyAgent2022.terminate">
 <span class="sig-name descname"><span class="pre">terminate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">is_accepted</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">opponent_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/agents/LuckyAgent2022/LuckyAgent2022.html#LuckyAgent2022.terminate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.LuckyAgent2022.LuckyAgent2022.LuckyAgent2022.terminate" title="Link to this definition">¶</a></dt>
 <dd><p>This method is called when the negotiation session end. If learning is enabled, save what the agent learned
@@ -5380,33 +5717,34 @@ concede more after a failure, and keep them after a good agreement.</p>
 <dt class="sig sig-object py" id="agents.MICRO.MICRO.MICROAgent">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">agents.MICRO.MICRO.</span></span><span class="sig-name descname"><span class="pre">MICROAgent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">preference</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="core.html#nenv.Preference.Preference" title="nenv.Preference.Preference"><span class="pre">Preference</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">session_time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">estimators</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="opponent_models.html#nenv.OpponentModel.AbstractOpponentModel" title="nenv.OpponentModel.AbstractOpponentModel"><span class="pre">AbstractOpponentModel</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/agents/MICRO/MICRO.html#MICROAgent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.MICRO.MICRO.MICROAgent" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="core.html#nenv.Agent.AbstractAgent" title="nenv.Agent.AbstractAgent"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractAgent</span></code></a></p>
-<dl class="simple">
-<dt><strong>MiCRO agent by Dave de Jonge</strong>:</dt><dd><p>MiCRO Agent concedes only when the opponent concedes. <a class="reference internal" href="#agents-micro-micro-microagent-dejonge2022" id="id42"><span>[agents-MICRO-MICRO-MICROAgent-deJonge2022]</span></a></p>
+<dl>
+<dt><strong>MiCRO agent by Dave de Jonge</strong>:</dt><dd><p>MiCRO Agent concedes only when the opponent concedes. <a class="reference internal" href="#agents-micro-micro-microagent-dejonge2022" id="id43"><span>[agents-MICRO-MICRO-MICROAgent-deJonge2022]</span></a></p>
+<p>It proposes its bids one by one in the order of decreasing utility, as long as the opponent keeps making new
+proposals as well: if the number of its unique proposals (<em>m</em>) is not higher than the number of the unique
+offers received from the opponent (<em>n</em>), it proposes its next bid; otherwise, it repeats one of its
+previous proposals randomly. It accepts an offer which is at least as good as its next bid (if
+<span class="math notranslate nohighlight">\(m \leq n\)</span>) or as its lowest proposal so far (if <span class="math notranslate nohighlight">\(m &gt; n\)</span>), and above the reservation value.</p>
 </dd>
 </dl>
 <p>ANAC 2023 (ANL) individual utility runner-up.</p>
+<p><em>Note</em>: As in the ANAC 2023 implementation, among the bids with the same utility, a bid which has been already
+offered by the opponent is proposed first.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-micro-micro-microagent-dejonge2022" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id42">agents-MICRO-MICRO-MICROAgent-deJonge2022</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id43">agents-MICRO-MICRO-MICROAgent-deJonge2022</a><span class="fn-bracket">]</span></span>
 <p>Dave de Jonge. An analysis of the linear bilateral ANAC domains using the MiCRO benchmark strategy. In Luc De Raedt, editor, Proceedings of the Thirty-First International Joint Conference on Artificial Intelligence, IJCAI 2022, Vienna, Austria, 23-29 July 2022, pages 223–229. ijcai.org, 2022.</p>
 </div>
 </div>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agents.MICRO.MICRO.MICROAgent.my_last_bid">
-<span class="sig-name descname"><span class="pre">my_last_bid</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="core.html#nenv.Bid.Bid" title="nenv.Bid.Bid"><span class="pre">Bid</span></a></span><a class="headerlink" href="#agents.MICRO.MICRO.MICROAgent.my_last_bid" title="Link to this definition">¶</a></dt>
-<dd><p>My last offered bid</p>
+<dt class="sig sig-object py" id="agents.MICRO.MICRO.MICROAgent.bids">
+<span class="sig-name descname"><span class="pre">bids</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="core.html#nenv.Bid.Bid" title="nenv.Bid.Bid"><span class="pre">Bid</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#agents.MICRO.MICRO.MICROAgent.bids" title="Link to this definition">¶</a></dt>
+<dd><p>All bids in the order of decreasing utility</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="agents.MICRO.MICRO.MICROAgent.index">
 <span class="sig-name descname"><span class="pre">index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#agents.MICRO.MICRO.MICROAgent.index" title="Link to this definition">¶</a></dt>
-<dd><p>Number of unique proposals made by me</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="agents.MICRO.MICRO.MICROAgent.increase">
-<span class="sig-name descname"><span class="pre">increase</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#agents.MICRO.MICRO.MICROAgent.increase" title="Link to this definition">¶</a></dt>
-<dd><p>Increase amount</p>
+<dd><p>Number of the unique proposals made by the agent (m)</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -5491,6 +5829,18 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 </dl>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="agents.MICRO.MICRO.MICROAgent.propose_received_alternative">
+<span class="sig-name descname"><span class="pre">propose_received_alternative</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/agents/MICRO/MICRO.html#MICROAgent.propose_received_alternative"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.MICRO.MICRO.MICROAgent.propose_received_alternative" title="Link to this definition">¶</a></dt>
+<dd><p>If a bid with the same utility as the next bid has been already offered by the opponent, swap it with the
+next bid, so that it is proposed first.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Nothing</p>
+</dd>
+</dl>
+</dd></dl>
+
 </dd></dl>
 
 </section>
@@ -5505,12 +5855,12 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 The agent will initially cooperate, then respond in kind to the opponent’s previous
 action, while aiming for the Nash point of the negotiation scenario. After each move
 by the opponent, it updates its Bayesian opponent model to make sure it responds
-with a nice move to a concession by the opponent. <a class="reference internal" href="#agents-nicetitfortat-nicetitfortat-nicetitfortat-baarslag2013" id="id43"><span>[agents-NiceTitForTat-NiceTitForTat-NiceTitForTat-Baarslag2013]</span></a></p>
+with a nice move to a concession by the opponent. <a class="reference internal" href="#agents-nicetitfortat-nicetitfortat-nicetitfortat-baarslag2013" id="id44"><span>[agents-NiceTitForTat-NiceTitForTat-NiceTitForTat-Baarslag2013]</span></a></p>
 </dd>
 </dl>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-nicetitfortat-nicetitfortat-nicetitfortat-baarslag2013" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id43">agents-NiceTitForTat-NiceTitForTat-NiceTitForTat-Baarslag2013</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id44">agents-NiceTitForTat-NiceTitForTat-NiceTitForTat-Baarslag2013</a><span class="fn-bracket">]</span></span>
 <p>Tim Baarslag, Koen Hindriks, and Catholijn Jonker. A tit for tat negotiation strategy for real-time bilateral negotiations. Studies in Computational Intelligence, 435:229–233, 2013.</p>
 </div>
 </div>
@@ -5593,7 +5943,8 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="agents.NiceTitForTat.NiceTitForTat.NiceTitForTat.get_estimated_nash_utility">
 <span class="sig-name descname"><span class="pre">get_estimated_nash_utility</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="../_modules/agents/NiceTitForTat/NiceTitForTat.html#NiceTitForTat.get_estimated_nash_utility"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.NiceTitForTat.NiceTitForTat.NiceTitForTat.get_estimated_nash_utility" title="Link to this definition">¶</a></dt>
-<dd><p>This method finds the utility of the agent where the estimated Nash product is maximum.</p>
+<dd><p>This method finds the utility of the agent where the estimated Nash product is maximum. As in the original,
+the expected utilities of the opponent are min-max normalized.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>The utility of the agent</p>
@@ -5613,7 +5964,7 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 <dl>
 <dt><strong>Nozomi</strong>:</dt><dd><p>Nozomi changes its previous offer value by value, keeping its offers above a <em>maximum compromise utility</em>
 which decreases depending on the opponent’s concession. In each round, it compromises, keeps its offer,
-approaches the opponent’s offer or restores a previous offer. <a class="reference internal" href="#agents-nozomi-nozomi-nozomi-baarslag2012" id="id44"><span>[agents-Nozomi-Nozomi-Nozomi-Baarslag2012]</span></a></p>
+approaches the opponent’s offer or restores a previous offer. <a class="reference internal" href="#agents-nozomi-nozomi-nozomi-baarslag2012" id="id45"><span>[agents-Nozomi-Nozomi-Nozomi-Baarslag2012]</span></a></p>
 <p>It decides one of these four moves depending on the time, the utility gap with the opponent’s offer and
 both sides’ concessions:</p>
 <ul class="simple">
@@ -5630,7 +5981,7 @@ its own offers.</p>
 <p>ANAC 2010 third place.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-nozomi-nozomi-nozomi-baarslag2012" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id44">agents-Nozomi-Nozomi-Nozomi-Baarslag2012</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id45">agents-Nozomi-Nozomi-Nozomi-Baarslag2012</a><span class="fn-bracket">]</span></span>
 <p>Baarslag, T., Hindriks, K., Jonker, C., Kraus, S., Lin, R. (2012). The First Automated Negotiating Agents Competition (ANAC 2010). In: Ito, T., Zhang, M., Robu, V., Fatima, S., Matsuo, T. (eds) New Trends in Agent-Based Complex Automated Negotiations. Studies in Computational Intelligence, vol 383. Springer, Berlin, Heidelberg. &lt;<a class="reference external" href="https://doi.org/10.1007/978-3-642-24696-8_7">https://doi.org/10.1007/978-3-642-24696-8_7</a>&gt;</p>
 </div>
 </div>
@@ -6110,13 +6461,13 @@ does not decrease.</p>
 <dl class="simple">
 <dt><strong>Pars agent by Zahra Khosravimehr</strong>:</dt><dd><p>Pars agent uses a hybrid bidding strategy that combines behaviors of time-dependent, random and
 frequency-based strategies to propose a high utility offer close to the opponent’s bids and to increase the
-possibility of early agreement. <a class="reference internal" href="#agents-parsagent-parsagent-parsagent-khosravimehr2017" id="id45"><span>[agents-ParsAgent-ParsAgent-ParsAgent-Khosravimehr2017]</span></a></p>
+possibility of early agreement. <a class="reference internal" href="#agents-parsagent-parsagent-parsagent-khosravimehr2017" id="id46"><span>[agents-ParsAgent-ParsAgent-ParsAgent-Khosravimehr2017]</span></a></p>
 </dd>
 </dl>
 <p>ANAC 2015 individual utility category runner-up.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-parsagent-parsagent-parsagent-khosravimehr2017" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id45">agents-ParsAgent-ParsAgent-ParsAgent-Khosravimehr2017</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id46">agents-ParsAgent-ParsAgent-ParsAgent-Khosravimehr2017</a><span class="fn-bracket">]</span></span>
 <p>Khosravimehr, Z., Nassiri-Mofakham, F. (2017). Pars Agent: Hybrid Time-Dependent, Random and Frequency-Based Bidding and Acceptance Strategies in Multilateral Negotiations. In: Fujita, K., et al. Modern Approaches to Agent-based Complex Automated Negotiation. Studies in Computational Intelligence, vol 674. Springer, Cham. &lt;<a class="reference external" href="https://doi.org/10.1007/978-3-319-51563-2_12">https://doi.org/10.1007/978-3-319-51563-2_12</a>&gt;</p>
 </div>
 </div>
@@ -6208,16 +6559,22 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 <dl class="simple">
 <dt><strong>ParsCat</strong>:</dt><dd><p>ParsCat offers random bids around a piecewise time-dependent target utility between about 0.74 and 1. If the
 best received bid is better, it offers that bid instead. It accepts an offer above a piecewise
-time-dependent threshold, or an offer equal to its own bid. <a class="reference internal" href="#agents-parscat-parscat-parscatagent-aydogan2021" id="id46"><span>[agents-ParsCat-ParsCat-ParsCatAgent-Aydogan2021]</span></a></p>
+time-dependent threshold, or an offer equal to its own bid. <a class="reference internal" href="#agents-parscat-parscat-parscatagent-aydogan2021" id="id47"><span>[agents-ParsCat-ParsCat-ParsCatAgent-Aydogan2021]</span></a></p>
 </dd>
 </dl>
 <p>ANAC 2016 individual utility category runner-up.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-parscat-parscat-parscatagent-aydogan2021" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id46">agents-ParsCat-ParsCat-ParsCatAgent-Aydogan2021</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id47">agents-ParsCat-ParsCat-ParsCatAgent-Aydogan2021</a><span class="fn-bracket">]</span></span>
 <p>Reyhan Aydoğan, Katsuhide Fujita, Tim Baarslag, Catholijn M. Jonker, and Takayuki Ito. ANAC 2017: Repeated multilateral negotiation league. In Advances in Auto- mated Negotiations, pages 101–115, Singapore, 2021. Springer Singapore.</p>
 </div>
 </div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="agents.ParsCat.ParsCat.ParsCatAgent.bidUtilities">
+<span class="sig-name descname"><span class="pre">bidUtilities</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#agents.ParsCat.ParsCat.ParsCatAgent.bidUtilities" title="Link to this definition">¶</a></dt>
+<dd><p>Utilities of all bids (in the order of the bids)</p>
+</dd></dl>
+
 <dl class="py property">
 <dt class="sig sig-object py" id="agents.ParsCat.ParsCat.ParsCatAgent.name">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#agents.ParsCat.ParsCat.ParsCatAgent.name" title="Link to this definition">¶</a></dt>
@@ -6294,6 +6651,18 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 </dl>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="agents.ParsCat.ParsCat.ParsCatAgent.getRandomBid">
+<span class="sig-name descname"><span class="pre">getRandomBid</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="core.html#nenv.Bid.Bid" title="nenv.Bid.Bid"><span class="pre">Bid</span></a></span></span><a class="reference internal" href="../_modules/agents/ParsCat/ParsCat.html#ParsCatAgent.getRandomBid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#agents.ParsCat.ParsCat.ParsCatAgent.getRandomBid" title="Link to this definition">¶</a></dt>
+<dd><p>This method randomly selects a bid around the time-dependent target utility. If there is no bid in the
+window, the window is shifted down by 0.01 until a bid is found, as in the original implementation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Selected bid</p>
+</dd>
+</dl>
+</dd></dl>
+
 </dd></dl>
 
 </section>
@@ -6306,7 +6675,7 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 <dl>
 <dt><strong>PonPokoAgent by Takaki Matsune</strong>:</dt><dd><p>PonPokoAgent compromises towards the opponent’s offers as time passes, and tries to obtain high individual
 utilities just before the deadline. It randomly selects one of its five bidding patterns, so that the
-opponents cannot predict its strategy through the previous sessions. <a class="reference internal" href="#agents-ponpoko-ponpoko-ponpokoagent-aydogan2021" id="id47"><span>[agents-PonPoko-PonPoko-PonPokoAgent-Aydogan2021]</span></a></p>
+opponents cannot predict its strategy through the previous sessions. <a class="reference internal" href="#agents-ponpoko-ponpoko-ponpokoagent-aydogan2021" id="id48"><span>[agents-PonPoko-PonPoko-PonPokoAgent-Aydogan2021]</span></a></p>
 <p>In the bidding strategy, it lists all bids available in the domain at the beginning of the negotiation. It
 has 2 parameters to decide the highest and lowest utilities of its offers, and 5 patterns decide these
 parameters depending on the negotiation time elapsed in [0, 1].</p>
@@ -6315,7 +6684,7 @@ parameters depending on the negotiation time elapsed in [0, 1].</p>
 <p>ANAC 2017 individual utility category winner.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-ponpoko-ponpoko-ponpokoagent-aydogan2021" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id47">agents-PonPoko-PonPoko-PonPokoAgent-Aydogan2021</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id48">agents-PonPoko-PonPoko-PonPokoAgent-Aydogan2021</a><span class="fn-bracket">]</span></span>
 <p>Reyhan Aydoğan, Katsuhide Fujita, Tim Baarslag, Catholijn M. Jonker, and Takayuki Ito. ANAC 2017: Repeated multilateral negotiation league. In Advances in Auto- mated Negotiations, pages 101–115, Singapore, 2021. Springer Singapore.</p>
 </div>
 </div>
@@ -6406,7 +6775,7 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 <dd><p>Bases: <a class="reference internal" href="core.html#nenv.Agent.AbstractAgent" title="nenv.Agent.AbstractAgent"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractAgent</span></code></a></p>
 <dl>
 <dt><strong>RandomDance agent by Shinji Kakimoto</strong>:</dt><dd><p>RandomDance agent estimates the opponent’s utility function by simple weighted functions counting the
-opponent’s issue values, and randomly selects which weighted function to use in each round. <a class="reference internal" href="#agents-randomdance-randomdance-randomdance-kakimoto2017" id="id48"><span>[agents-RandomDance-RandomDance-RandomDance-Kakimoto2017]</span></a></p>
+opponent’s issue values, and randomly selects which weighted function to use in each round. <a class="reference internal" href="#agents-randomdance-randomdance-randomdance-kakimoto2017" id="id49"><span>[agents-RandomDance-RandomDance-RandomDance-Kakimoto2017]</span></a></p>
 <p>In multi-lateral negotiations, agents need to simultaneously estimate the utility functions of more than two
 agents. RandomDance agent proposes an estimating method that uses simple weighted functions by counting the
 opponent’s evaluation value for each issue. For multi-lateral negotiations, RandomDance agent considers some
@@ -6419,7 +6788,7 @@ weighting, randomly.</p>
 <p>ANAC 2015 individual utility category third place.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-randomdance-randomdance-randomdance-kakimoto2017" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id48">agents-RandomDance-RandomDance-RandomDance-Kakimoto2017</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id49">agents-RandomDance-RandomDance-RandomDance-Kakimoto2017</a><span class="fn-bracket">]</span></span>
 <p>Kakimoto, S., Fujita, K. (2017). RandomDance: Compromising Strategy Considering Interdependencies of Issues with Randomness. In: Fujita, K., et al. Modern Approaches to Agent-based Complex Automated Negotiation. Studies in Computational Intelligence, vol 674. Springer, Cham. &lt;<a class="reference external" href="https://doi.org/10.1007/978-3-319-51563-2_13">https://doi.org/10.1007/978-3-319-51563-2_13</a>&gt;</p>
 </div>
 </div>
@@ -6513,7 +6882,7 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 of its offers and acceptance, is the highest utility received from the opponent. It offers bids above the
 target utility with the most common values in the opponent’s offers (i.e., frequency-based opponent
 model). With learning, the highest utility offered by the opponent in the previous negotiations raises its
-target utility. <a class="reference internal" href="#agents-rubick-rubick-rubick-aydogan2021" id="id49"><span>[agents-Rubick-Rubick-Rubick-Aydogan2021]</span></a></p>
+target utility. <a class="reference internal" href="#agents-rubick-rubick-rubick-aydogan2021" id="id50"><span>[agents-Rubick-Rubick-Rubick-Aydogan2021]</span></a></p>
 <p>Rubick Agent is a complex time-based conceder enriched by derivations of well studied heuristics in
 automated negotiation field. The main component of the agent is the target utility, which is actually
 lower boundary in the bid generation and in acceptance condition. If the history is not available yet,
@@ -6545,7 +6914,7 @@ first two offers are checked in a bilateral negotiation. The parties are ordered
 IDs in Genius. The opponent is called <em>Opponent</em> without learning or in a self-negotiation.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-rubick-rubick-rubick-aydogan2021" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id49">agents-Rubick-Rubick-Rubick-Aydogan2021</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id50">agents-Rubick-Rubick-Rubick-Aydogan2021</a><span class="fn-bracket">]</span></span>
 <p>Reyhan Aydoğan, Katsuhide Fujita, Tim Baarslag, Catholijn M. Jonker, and Takayuki Ito. ANAC 2017: Repeated multilateral negotiation league. In Advances in Auto- mated Negotiations, pages 101–115, Singapore, 2021. Springer Singapore.</p>
 </div>
 </div>
@@ -6935,7 +7304,7 @@ if it made an offer before the agent.</p>
 <dl class="simple">
 <dt><strong>SAGA Agent by Yuta Hosokawa</strong>:</dt><dd><p>SAGA Agent applies Genetic Algorithm approach to estimate the self preferences. In Genetic Algorithm, the
 fitness function is based on Spearman metric. For the bidding and acceptance strategies, it has Time-Based
-approaches. <a class="reference internal" href="#agents-saga-sagaagent-sagaagent-aydogan2020" id="id50"><span>[agents-SAGA-SAGAAgent-SAGAAgent-Aydogan2020]</span></a></p>
+approaches. <a class="reference internal" href="#agents-saga-sagaagent-sagaagent-aydogan2020" id="id51"><span>[agents-SAGA-SAGAAgent-SAGAAgent-Aydogan2020]</span></a></p>
 </dd>
 </dl>
 <p>ANAC 2019 individual utility category third place.</p>
@@ -6945,7 +7314,7 @@ directly uses its real preferences. If you want to apply the estimation, activat
 <em>initiate</em> method.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-saga-sagaagent-sagaagent-aydogan2020" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id50">agents-SAGA-SAGAAgent-SAGAAgent-Aydogan2020</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id51">agents-SAGA-SAGAAgent-SAGAAgent-Aydogan2020</a><span class="fn-bracket">]</span></span>
 <p>Aydoğan, R. et al. (2020). Challenges and Main Results of the Automated Negotiating Agents Competition (ANAC) 2019. In: Bassiliades, N., Chalkiadakis, G., de Jonge, D. (eds) Multi-Agent Systems and Agreement Technologies. EUMAS AT 2020 2020. Lecture Notes in Computer Science(), vol 12520. Springer, Cham. &lt;<a class="reference external" href="https://doi.org/10.1007/978-3-030-66412-1_23">https://doi.org/10.1007/978-3-030-66412-1_23</a>&gt;</p>
 </div>
 </div>
@@ -7115,13 +7484,13 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 <dt><strong>YXAgent</strong>:</dt><dd><p>YXAgent offers random bids above a fixed utility threshold (0.8 in bilateral negotiations), and accepts an offer above this
 threshold. After 10 rounds and until 0.9 of the time, it also requires the offer to be better than the
 opponent’s estimated utility of that offer minus a margin, estimated via a frequency-based opponent
-model. <a class="reference internal" href="#agents-yxagent-yxagent-yxagent-aydogan2021" id="id51"><span>[agents-YXAgent-YXAgent-YXAgent-Aydogan2021]</span></a></p>
+model. <a class="reference internal" href="#agents-yxagent-yxagent-yxagent-aydogan2021" id="id52"><span>[agents-YXAgent-YXAgent-YXAgent-Aydogan2021]</span></a></p>
 </dd>
 </dl>
 <p>ANAC 2016 individual utility category runner-up.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-yxagent-yxagent-yxagent-aydogan2021" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id51">agents-YXAgent-YXAgent-YXAgent-Aydogan2021</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id52">agents-YXAgent-YXAgent-YXAgent-Aydogan2021</a><span class="fn-bracket">]</span></span>
 <p>Reyhan Aydoğan, Katsuhide Fujita, Tim Baarslag, Catholijn M. Jonker, and Takayuki Ito. ANAC 2017: Repeated multilateral negotiation league. In Advances in Auto- mated Negotiations, pages 101–115, Singapore, 2021. Springer Singapore.</p>
 </div>
 </div>
@@ -7215,13 +7584,13 @@ method to check. Otherwise, your agent will be failed and penalized.</p>
 remaining rounds from the average response time, and its minimum utility depends on the remaining rounds and
 the competitiveness of the opponent (i.e., the average utility of the received offers). It keeps the ten best
 received offers, and suggests the best of them when it is close enough to its target utility or near the
-deadline. <a class="reference internal" href="#agents-yushu-yushu-yushu-an2012" id="id52"><span>[agents-Yushu-Yushu-Yushu-An2012]</span></a></p>
+deadline. <a class="reference internal" href="#agents-yushu-yushu-yushu-an2012" id="id53"><span>[agents-Yushu-Yushu-Yushu-An2012]</span></a></p>
 </dd>
 </dl>
 <p>ANAC 2010 runner-up.</p>
 <div role="list" class="citation-list">
 <div class="citation" id="agents-yushu-yushu-yushu-an2012" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id52">agents-Yushu-Yushu-Yushu-An2012</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id53">agents-Yushu-Yushu-Yushu-An2012</a><span class="fn-bracket">]</span></span>
 <p>An, B., Lesser, V. (2012). Yushu: A Heuristic-Based Agent for Automated Negotiating Competition. In: Ito, T., Zhang, M., Robu, V., Fatima, S., Matsuo, T. (eds) New Trends in Agent-Based Complex Automated Negotiations. Studies in Computational Intelligence, vol 383. Springer, Berlin, Heidelberg. &lt;<a class="reference external" href="https://doi.org/10.1007/978-3-642-24696-8_9">https://doi.org/10.1007/978-3-642-24696-8_9</a>&gt;</p>
 </div>
 </div>
@@ -7567,10 +7936,39 @@ utility range instead.</p>
 </li>
 <li><a class="reference internal" href="#agentbuyog">AgentBuyog</a><ul>
 <li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog"><code class="docutils literal notranslate"><span class="pre">AgentBuyog</span></code></a><ul>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.NUMBER_OF_OPPONENTS"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.NUMBER_OF_OPPONENTS</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.KALAI_UPDATE_INTERVAL"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.KALAI_UPDATE_INTERVAL</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.BILATERAL_SENDER"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.BILATERAL_SENDER</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.alphaDefault"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.alphaDefault</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.betaDefault"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.betaDefault</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.minimumHistorySize"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.minimumHistorySize</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.maxWeightForBidPoint"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.maxWeightForBidPoint</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.leniencyAdjuster"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.leniencyAdjuster</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.domainWeightController"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.domainWeightController</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.timeConcessionController"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.timeConcessionController</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.lastSecondConcessionFactor"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.lastSecondConcessionFactor</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.kalaiPointCorrection"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.kalaiPointCorrection</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.opponents"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.opponents</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.myBidHistory"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.myBidHistory</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.AandBscommonBids"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.AandBscommonBids</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.totalHistory"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.totalHistory</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.initialized"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.initialized</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.numberOfRounds"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.numberOfRounds</span></code></a></li>
 <li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.initiate"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.initiate()</span></code></a></li>
 <li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.name"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.name</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.infoA"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.infoA</span></code></a></li>
 <li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.act"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.act()</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.allDifficultiesKnown"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.allDifficultiesKnown()</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.getBestBidFromList"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.getBestBidFromList()</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.findNearestBidToKalai"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.findNearestBidToKalai()</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.getDistance"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.getDistance()</span></code></a></li>
 <li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.receive_offer"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.receive_offer()</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.receive_message"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.receive_message()</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.updateCommonBids"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.updateCommonBids()</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.updateOpponentModel"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.updateOpponentModel()</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.estimateLeniency"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.estimateLeniency()</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.initializeOpponentInfo"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.initializeOpponentInfo()</span></code></a></li>
+<li><a class="reference internal" href="#agents.AgentBuyog.AgentBuyog.AgentBuyog.updateOpponentBidHistory"><code class="docutils literal notranslate"><span class="pre">AgentBuyog.updateOpponentBidHistory()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -8010,6 +8408,7 @@ utility range instead.</p>
 <li><a class="reference internal" href="#agents.IAMhaggler.IAMhaggler.IAMhaggler.variances"><code class="docutils literal notranslate"><span class="pre">IAMhaggler.variances</span></code></a></li>
 <li><a class="reference internal" href="#agents.IAMhaggler.IAMhaggler.IAMhaggler.matrixTimeSamplesAdjust"><code class="docutils literal notranslate"><span class="pre">IAMhaggler.matrixTimeSamplesAdjust</span></code></a></li>
 <li><a class="reference internal" href="#agents.IAMhaggler.IAMhaggler.IAMhaggler.gp"><code class="docutils literal notranslate"><span class="pre">IAMhaggler.gp</span></code></a></li>
+<li><a class="reference internal" href="#agents.IAMhaggler.IAMhaggler.IAMhaggler.bidUtilities"><code class="docutils literal notranslate"><span class="pre">IAMhaggler.bidUtilities</span></code></a></li>
 <li><a class="reference internal" href="#agents.IAMhaggler.IAMhaggler.IAMhaggler.opponentTimes"><code class="docutils literal notranslate"><span class="pre">IAMhaggler.opponentTimes</span></code></a></li>
 <li><a class="reference internal" href="#agents.IAMhaggler.IAMhaggler.IAMhaggler.opponentUtilities"><code class="docutils literal notranslate"><span class="pre">IAMhaggler.opponentUtilities</span></code></a></li>
 <li><a class="reference internal" href="#agents.IAMhaggler.IAMhaggler.IAMhaggler.maxUtilityInTimeSlot"><code class="docutils literal notranslate"><span class="pre">IAMhaggler.maxUtilityInTimeSlot</span></code></a></li>
@@ -8023,6 +8422,7 @@ utility range instead.</p>
 <li><a class="reference internal" href="#agents.IAMhaggler.IAMhaggler.IAMhaggler.receive_offer"><code class="docutils literal notranslate"><span class="pre">IAMhaggler.receive_offer()</span></code></a></li>
 <li><a class="reference internal" href="#agents.IAMhaggler.IAMhaggler.IAMhaggler.act"><code class="docutils literal notranslate"><span class="pre">IAMhaggler.act()</span></code></a></li>
 <li><a class="reference internal" href="#agents.IAMhaggler.IAMhaggler.IAMhaggler.getTarget"><code class="docutils literal notranslate"><span class="pre">IAMhaggler.getTarget()</span></code></a></li>
+<li><a class="reference internal" href="#agents.IAMhaggler.IAMhaggler.IAMhaggler.getRandomBid"><code class="docutils literal notranslate"><span class="pre">IAMhaggler.getRandomBid()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -8080,6 +8480,7 @@ utility range instead.</p>
 </li>
 <li><a class="reference internal" href="#luckyagent2022">LuckyAgent2022</a><ul>
 <li><a class="reference internal" href="#agents.LuckyAgent2022.LuckyAgent2022.LuckyAgent2022"><code class="docutils literal notranslate"><span class="pre">LuckyAgent2022</span></code></a><ul>
+<li><a class="reference internal" href="#agents.LuckyAgent2022.LuckyAgent2022.LuckyAgent2022.tolerance"><code class="docutils literal notranslate"><span class="pre">LuckyAgent2022.tolerance</span></code></a></li>
 <li><a class="reference internal" href="#agents.LuckyAgent2022.LuckyAgent2022.LuckyAgent2022.other"><code class="docutils literal notranslate"><span class="pre">LuckyAgent2022.other</span></code></a></li>
 <li><a class="reference internal" href="#agents.LuckyAgent2022.LuckyAgent2022.LuckyAgent2022.last_offer"><code class="docutils literal notranslate"><span class="pre">LuckyAgent2022.last_offer</span></code></a></li>
 <li><a class="reference internal" href="#agents.LuckyAgent2022.LuckyAgent2022.LuckyAgent2022.accepted"><code class="docutils literal notranslate"><span class="pre">LuckyAgent2022.accepted</span></code></a></li>
@@ -8088,6 +8489,7 @@ utility range instead.</p>
 <li><a class="reference internal" href="#agents.LuckyAgent2022.LuckyAgent2022.LuckyAgent2022.receive_offer"><code class="docutils literal notranslate"><span class="pre">LuckyAgent2022.receive_offer()</span></code></a></li>
 <li><a class="reference internal" href="#agents.LuckyAgent2022.LuckyAgent2022.LuckyAgent2022.act"><code class="docutils literal notranslate"><span class="pre">LuckyAgent2022.act()</span></code></a></li>
 <li><a class="reference internal" href="#agents.LuckyAgent2022.LuckyAgent2022.LuckyAgent2022.find_bid"><code class="docutils literal notranslate"><span class="pre">LuckyAgent2022.find_bid()</span></code></a></li>
+<li><a class="reference internal" href="#agents.LuckyAgent2022.LuckyAgent2022.LuckyAgent2022.get_bids"><code class="docutils literal notranslate"><span class="pre">LuckyAgent2022.get_bids()</span></code></a></li>
 <li><a class="reference internal" href="#agents.LuckyAgent2022.LuckyAgent2022.LuckyAgent2022.terminate"><code class="docutils literal notranslate"><span class="pre">LuckyAgent2022.terminate()</span></code></a></li>
 <li><a class="reference internal" href="#agents.LuckyAgent2022.LuckyAgent2022.LuckyAgent2022.set_parameters"><code class="docutils literal notranslate"><span class="pre">LuckyAgent2022.set_parameters()</span></code></a></li>
 <li><a class="reference internal" href="#agents.LuckyAgent2022.LuckyAgent2022.LuckyAgent2022.update_parameters"><code class="docutils literal notranslate"><span class="pre">LuckyAgent2022.update_parameters()</span></code></a></li>
@@ -8100,14 +8502,14 @@ utility range instead.</p>
 </li>
 <li><a class="reference internal" href="#microagent">MICROAgent</a><ul>
 <li><a class="reference internal" href="#agents.MICRO.MICRO.MICROAgent"><code class="docutils literal notranslate"><span class="pre">MICROAgent</span></code></a><ul>
-<li><a class="reference internal" href="#agents.MICRO.MICRO.MICROAgent.my_last_bid"><code class="docutils literal notranslate"><span class="pre">MICROAgent.my_last_bid</span></code></a></li>
+<li><a class="reference internal" href="#agents.MICRO.MICRO.MICROAgent.bids"><code class="docutils literal notranslate"><span class="pre">MICROAgent.bids</span></code></a></li>
 <li><a class="reference internal" href="#agents.MICRO.MICRO.MICROAgent.index"><code class="docutils literal notranslate"><span class="pre">MICROAgent.index</span></code></a></li>
-<li><a class="reference internal" href="#agents.MICRO.MICRO.MICROAgent.increase"><code class="docutils literal notranslate"><span class="pre">MICROAgent.increase</span></code></a></li>
 <li><a class="reference internal" href="#agents.MICRO.MICRO.MICROAgent.received_bids"><code class="docutils literal notranslate"><span class="pre">MICROAgent.received_bids</span></code></a></li>
 <li><a class="reference internal" href="#agents.MICRO.MICRO.MICROAgent.name"><code class="docutils literal notranslate"><span class="pre">MICROAgent.name</span></code></a></li>
 <li><a class="reference internal" href="#agents.MICRO.MICRO.MICROAgent.initiate"><code class="docutils literal notranslate"><span class="pre">MICROAgent.initiate()</span></code></a></li>
 <li><a class="reference internal" href="#agents.MICRO.MICRO.MICROAgent.receive_offer"><code class="docutils literal notranslate"><span class="pre">MICROAgent.receive_offer()</span></code></a></li>
 <li><a class="reference internal" href="#agents.MICRO.MICRO.MICROAgent.act"><code class="docutils literal notranslate"><span class="pre">MICROAgent.act()</span></code></a></li>
+<li><a class="reference internal" href="#agents.MICRO.MICRO.MICROAgent.propose_received_alternative"><code class="docutils literal notranslate"><span class="pre">MICROAgent.propose_received_alternative()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -8183,10 +8585,12 @@ utility range instead.</p>
 </li>
 <li><a class="reference internal" href="#parscatagent">ParsCatAgent</a><ul>
 <li><a class="reference internal" href="#agents.ParsCat.ParsCat.ParsCatAgent"><code class="docutils literal notranslate"><span class="pre">ParsCatAgent</span></code></a><ul>
+<li><a class="reference internal" href="#agents.ParsCat.ParsCat.ParsCatAgent.bidUtilities"><code class="docutils literal notranslate"><span class="pre">ParsCatAgent.bidUtilities</span></code></a></li>
 <li><a class="reference internal" href="#agents.ParsCat.ParsCat.ParsCatAgent.name"><code class="docutils literal notranslate"><span class="pre">ParsCatAgent.name</span></code></a></li>
 <li><a class="reference internal" href="#agents.ParsCat.ParsCat.ParsCatAgent.initiate"><code class="docutils literal notranslate"><span class="pre">ParsCatAgent.initiate()</span></code></a></li>
 <li><a class="reference internal" href="#agents.ParsCat.ParsCat.ParsCatAgent.receive_offer"><code class="docutils literal notranslate"><span class="pre">ParsCatAgent.receive_offer()</span></code></a></li>
 <li><a class="reference internal" href="#agents.ParsCat.ParsCat.ParsCatAgent.act"><code class="docutils literal notranslate"><span class="pre">ParsCatAgent.act()</span></code></a></li>
+<li><a class="reference internal" href="#agents.ParsCat.ParsCat.ParsCatAgent.getRandomBid"><code class="docutils literal notranslate"><span class="pre">ParsCatAgent.getRandomBid()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -8326,7 +8730,7 @@ utility range instead.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=51b770b3"></script>
+</div><script src="../_static/documentation_options.js?v=f5cff4aa"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

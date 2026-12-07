@@ -44,7 +44,7 @@ if best_received.utility >= bid.utility:
 
 - **Random choice among acceptable bids.** MiCRO (de Jonge 2022, `agents/MICRO/MICRO.py`) walks down the sorted bids
   one by one. It proposes a new, lower bid only if the opponent has made at least as many distinct offers. Otherwise
-  it repeats a random earlier bid: `random.choice(self.preference.bids[:self.index])`.
+  it repeats a random earlier proposal: `self.bids[random.randint(0, self.index - 1)]`.
 - **Random strategy selection.** RandomDance (Kakimoto 2017, `agents/RandomDance/RandomDance.py`) keeps several
   weighted utility functions (its own, the opponent's, the Nash estimate). Each round it picks one at random to
   build its bid.
@@ -160,8 +160,9 @@ Pick the model with `negolog-opponent-model` (frequency models are the robust de
 ## Estimating the opponent's concession (strategy modeling)
 
 - Received utilities over time: `[(i, b.utility) for i, b in enumerate(self.last_received_bids)]`.
-- Simple estimators: mean + k*std of received utilities (AgentK), best received so far (Rubick), regression of
-  utilities on time (AgentBuyog), Gaussian process over time windows (IAMhaggler, sklearn GP).
+- Simple estimators: mean + k*std of received utilities (AgentK), best received so far (Rubick), power-curve regression
+  of the best received utilities on time (AgentBuyog), Gaussian process over time windows (IAMhaggler, hyperparameters
+  marginalised by Bayesian Monte Carlo).
 - Opponent's concession in *its* utility needs the opponent model:
   `self.opponent_model.preference.get_utility(bid)` over the received bids.
 

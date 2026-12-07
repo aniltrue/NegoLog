@@ -51,8 +51,8 @@ class CUHKAgent(nenv.AbstractAgent):
 
     def initiate(self, opponent_name: Optional[str]):
         self.ActionOfOpponent = None
-        # NOTE: Own Random object as in the original implementation, which also fixed its seed. It is not seeded by the
-        # tournament seed; thus, the sessions of this agent are not exactly reproducible.
+        # NOTE: Own Random object as in the original implementation. It is seeded by the global random module, which
+        # the tournament seeds for each session; thus, the sessions of this agent are reproducible.
         self.rnd = random.Random(random.getrandbits(64))
         self.maximumOfBid = len(self.preference.bids)
         self.ownBidHistory = OwnBidHistory()

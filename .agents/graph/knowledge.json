@@ -37,6 +37,18 @@
    "text": "Fujita, K., Aydoğan, R., Baarslag, T., Hindriks, K., Ito, T., Jonker, C. (2017). The Sixth Automated Negotiating Agents Competition (ANAC 2015). In: Fujita, K., et al. Modern Approaches to Agent-based Complex Automated Negotiation. Studies in Computational Intelligence, vol 674. Springer, Cham. https://doi.org/10.1007/978-3-319-51563-2_9"
   },
   {
+   "id": "paper_sosale2017",
+   "label": "[Sosale2017] Sosale, B., Satish, S., An, B. (2017). Agent Buyog: A Negotiation Strategy for Tri-Party Multi Issue Negotiation. In: Fujita, K., et al. Modern Approaches to Ag",
+   "norm_label": "[sosale2017] sosale, b., satish, s., an, b. (2017). agent buyog: a negotiation strategy for tri-party multi issue negotiation. in: fujita, k., et al. modern approaches to ag",
+   "file_type": "knowledge",
+   "_origin": "negolog",
+   "community_name": "Knowledge: papers",
+   "kind": "papers",
+   "source_file": "",
+   "source_location": "",
+   "text": "Sosale, B., Satish, S., An, B. (2017). Agent Buyog: A Negotiation Strategy for Tri-Party Multi Issue Negotiation. In: Fujita, K., et al. Modern Approaches to Agent-based Complex Automated Negotiation. Studies in Computational Intelligence, vol 674. Springer, Cham. https://doi.org/10.1007/978-3-319-51563-2_14"
+  },
+  {
    "id": "paper_aydogan2020",
    "label": "[Aydogan2020] Aydoğan, R. et al. (2020). Challenges and Main Results of the Automated Negotiating Agents Competition (ANAC) 2019. In: Bassiliades, N., Chalkiadakis, G., de Jo",
    "norm_label": "[aydogan2020] aydoğan, r. et al. (2020). challenges and main results of the automated negotiating agents competition (anac) 2019. in: bassiliades, n., chalkiadakis, g., de jo",
@@ -872,6 +884,15 @@
   {
    "source": "agents_agentbuyog_agentbuyog_agentbuyog",
    "target": "paper_fujita2017",
+   "relation": "cites",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "_origin": "negolog",
+   "weight": 1.0
+  },
+  {
+   "source": "agents_agentbuyog_agentbuyog_agentbuyog",
+   "target": "paper_sosale2017",
    "relation": "cites",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,

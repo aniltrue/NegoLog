@@ -99,3 +99,7 @@ class Atlas3Agent(nenv.AbstractAgent):
         self.supporter_num = 1
         self.offeredBid = bid.copy()
         self.negotiatingInfo.updateInfo(sender, bid)
+
+        # Record the bid supported by all other negotiators (popular bids for the final phase)
+        if self.supporter_num == self.negotiatingInfo.negotiator_num - 1:
+            self.negotiatingInfo.updatePBList(self.offeredBid)

@@ -56,10 +56,10 @@ Negotiation League (ANAC 2022+).
 
 Caveat on **Rnd**: `AgentGG`, `AgentK`, `AgentKN`, `AhBuNeAgent`, `Atlas3Agent`, `Caduceus`, `CUHKAgent`,
 `Gahboninho`, `HardHeaded`, `Kawaii`, `NiceTitForTat`, `Nozomi`, `SAGAAgent` and `Yushu` use their own
-`random.Random()` objects, as their original implementations did (which also fixed the seeds of these objects). In
-NegoLog these objects are not seeded by the tournament `seed`, so the sessions of these agents are not exactly
-reproducible; a `NOTE` comment marks each such line in the agent code. Do not change the agents; use `repeat` >= 3 and
-report means. Agents without an `x` are deterministic.
+`random.Random` objects, as their original implementations did; a `NOTE` comment marks each such line in the agent
+code. These objects are seeded via the global `random` module, which the tournament seeds for each session, so a
+seeded tournament is reproducible. The agents are still stochastic across seeds: use `repeat` >= 3 and report means.
+Agents without an `x` are deterministic.
 
 ## Which competition years fit which setting
 

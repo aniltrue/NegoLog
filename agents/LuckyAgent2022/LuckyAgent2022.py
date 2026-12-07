@@ -47,6 +47,7 @@ class LuckyAgent2022(nenv.AbstractAgent):
     condition_d: float
 
     opponent_model: GeniusWebFrequencyOpponentModel
+    tolerance: float                    #: Granularity of the bid space
     other: Optional[str]                #: Name of the opponent, None without learning
     last_offer: Optional[Bid]           #: The last offered bid
     accepted: bool                      #: Whether the agent accepted the opponent's offer
@@ -72,6 +73,15 @@ class LuckyAgent2022(nenv.AbstractAgent):
         self.condition_d = 0
 
         self.opponent_model = GeniusWebFrequencyOpponentModel(self.preference)
+
+        # The smallest difference between the best two weighted values of an issue
+        self.tolerance = 1.
+
+        for issue in self.preference.issues:
+            if len(issue.values) > 1:
+                values = sorted([self.preference.issue_weights[issue] * self.preference.value_weights[issue][value]
+                                 for value in issue.values], reverse=True)
+                self.tolerance = min(self.tolerance, values[0] - values[1])
 
         self.other = opponent_name if self.storage_dir is not None else None
         self.last_offer = None
@@ -145,7 +155,7 @@ class LuckyAgent2022(nenv.AbstractAgent):
             utility_goals.append(self.threshold_low + s * i)
         utility_goals.append(self.threshold_high)
 
-        options = self.preference.get_bids_at(random.choice(utility_goals), lower_bound=0.01, upper_bound=0.01)
+        options = self.get_bids(random.choice(utility_goals))
 
         opponent_utilities = []
         for option in options:
@@ -161,7 +171,10 @@ class LuckyAgent2022(nenv.AbstractAgent):
 
         if len(options) == 0:
             # if we can't find good bid, get max util bid....
-            options = self.preference.get_bids_at(self.preference.bids[0].utility, lower_bound=0.01, upper_bound=0.01)
+            options = self.get_bids(self.preference.bids[0].utility)
+
+            if len(options) == 0:  # No bid in the window of the maximum utility due to the floating-point utilities
+                options = [self.preference.bids[0]]
 
             return options[random.randint(0, len(options) - 1)]
         # pick a random one.
@@ -173,6 +186,18 @@ class LuckyAgent2022(nenv.AbstractAgent):
                 next_bid = bid_detaile
 
         return random.choices(options, weights=opponent_utilities)[0]
+
+    def get_bids(self, utility_goal: float) -> List[Bid]:
+        """
+            The bids in the window below the utility goal, as in the original implementation (*ExtendedUtilSpace*).
+
+            :param utility_goal: Utility goal
+            :return: List of bids in :math:`[goal - tolerance, goal]`
+        """
+        lower_bound = utility_goal - self.tolerance
+
+        return [bid for bid in self.preference.get_bids_at_range(lower_bound, utility_goal)
+                if lower_bound <= bid.utility <= utility_goal]
 
     def terminate(self, is_accepted: bool, opponent_name: Optional[str], t: float):
         if self.other is None:  # Learning is disabled

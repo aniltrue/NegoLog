@@ -122,6 +122,18 @@ def test_symmetric_nash_and_kalai_ties_choose_the_higher_utility_of_agent_a():
     assert (space.kalai_point.utility_a, space.kalai_point.utility_b) == (.75, .5)
 
 
+@pytest.mark.parametrize("utilities_a, utilities_b, expected", [
+    ([.1 + .2, .3, 1.], [.5, .6, 0.], ["y", "z"]),  # AgentA: 0.30000000000000004 == 0.3
+    ([.3, .2, 1.], [.1 + .7, .8, 0.], ["x", "z"]),  # AgentB: 0.7999999999999999 == 0.8
+])
+def test_pareto_ignores_floating_point_errors_of_equal_utilities(utilities_a, utilities_b, expected):
+    """Utilities that differ only by a floating-point error are equal, so a dominated bid point is not on Pareto."""
+    pref_a = EditablePreference({"issue": 1.}, {"issue": dict(zip("xyz", utilities_a))})
+    pref_b = EditablePreference({"issue": 1.}, {"issue": dict(zip("xyz", utilities_b))})
+
+    assert [point.bid["issue"] for point in BidSpace(pref_a, pref_b).pareto] == expected
+
+
 def test_nash_point_tie_is_broken_by_the_distance_to_ideal_point():
     """Among the bid points with the same highest Nash product, Nash is the closest one to (1, 1)."""
     pref_a = EditablePreference({"issue": 1.}, {"issue": {"a": .25, "b": .5, "c": 0.}})

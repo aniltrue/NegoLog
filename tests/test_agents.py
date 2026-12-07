@@ -12,7 +12,7 @@ import pytest
 
 import agents
 import nenv
-from agents import (Agent007, AgentK, AgentLG, AntHeartAgent, BoulwareAgent, Caduceus, Caduceus2015, CBOMAgent,
+from agents import (Agent007, AgentBuyog, AgentK, AgentLG, AntHeartAgent, BoulwareAgent, Caduceus, Caduceus2015, CBOMAgent,
                     ChargingBoul, ConcederAgent, CUHKAgent, DreamTeam109Agent, ExploitAgent, Gahboninho, HardHeaded,
                     HybridAgent, HybridAgentWithOppModel, IAMhaggler, KBAgent, LinearAgent, LuckyAgent2022,
                     NiceTitForTat, Nozomi, ParsCatAgent, PonPokoAgent, RandomDance, Rubick, SAGAAgent, Yushu)
@@ -268,6 +268,24 @@ def test_buyog_regression_ignores_the_first_offer_at_the_start(seed):
     regression.fit(times, utilities, [1.] * len(times), epoch=10, lr=.01)
 
     assert math.isfinite(regression.w1) and math.isfinite(regression.w2)
+
+
+def test_buyog_reestimates_the_difficulty_of_the_opponent_during_the_session(preference):
+    """The Kalai point and the difficulty are updated at every KALAI_UPDATE_INTERVAL offers, not only once."""
+    agent = initiate(AgentBuyog, preference)
+    interval = AgentBuyog.KALAI_UPDATE_INTERVAL
+    updated = []
+
+    for step in range(4 * interval):
+        if agent.infoA is not None:
+            agent.infoA.agentDifficulty = None
+
+        agent.receive_bid(preference.bids[step % len(preference.bids)], step / 100)
+
+        if agent.infoA.agentDifficulty is not None:
+            updated.append(step)
+
+    assert updated == [1, 1 + interval, 1 + 2 * interval, 1 + 3 * interval]  # From the second offer on
 
 
 # AgentK

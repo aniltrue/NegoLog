@@ -3,8 +3,10 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html">
+        <link rel="prefetch" href="../../../_static/negolog-light.svg" as="image">
+        <link rel="prefetch" href="../../../_static/negolog-dark.svg" as="image">
 
-    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+    <link rel="shortcut icon" href="../../../_static/favicon.svg"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>agents.IAMhaggler.IAMhaggler - NegoLog 2.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
@@ -188,6 +190,10 @@
     <div class="sidebar-container">
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../../_static/negolog-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../../_static/negolog-dark.svg" alt="Dark Logo"/>
+  </div>
   
   <span class="sidebar-brand-text">NegoLog 2.0</span>
   
@@ -273,15 +279,14 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for agents.IAMhaggler.IAMhaggler</h1><div class="highlight"><pre>
 <span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.special</span><span class="w"> </span><span class="kn">import</span> <span class="n">erf</span> <span class="k">as</span> <span class="n">scipy_erf</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConvergenceWarning</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.gaussian_process</span><span class="w"> </span><span class="kn">import</span> <span class="n">GaussianProcessRegressor</span><span class="p">,</span> <span class="n">kernels</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">nenv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">agents.IAMhaggler.GaussianProcess</span><span class="w"> </span><span class="kn">import</span> <span class="n">GaussianProcess</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">nenv.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">reservation_floor</span>
 
 
@@ -315,7 +320,8 @@
     <span class="n">variances</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span>                 <span class="c1">#: Column vector (n+1, 1)</span>
     <span class="n">matrixTimeSamplesAdjust</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span>   <span class="c1">#: Column vector (n+1, 1)</span>
 
-    <span class="n">gp</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">GaussianProcessRegressor</span><span class="p">]</span>          <span class="c1">#: Gaussian Process state</span>
+    <span class="n">gp</span><span class="p">:</span> <span class="n">GaussianProcess</span>                             <span class="c1">#: Gaussian Process state</span>
+    <span class="n">bidUtilities</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>                        <span class="c1">#: Utilities of all bids (in the order of the bids)</span>
     <span class="n">opponentTimes</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span>                      <span class="c1">#: List of opponent's action times</span>
     <span class="n">opponentUtilities</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span>                  <span class="c1">#: List of opponent's bid's utility</span>
 
@@ -346,8 +352,8 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">utility</span> <span class="o">=</span> <span class="n">risk</span> <span class="o">*</span> <span class="n">discounting</span>
 
         <span class="c1"># Gaussian Process with Matern covariance function and linear mean function (i.e., matrixTimeSamplesAdjust)</span>
-        <span class="n">kernel</span> <span class="o">=</span> <span class="n">kernels</span><span class="o">.</span><span class="n">Matern</span><span class="p">(</span><span class="n">nu</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span> <span class="o">+</span> <span class="n">kernels</span><span class="o">.</span><span class="n">WhiteKernel</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">gp</span> <span class="o">=</span> <span class="n">GaussianProcessRegressor</span><span class="p">(</span><span class="n">kernel</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">,</span> <span class="n">normalize_y</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gp</span> <span class="o">=</span> <span class="n">GaussianProcess</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bidUtilities</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">bid</span><span class="o">.</span><span class="n">utility</span> <span class="k">for</span> <span class="n">bid</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">bids</span><span class="p">])</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">maxUtility</span> <span class="o">=</span> <span class="mf">0.0</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">previousTargetUtility</span> <span class="o">=</span> <span class="mf">1.0</span>
@@ -399,7 +405,7 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">reservation_bid</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">target_utility</span> <span class="o">+</span> <span class="mf">0.025</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">reservation_value</span><span class="p">:</span>
             <span class="n">planned_bid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">reservation_bid</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">planned_bid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">get_random_bid</span><span class="p">(</span><span class="n">target_utility</span> <span class="o">-</span> <span class="mf">0.025</span><span class="p">,</span> <span class="n">target_utility</span> <span class="o">+</span> <span class="mf">0.025</span><span class="p">)</span>
+            <span class="n">planned_bid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getRandomBid</span><span class="p">(</span><span class="n">target_utility</span> <span class="o">-</span> <span class="mf">0.025</span><span class="p">,</span> <span class="n">target_utility</span> <span class="o">+</span> <span class="mf">0.025</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">opponent_utility</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">acceptMultiplier</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">previousTargetUtility</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">accept_action</span>
@@ -459,14 +465,12 @@
             <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">opponentTimes</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
             <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">opponentUtilities</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">intercept</span> <span class="o">-</span> <span class="n">gradient</span> <span class="o">*</span> <span class="n">x</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
 
-            <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>  <span class="c1"># Hyperparameter optimization may hit the bounds</span>
-                <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="n">ConvergenceWarning</span><span class="p">)</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">gp</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">gp</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
 
-            <span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gp</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">timeSamples</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">return_std</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">mean</span><span class="p">,</span> <span class="n">variance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gp</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">timeSamples</span><span class="p">)</span>
 
-            <span class="bp">self</span><span class="o">.</span><span class="n">means</span> <span class="o">=</span> <span class="n">mu</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">matrixTimeSamplesAdjust</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">variances</span> <span class="o">=</span> <span class="p">(</span><span class="n">sigma</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">means</span> <span class="o">=</span> <span class="n">mean</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">matrixTimeSamplesAdjust</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">variances</span> <span class="o">=</span> <span class="n">variance</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 
         <span class="n">prob_accept</span><span class="p">,</span> <span class="n">cum_accept</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">generateProbabilityAccept</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">means</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">variances</span><span class="p">,</span> <span class="n">time</span><span class="p">)</span>
 
@@ -484,6 +488,29 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">lastRegressionTime</span> <span class="o">=</span> <span class="n">time</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">limitConcession</span><span class="p">(</span><span class="n">target_utility</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="IAMhaggler.getRandomBid">
+<a class="viewcode-back" href="../../../api/agents.html#agents.IAMhaggler.IAMhaggler.IAMhaggler.getRandomBid">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getRandomBid</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lower_bound</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">upper_bound</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">nenv</span><span class="o">.</span><span class="n">Bid</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            This method randomly selects a bid in the given utility range. If there is no bid in the range, the range is</span>
+<span class="sd">            expanded upwards as in the original implementation.</span>
+
+<span class="sd">            :param lower_bound: Minimum utility</span>
+<span class="sd">            :param upper_bound: Maximum utility</span>
+<span class="sd">            :return: Randomly selected bid</span>
+<span class="sd">        """</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">upper_bound</span> <span class="o">&gt;=</span> <span class="mf">1.</span><span class="p">:</span>
+                <span class="n">candidates</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bidUtilities</span> <span class="o">&gt;=</span> <span class="n">lower_bound</span><span class="p">)</span>
+                <span class="n">lower_bound</span> <span class="o">-=</span> <span class="mf">0.01</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">candidates</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">bidUtilities</span> <span class="o">&gt;=</span> <span class="n">lower_bound</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bidUtilities</span> <span class="o">&lt;=</span> <span class="n">upper_bound</span><span class="p">))</span>
+                <span class="n">upper_bound</span> <span class="o">+=</span> <span class="mf">0.01</span>
+
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">bids</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">candidates</span><span class="p">))]</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">limitConcession</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target_utility</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
@@ -656,7 +683,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=51b770b3"></script>
+</div><script src="../../../_static/documentation_options.js?v=f5cff4aa"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

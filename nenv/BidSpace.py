@@ -6,7 +6,7 @@ from nenv.Preference import Preference
 from nenv.Bid import Bid
 
 
-TIE_DECIMALS: int = 10  #: Utilities are rounded to these decimal places to compare them in the domain metrics
+TIE_DECIMALS: int = 10  #: Precision of the utility comparisons in the Pareto-Frontier and the domain metrics
 
 
 @njit(cache=True)
@@ -285,14 +285,19 @@ class BidSpace:
         order = np.lexsort((-utilities_b, -utilities_a))
         sorted_a, sorted_b = utilities_a[order], utilities_b[order]
 
+        # Utilities that differ only by a floating-point error (e.g., 0.1 + 0.2 and 0.3) are equal. Otherwise, a
+        # dominated bid point can stay on the Pareto-Frontier and shift the Kalai point.
+        tolerance = 10. ** -TIE_DECIMALS
+
         # Bid points with the same utility of AgentA are in the same group
-        is_first = np.append(True, sorted_a[1:] != sorted_a[:-1])
+        is_first = np.append(True, ~np.isclose(sorted_a[1:], sorted_a[:-1], rtol=0., atol=tolerance))
         group = np.cumsum(is_first) - 1
 
-        group_best_b = sorted_b[is_first]  # The highest utility of AgentB in each group
+        group_best_b = np.maximum.reduceat(sorted_b, np.flatnonzero(is_first))  # The highest utility of AgentB
         best_b = np.append(-math.inf, np.maximum.accumulate(group_best_b)[:-1])  # Among the previous groups
 
-        is_pareto = (sorted_b == group_best_b[group]) & (sorted_b > best_b[group])
+        is_pareto = (np.isclose(sorted_b, group_best_b[group], rtol=0., atol=tolerance) &
+                     (sorted_b > best_b[group]) & ~np.isclose(sorted_b, best_b[group], rtol=0., atol=tolerance))
 
         # Ascending order of (AgentA, AgentB) utilities, so that the frontier can be drawn as a line. Ties keep the
         # bid order since lexsort is stable.

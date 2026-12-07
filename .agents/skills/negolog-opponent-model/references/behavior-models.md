@@ -9,7 +9,7 @@ estimator loggers do not evaluate it - write a logger for it (`negolog-logger`).
 
 | Approach | What is learned, when | Examples (NegoLog / literature) |
 | --- | --- | --- |
-| Online, from the current session's observations | Concession curve / future utility fitted on the received offers during the session | `AgentBuyog` - weighted regression of the opponent's concession, leniency -> target near the estimated Kalai point (Fujita et al. 2017); `IAMhaggler` - Gaussian process regression predicting when and how much the opponent concedes (Williams et al. 2012) |
+| Online, from the current session's observations | Concession curve / future utility fitted on the received offers during the session | `AgentBuyog` - power-curve regression of the opponent's best offers so far, leniency -> target near the estimated Kalai point (Fujita et al. 2017); `IAMhaggler` - Gaussian process regression predicting when and how much the opponent concedes (Williams et al. 2012) |
 | Pre-learned (offline) model | Trained before the negotiation on collected sessions, then applied | Yesevi et al. (2023): LSTM / Transformer predict the utility of the opponent's next offer (trained offline on collected sessions; the opponent-utility features came from one selected estimator, since the opponent's preferences are unknown at run time; models not in NegoLog); `KBAgent` - knowledge base of past sessions, KDE over offers (Oshrat et al. 2009) |
 | Opponent type prediction | Classify the opponent (e.g. strategy family), then switch / adapt the own strategy | Sengupta, Mohammad & Nakadai (2021): RL strategies with an opponent classifier and adaptive strategy switching (AAMAS) - see `negolog-agent/examples/rlboa/README.md` |
 | Repeated negotiation (learning across sessions) | What worked against the same opponent before (`opponent_name`, `storage_dir`, `learning: true`) | `Rubick` (ANAC 2017 repeated), `LuckyAgent2022` (stop-learning bandit), `DreamTeam109Agent`, `ExploitAgent`, `ChargingBoul` (ANL learning challenge) - see `negolog-agent/references/learning.md` |
@@ -33,7 +33,7 @@ whole strategy (`KBAgent`, Oshrat et al. 2009) is covered in `negolog-agent/refe
 - Targets: the opponent's next offer utility (in the own and / or the estimated opponent utility), its concession
   curve, or the probability of an acceptable offer before the deadline. Inputs: received utilities, times, own
   offers, estimated opponent utilities.
-- Baselines to beat: last value, linear trend (`AgentBuyog`), Gaussian process over time windows (`IAMhaggler`).
+- Baselines to beat: last value, linear trend, power curve (`AgentBuyog`), Gaussian process over time windows (`IAMhaggler`).
 - Evaluate the forecaster itself (MAE / RMSE per time step, by held-out domain and opponent) with a logger; the
   estimator loggers evaluate only preference models.
 - In an agent the prediction sets the target utility (do not concede below the predicted best offer), the

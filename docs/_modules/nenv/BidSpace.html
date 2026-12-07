@@ -3,8 +3,10 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
+        <link rel="prefetch" href="../../_static/negolog-light.svg" as="image">
+        <link rel="prefetch" href="../../_static/negolog-dark.svg" as="image">
 
-    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+    <link rel="shortcut icon" href="../../_static/favicon.svg"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>nenv.BidSpace - NegoLog 2.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
@@ -188,6 +190,10 @@
     <div class="sidebar-container">
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../_static/negolog-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../_static/negolog-dark.svg" alt="Dark Logo"/>
+  </div>
   
   <span class="sidebar-brand-text">NegoLog 2.0</span>
   
@@ -280,7 +286,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">nenv.Bid</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bid</span>
 
 
-<span class="n">TIE_DECIMALS</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span>  <span class="c1">#: Utilities are rounded to these decimal places to compare them in the domain metrics</span>
+<span class="n">TIE_DECIMALS</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span>  <span class="c1">#: Precision of the utility comparisons in the Pareto-Frontier and the domain metrics</span>
 
 
 <div class="viewcode-block" id="count_inversions">
@@ -573,14 +579,19 @@
         <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">lexsort</span><span class="p">((</span><span class="o">-</span><span class="n">utilities_b</span><span class="p">,</span> <span class="o">-</span><span class="n">utilities_a</span><span class="p">))</span>
         <span class="n">sorted_a</span><span class="p">,</span> <span class="n">sorted_b</span> <span class="o">=</span> <span class="n">utilities_a</span><span class="p">[</span><span class="n">order</span><span class="p">],</span> <span class="n">utilities_b</span><span class="p">[</span><span class="n">order</span><span class="p">]</span>
 
+        <span class="c1"># Utilities that differ only by a floating-point error (e.g., 0.1 + 0.2 and 0.3) are equal. Otherwise, a</span>
+        <span class="c1"># dominated bid point can stay on the Pareto-Frontier and shift the Kalai point.</span>
+        <span class="n">tolerance</span> <span class="o">=</span> <span class="mf">10.</span> <span class="o">**</span> <span class="o">-</span><span class="n">TIE_DECIMALS</span>
+
         <span class="c1"># Bid points with the same utility of AgentA are in the same group</span>
-        <span class="n">is_first</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">sorted_a</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">!=</span> <span class="n">sorted_a</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+        <span class="n">is_first</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">sorted_a</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">sorted_a</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="n">tolerance</span><span class="p">))</span>
         <span class="n">group</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">is_first</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
 
-        <span class="n">group_best_b</span> <span class="o">=</span> <span class="n">sorted_b</span><span class="p">[</span><span class="n">is_first</span><span class="p">]</span>  <span class="c1"># The highest utility of AgentB in each group</span>
+        <span class="n">group_best_b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="o">.</span><span class="n">reduceat</span><span class="p">(</span><span class="n">sorted_b</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">is_first</span><span class="p">))</span>  <span class="c1"># The highest utility of AgentB</span>
         <span class="n">best_b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="o">-</span><span class="n">math</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="o">.</span><span class="n">accumulate</span><span class="p">(</span><span class="n">group_best_b</span><span class="p">)[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>  <span class="c1"># Among the previous groups</span>
 
-        <span class="n">is_pareto</span> <span class="o">=</span> <span class="p">(</span><span class="n">sorted_b</span> <span class="o">==</span> <span class="n">group_best_b</span><span class="p">[</span><span class="n">group</span><span class="p">])</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">sorted_b</span> <span class="o">&gt;</span> <span class="n">best_b</span><span class="p">[</span><span class="n">group</span><span class="p">])</span>
+        <span class="n">is_pareto</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">sorted_b</span><span class="p">,</span> <span class="n">group_best_b</span><span class="p">[</span><span class="n">group</span><span class="p">],</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="n">tolerance</span><span class="p">)</span> <span class="o">&amp;</span>
+                     <span class="p">(</span><span class="n">sorted_b</span> <span class="o">&gt;</span> <span class="n">best_b</span><span class="p">[</span><span class="n">group</span><span class="p">])</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">sorted_b</span><span class="p">,</span> <span class="n">best_b</span><span class="p">[</span><span class="n">group</span><span class="p">],</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="n">tolerance</span><span class="p">))</span>
 
         <span class="c1"># Ascending order of (AgentA, AgentB) utilities, so that the frontier can be drawn as a line. Ties keep the</span>
         <span class="c1"># bid order since lexsort is stable.</span>
@@ -905,7 +916,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=51b770b3"></script>
+</div><script src="../../_static/documentation_options.js?v=f5cff4aa"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

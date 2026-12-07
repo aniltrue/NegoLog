@@ -1,11 +1,11 @@
 import math
 import random
+import numpy as np
 from typing import Optional
 import nenv
 from nenv import Action, Bid
 from agents.NiceTitForTat.helpers.BidHistory import BidHistory, BidDetails
 from opponent_models import BayesianOpponentModel
-from nenv.BidSpace import BidSpace
 from nenv.utils import reservation_floor
 
 
@@ -37,8 +37,8 @@ class NiceTitForTat(nenv.AbstractAgent):
     def initiate(self, opponent_name: Optional[str]):
         self.myHistory = BidHistory()
         self.opponentHistory = BidHistory()
-        # NOTE: Own Random object as in the original implementation, which also fixed its seed. It is not seeded by the
-        # tournament seed; thus, the sessions of this agent are not exactly reproducible.
+        # NOTE: Own Random object as in the original implementation. It is seeded by the global random module, which
+        # the tournament seeds for each session; thus, the sessions of this agent are reproducible.
         self.random100 = random.Random(random.getrandbits(64))
         self.offeredOpponentBestBid = 0
         self.myNashUtility = 0.
@@ -155,11 +155,29 @@ class NiceTitForTat(nenv.AbstractAgent):
 
     def get_estimated_nash_utility(self) -> float:
         """
-            This method finds the utility of the agent where the estimated Nash product is maximum.
+            This method finds the utility of the agent where the estimated Nash product is maximum. As in the original,
+            the expected utilities of the opponent are min-max normalized.
 
             :return: The utility of the agent
         """
-        return BidSpace(self.preference, self.opponent_model.preference).nash_point.utility_a
+        model = self.opponent_model
+        issue_index = {issue: i for i, issue in enumerate(model.issues)}
+
+        # Expected utility of each (issue, value) column, so that the utilities of all bids are a single product
+        expected_values = np.array([model.fExpectedWeight[issue_index[issue]] *
+                                    sum(hyp["Prob"] * model.get_expected_eval(hyp["DiscreteEval"], value)
+                                        for hyp in model.fEvaluatorHyps[issue_index[issue]])
+                                    for issue, value in self.preference.columns])
+
+        my_utilities = self.preference.vectorized_bids @ self.preference.weight_vector
+        opponent_utilities = self.preference.vectorized_bids @ expected_values
+
+        lowest, highest = opponent_utilities.min(), opponent_utilities.max()
+
+        if highest > lowest:
+            opponent_utilities = (opponent_utilities - lowest) / (highest - lowest)
+
+        return float(my_utilities[int(np.argmax(my_utilities * opponent_utilities))])
 
     def get_nash_multiplier(self, gap: float):
         mult = 1.4 - 0.6 * gap

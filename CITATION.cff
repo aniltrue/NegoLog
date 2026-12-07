@@ -14,8 +14,8 @@ authors:
 repository-code: https://github.com/aniltrue/NegoLog
 url: https://github.com/aniltrue/NegoLog
 license: GPL-3.0-only
-version: 2.0.0
-date-released: 2026-12-07
+version: 2.0.1
+date-released: 2026-12-08
 abstract: >-
   A Python framework for bilateral automated negotiation and
   opponent-model assessment, with configurable tournaments,

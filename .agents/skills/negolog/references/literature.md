@@ -108,7 +108,7 @@ present a [verify] entry as certain, and never add a finding that is not in the 
   (data-collecting) agent; since the opponent's preferences are unknown at run time, the opponent-utility features
   came from one selected estimator (estimator loggers). The predictive models are not in NegoLog. [repo][web]
 - Williams et al. (2011, 2012) GP regression over time windows. [repo] (`IAMhaggler`)
-- AgentBuyog: weighted regression of the opponent's concession, leniency -> Kalai target. [repo] (`AgentBuyog`)
+- AgentBuyog: regression of the opponent's concession, leniency -> Kalai target. [repo] (`AgentBuyog`)
 - **Chen & Weiss (2012)**, OMAC: wavelet decomposition + cubic spline prediction of opponent concession (ANAC 2012
   OMACagent). [verify]
 - **Carbonneau, Kersten & Vahidov (2008)**, Predicting opponent's moves in electronic negotiations using neural

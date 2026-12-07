@@ -44,6 +44,7 @@ the paper or from the original implementation).
 | `AbstractOpponentModel`, `EstimatedPreference`, built-in models | `test_opponent_models.py` |
 | `AbstractAgent`, built-in agents | `test_agents.py` |
 | Web UI (`app.py`) | `test_web.py` |
+| Version and release date (`pyproject.toml`, `CHANGELOG.md`, `CITATION.cff`, README, `docs_src/`, `frontend/`) | `test_version.py` |
 
 A change in a base class (`AbstractAgent`, `AbstractOpponentModel`, `AbstractLogger`) or in `Session` reaches every
 built-in component: always run `test_agents.py`, `test_opponent_models.py` and `test_loggers.py` as well. Their

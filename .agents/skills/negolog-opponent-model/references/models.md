@@ -29,7 +29,7 @@ github.com/kushalchawla/opponent-modeling).
 | `CUHKOpponentModel` | Value counts, equal issue weights, frozen after 100 distinct bids | CUHKAgent's model | No issue weights | Hao & Leung 2014 |
 | `GeniusWebFrequencyOpponentModel` | GeniusWeb default (equal issue weights, value = freq/total) | Reference implementation | No issue weights | GeniusWeb; LuckyAgent2022 |
 | `ANLFrequencyOpponentModel` | ANL 2022 template frequency model | Used by ANL 2022/23 top agents | Same assumption as frequency | Renting 2022 |
-| `BuyogOpponentModel` | Frequency with time-dependent learning rates | Issue weights early, values late | Values learned late; same assumption as frequency | Fujita 2017 (AgentBuyog) |
+| `BuyogOpponentModel` | Frequency with a learning rate decreasing over time | Learns mostly from the early offers | Ignores late offers; same assumption as frequency | Fujita 2017 (AgentBuyog) |
 | `GahboninhoOpponentModel` | Distinct offers only; insisted issues important | Robust to repetition | Assumes the first offer holds the best values | Ben Adar 2013 |
 | `WindowedFrequencyOpponentModel` | Compares windows; updates only on concession + significant distribution change | Noise-robust | Slow start (needs windows) | Tunalı 2017; params Sanchez-Anguix 2021 |
 | `BayesianOpponentModel` | Hypotheses over weight orderings and value shapes | Learns from few offers | Expensive; small domains | Hindriks & Tykhonov 2008 |

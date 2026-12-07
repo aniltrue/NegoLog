@@ -77,7 +77,7 @@ ANAC agents and others
      - Concession based on the expected lower limit, with relative-utility search and opponent bid frequencies.
    * - ``AgentBuyog``
      - ANAC 2015 finalist
-     - Estimates the opponent's concession function.
+     - Estimates the opponent's concession function and concedes towards the estimated Kalai point.
    * - ``Kawaii``
      - ANAC 2015 finalist
      - Time-dependent threshold with bid search.
@@ -202,8 +202,8 @@ same utility.
      - The default frequency model of GeniusWeb (used by LuckyAgent2022): Equal issue weights; evaluation values are
        the value frequencies.
    * - ``BuyogOpponentModel``
-     - The model of AgentBuyog: HardHeaded-like frequency learning where the issue weights are learned early and the
-       evaluation values late in the negotiation.
+     - The model of AgentBuyog: HardHeaded-like frequency learning with a learning rate decreasing over time; both
+       the issue weights and the evaluation values are learned mostly early in the negotiation.
    * - ``StepwiseCOMBOpponentModel``
      - COMB-S (Chang & Fujita, 2024): Updates the hypotheses from the utility differences of consecutive offers.
    * - ``ExpectationCOMBOpponentModel``

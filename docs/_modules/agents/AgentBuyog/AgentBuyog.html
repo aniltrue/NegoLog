@@ -3,8 +3,10 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html">
+        <link rel="prefetch" href="../../../_static/negolog-light.svg" as="image">
+        <link rel="prefetch" href="../../../_static/negolog-dark.svg" as="image">
 
-    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+    <link rel="shortcut icon" href="../../../_static/favicon.svg"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>agents.AgentBuyog.AgentBuyog - NegoLog 2.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
@@ -188,6 +190,10 @@
     <div class="sidebar-container">
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../../_static/negolog-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../../_static/negolog-dark.svg" alt="Dark Logo"/>
+  </div>
   
   <span class="sidebar-brand-text">NegoLog 2.0</span>
   
@@ -274,7 +280,7 @@
           <h1>Source code for agents.AgentBuyog.AgentBuyog</h1><div class="highlight"><pre>
 <span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Optional</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">nenv</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">nenv.BidSpace</span><span class="w"> </span><span class="kn">import</span> <span class="n">BidSpace</span>
@@ -288,34 +294,47 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">AgentBuyog</span><span class="p">(</span><span class="n">nenv</span><span class="o">.</span><span class="n">AbstractAgent</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">        **AgentBuyog**:</span>
-<span class="sd">            AgentBuyog estimates the concession function of the opponent via a weighted regression on the opponent's</span>
-<span class="sd">            offers, and the opponent's preferences via the Buyog opponent model. It concedes over time towards a</span>
-<span class="sd">            minimum utility depending on the opponent's leniency and the estimated Kalai point, and offers the bid</span>
-<span class="sd">            closest to the Kalai point above its threshold. [Fujita2017]_</span>
+<span class="sd">            AgentBuyog estimates the concession of the opponent via a regression on the opponent's best offers so far,</span>
+<span class="sd">            and the opponent's preferences via the Buyog opponent model. It concedes over time towards a minimum utility</span>
+<span class="sd">            depending on the opponent's leniency and the estimated Kalai point, and offers the bid closest to the best</span>
+<span class="sd">            bid of the opponent above its threshold. [Fujita2017]_ [Sosale2017]_</span>
 
 <span class="sd">        ANAC 2015 individual utility category finalist.</span>
 
-<span class="sd">        **Note**: The original agent was developed for multilateral negotiations (i.e., two opponents). Since NegoLog</span>
-<span class="sd">        provides bilateral negotiations, the agent models a single opponent and the common bids of the opponents are</span>
-<span class="sd">        ignored.</span>
+<span class="sd">        **Note**: The original agent was developed for multilateral negotiations with two opponents: it concedes to</span>
+<span class="sd">        the opponent with the lowest difficulty, prefers the bids offered by both opponents, and offers the bid closest</span>
+<span class="sd">        to the best bids of both opponents. This logic is kept for *NUMBER_OF_OPPONENTS* opponents, where the sender of</span>
+<span class="sd">        each offer is given to *receive_message*. NegoLog sessions are bilateral, i.e., *NUMBER_OF_OPPONENTS = 1*; then,</span>
+<span class="sd">        the agent models a single opponent. (Run bilaterally in Genius, the original handles the same opponent as two</span>
+<span class="sd">        opponents and only models the first one, so it never leaves its initial random bidding.)</span>
+
+<span class="sd">        **Note**: The Kalai point and the difficulty of the opponent are updated at every *KALAI_UPDATE_INTERVAL*</span>
+<span class="sd">        offers of the opponent, instead of every offer in the original, since the calculation of the Kalai point is</span>
+<span class="sd">        expensive in large domains. The original ends the negotiation if its threshold is below its reservation value</span>
+<span class="sd">        under a discount factor; NegoLog has no discount factor.</span>
 
 <span class="sd">        .. [Fujita2017] Fujita, K., Aydoğan, R., Baarslag, T., Hindriks, K., Ito, T., Jonker, C. (2017). The Sixth Automated Negotiating Agents Competition (ANAC 2015). In: Fujita, K., et al. Modern Approaches to Agent-based Complex Automated Negotiation. Studies in Computational Intelligence, vol 674. Springer, Cham. https://doi.org/10.1007/978-3-319-51563-2_9</span>
+<span class="sd">        .. [Sosale2017] Sosale, B., Satish, S., An, B. (2017). Agent Buyog: A Negotiation Strategy for Tri-Party Multi Issue Negotiation. In: Fujita, K., et al. Modern Approaches to Agent-based Complex Automated Negotiation. Studies in Computational Intelligence, vol 674. Springer, Cham. https://doi.org/10.1007/978-3-319-51563-2_14</span>
 <span class="sd">    """</span>
-    <span class="n">alphaDefault</span><span class="p">:</span> <span class="nb">float</span>
-    <span class="n">betaDefault</span><span class="p">:</span> <span class="nb">float</span>
-    <span class="n">minimumHistorySize</span><span class="p">:</span> <span class="nb">float</span>
-    <span class="n">maxWeightForBidPoint</span><span class="p">:</span> <span class="nb">int</span>
-    <span class="n">leniencyAdjuster</span><span class="p">:</span> <span class="nb">float</span>
-    <span class="n">domainWeightController</span><span class="p">:</span> <span class="nb">float</span>
-    <span class="n">timeConcessionController</span><span class="p">:</span> <span class="nb">float</span>
-    <span class="n">lastSecondConcessionFactor</span><span class="p">:</span> <span class="nb">float</span>
-    <span class="n">kalaiPointCorrection</span><span class="p">:</span> <span class="nb">float</span>
-    <span class="n">kalaiPointUpdate</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>
-    <span class="n">infoA</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">OpponentInfo</span><span class="p">]</span>
-    <span class="n">myBidHistory</span><span class="p">:</span> <span class="n">BidHistory</span>
-    <span class="n">totalHistory</span><span class="p">:</span> <span class="n">BidHistory</span>
-    <span class="n">initialized</span><span class="p">:</span> <span class="nb">bool</span>
-    <span class="n">numberOfRounds</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">NUMBER_OF_OPPONENTS</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>                <span class="c1">#: Number of opponents (2 in the original; 1 in bilateral NegoLog sessions)</span>
+    <span class="n">KALAI_UPDATE_INTERVAL</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span>              <span class="c1">#: The Kalai point is updated at every given number of offers (1 in the original)</span>
+    <span class="n">BILATERAL_SENDER</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"OpponentAgent"</span>     <span class="c1">#: The ID of the opponent in bilateral sessions</span>
+
+    <span class="n">alphaDefault</span><span class="p">:</span> <span class="nb">float</span>                         <span class="c1">#: Initial estimate of the first parameter of the regression</span>
+    <span class="n">betaDefault</span><span class="p">:</span> <span class="nb">float</span>                          <span class="c1">#: Initial estimate of the second parameter of the regression</span>
+    <span class="n">minimumHistorySize</span><span class="p">:</span> <span class="nb">int</span>                     <span class="c1">#: Minimum number of offers of an opponent for the regression</span>
+    <span class="n">maxWeightForBidPoint</span><span class="p">:</span> <span class="nb">int</span>                   <span class="c1">#: Weight of the data points of the regression</span>
+    <span class="n">leniencyAdjuster</span><span class="p">:</span> <span class="nb">float</span>                     <span class="c1">#: Adjustment of the leniency</span>
+    <span class="n">domainWeightController</span><span class="p">:</span> <span class="nb">float</span>               <span class="c1">#: Weight of the domain competitiveness in the difficulty</span>
+    <span class="n">timeConcessionController</span><span class="p">:</span> <span class="nb">float</span>             <span class="c1">#: Concession exponent over time</span>
+    <span class="n">lastSecondConcessionFactor</span><span class="p">:</span> <span class="nb">float</span>           <span class="c1">#: Factor of the threshold in the last rounds</span>
+    <span class="n">kalaiPointCorrection</span><span class="p">:</span> <span class="nb">float</span>                 <span class="c1">#: Correction of a low estimated Kalai point</span>
+    <span class="n">opponents</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">OpponentInfo</span><span class="p">]</span>          <span class="c1">#: The information about each opponent (infoA, infoB in the original)</span>
+    <span class="n">myBidHistory</span><span class="p">:</span> <span class="n">BidHistory</span>                    <span class="c1">#: Own offers</span>
+    <span class="n">AandBscommonBids</span><span class="p">:</span> <span class="n">BidHistory</span>                <span class="c1">#: The bids offered by all opponents</span>
+    <span class="n">totalHistory</span><span class="p">:</span> <span class="n">BidHistory</span>                    <span class="c1">#: All offers in the negotiation</span>
+    <span class="n">initialized</span><span class="p">:</span> <span class="nb">bool</span>                           <span class="c1">#: Whether all opponents are known</span>
+    <span class="n">numberOfRounds</span><span class="p">:</span> <span class="nb">int</span>                         <span class="c1">#: Number of rounds so far</span>
 
 <div class="viewcode-block" id="AgentBuyog.initiate">
 <a class="viewcode-back" href="../../../api/agents.html#agents.AgentBuyog.AgentBuyog.AgentBuyog.initiate">[docs]</a>
@@ -329,10 +348,10 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">timeConcessionController</span> <span class="o">=</span> <span class="mf">1.8</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">lastSecondConcessionFactor</span> <span class="o">=</span> <span class="mf">0.5</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">kalaiPointCorrection</span> <span class="o">=</span> <span class="mf">0.1</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">kalaiPointUpdate</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">infoA</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">opponents</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">totalHistory</span> <span class="o">=</span> <span class="n">BidHistory</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">myBidHistory</span> <span class="o">=</span> <span class="n">BidHistory</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">AandBscommonBids</span> <span class="o">=</span> <span class="n">BidHistory</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">initialized</span> <span class="o">=</span> <span class="kc">False</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">numberOfRounds</span> <span class="o">=</span> <span class="mi">0</span></div>
 
@@ -340,6 +359,15 @@
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">return</span> <span class="s2">"AgentBuyog"</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">infoA</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">OpponentInfo</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            The information about the first opponent (the only opponent in bilateral sessions)</span>
+
+<span class="sd">            :return: OpponentInfo of the first opponent, or *None* before its first offer</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">opponents</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="kc">None</span><span class="p">)</span>
 
 <div class="viewcode-block" id="AgentBuyog.act">
 <a class="viewcode-back" href="../../../api/agents.html#agents.AgentBuyog.AgentBuyog.AgentBuyog.act">[docs]</a>
@@ -349,15 +377,24 @@
         <span class="n">timePerRound</span> <span class="o">=</span> <span class="n">t</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">numberOfRounds</span>
         <span class="n">remainingRounds</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">t</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">timePerRound</span> <span class="o">+</span> <span class="mf">1e-10</span><span class="p">)</span>
 
-        <span class="n">bestBid</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="n">minimumPoint</span> <span class="o">=</span> <span class="mf">1.</span> <span class="o">*</span> <span class="mf">0.7</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">reservation_value</span> <span class="o">*</span> <span class="mf">0.3</span>
+
+        <span class="n">bestAgreeableBidSoFar</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">bestAgreeableBidsUtility</span> <span class="o">=</span> <span class="mf">0.</span>
         <span class="n">mostRecentBidsUtility</span> <span class="o">=</span> <span class="mf">0.</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">AandBscommonBids</span><span class="o">.</span><span class="n">history</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">bestAgreeableBidSoFar</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">AandBscommonBids</span><span class="o">.</span><span class="n">getBestBidDetails</span><span class="p">()</span>
+            <span class="n">bestAgreeableBidsUtility</span> <span class="o">=</span> <span class="n">bestAgreeableBidSoFar</span><span class="o">.</span><span class="n">utility</span>
 
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">totalHistory</span><span class="o">.</span><span class="n">history</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">mostRecentBidsUtility</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">totalHistory</span><span class="o">.</span><span class="n">history</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">utility</span>
 
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">infoA</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">infoA</span><span class="o">.</span><span class="n">agentDifficulty</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">minimumPoint</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">infoA</span><span class="o">.</span><span class="n">agentDifficulty</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">allDifficultiesKnown</span><span class="p">():</span>
+            <span class="c1"># The opponent with the lowest difficulty (the first one in a tie)</span>
+            <span class="n">difficultAgent</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">opponents</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">info</span><span class="p">:</span> <span class="n">info</span><span class="o">.</span><span class="n">agentDifficulty</span><span class="p">)</span>
+
+            <span class="n">minimumPoint</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">*</span> <span class="n">difficultAgent</span><span class="o">.</span><span class="n">agentDifficulty</span>
 
         <span class="n">acceptanceThreshold</span> <span class="o">=</span> <span class="n">minimumPoint</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">minimumPoint</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">timeConcessionController</span><span class="p">))</span>
 
@@ -367,13 +404,19 @@
         <span class="k">if</span> <span class="n">acceptanceThreshold</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">reservation_value</span><span class="p">:</span>
             <span class="n">acceptanceThreshold</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">reservation_value</span>
 
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">can_accept</span><span class="p">()</span> <span class="ow">and</span> <span class="n">mostRecentBidsUtility</span> <span class="o">&gt;=</span> <span class="n">acceptanceThreshold</span> <span class="ow">and</span> <span class="n">remainingRounds</span> <span class="o">&lt;=</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">can_accept</span><span class="p">()</span> <span class="ow">and</span> <span class="n">mostRecentBidsUtility</span> <span class="o">&gt;=</span> <span class="n">acceptanceThreshold</span> <span class="ow">and</span> \
+                <span class="n">mostRecentBidsUtility</span> <span class="o">&gt;=</span> <span class="n">bestAgreeableBidsUtility</span> <span class="ow">and</span> <span class="n">remainingRounds</span> <span class="o">&lt;=</span> <span class="mi">3</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">accept_action</span>
 
-        <span class="n">bidsInWindow</span> <span class="o">=</span> <span class="p">[</span><span class="n">BidDetails</span><span class="p">(</span><span class="n">bid</span><span class="p">,</span> <span class="n">bid</span><span class="o">.</span><span class="n">utility</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">bid</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">get_bids_at</span><span class="p">(</span><span class="n">acceptanceThreshold</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">)]</span>
-        <span class="n">bestBid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getBestBidFromList</span><span class="p">(</span><span class="n">bidsInWindow</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">bestAgreeableBidsUtility</span> <span class="o">&gt;</span> <span class="n">acceptanceThreshold</span><span class="p">:</span>
+            <span class="n">bestBid</span> <span class="o">=</span> <span class="n">bestAgreeableBidSoFar</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">bidsInWindow</span> <span class="o">=</span> <span class="p">[</span><span class="n">BidDetails</span><span class="p">(</span><span class="n">bid</span><span class="p">,</span> <span class="n">bid</span><span class="o">.</span><span class="n">utility</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+                            <span class="k">for</span> <span class="n">bid</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">get_bids_at</span><span class="p">(</span><span class="n">acceptanceThreshold</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">)]</span>
+            <span class="n">bestBid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getBestBidFromList</span><span class="p">(</span><span class="n">bidsInWindow</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">can_accept</span><span class="p">()</span> <span class="ow">and</span> <span class="n">mostRecentBidsUtility</span> <span class="o">&gt;=</span> <span class="n">acceptanceThreshold</span> <span class="ow">and</span> <span class="n">mostRecentBidsUtility</span> <span class="o">&gt;=</span> <span class="n">bestBid</span><span class="o">.</span><span class="n">utility</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">can_accept</span><span class="p">()</span> <span class="ow">and</span> <span class="n">mostRecentBidsUtility</span> <span class="o">&gt;=</span> <span class="n">acceptanceThreshold</span> <span class="ow">and</span> \
+                <span class="n">mostRecentBidsUtility</span> <span class="o">&gt;=</span> <span class="n">bestAgreeableBidsUtility</span> <span class="ow">and</span> <span class="n">mostRecentBidsUtility</span> <span class="o">&gt;=</span> <span class="n">bestBid</span><span class="o">.</span><span class="n">utility</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">accept_action</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">totalHistory</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">bestBid</span><span class="p">)</span>
@@ -381,110 +424,220 @@
         <span class="k">return</span> <span class="n">nenv</span><span class="o">.</span><span class="n">Offer</span><span class="p">(</span><span class="n">bestBid</span><span class="o">.</span><span class="n">bid</span><span class="p">)</span></div>
 
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">getBestBidFromList</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bidsInWindow</span><span class="p">:</span> <span class="nb">list</span><span class="p">):</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">infoA</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">infoA</span><span class="o">.</span><span class="n">agentDifficulty</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<div class="viewcode-block" id="AgentBuyog.allDifficultiesKnown">
+<a class="viewcode-back" href="../../../api/agents.html#agents.AgentBuyog.AgentBuyog.AgentBuyog.allDifficultiesKnown">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">allDifficultiesKnown</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            Whether all opponents are known and their difficulties are estimated</span>
+
+<span class="sd">            :return: Whether the difficulties of all opponents are known</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">opponents</span><span class="p">)</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">NUMBER_OF_OPPONENTS</span> <span class="ow">and</span> \
+            <span class="nb">all</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">agentDifficulty</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">info</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">opponents</span><span class="o">.</span><span class="n">values</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="AgentBuyog.getBestBidFromList">
+<a class="viewcode-back" href="../../../api/agents.html#agents.AgentBuyog.AgentBuyog.AgentBuyog.getBestBidFromList">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getBestBidFromList</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bidsInWindow</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">BidDetails</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">BidDetails</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            Select a random bid until the difficulties of all opponents are known; then, the closest bid to the Kalai</span>
+<span class="sd">            targets of the opponents</span>
+
+<span class="sd">            :param bidsInWindow: The bids above the threshold</span>
+<span class="sd">            :return: Selected bid</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">allDifficultiesKnown</span><span class="p">():</span>
             <span class="k">return</span> <span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">bidsInWindow</span><span class="p">)</span>
 
-        <span class="n">bestBid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">findNearestBidToKalai</span><span class="p">(</span><span class="n">bidsInWindow</span><span class="p">,</span> <span class="mf">1.</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">findNearestBidToKalai</span><span class="p">(</span><span class="n">bidsInWindow</span><span class="p">,</span> <span class="p">[</span><span class="mf">1.</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">opponents</span><span class="p">))</span></div>
 
-        <span class="k">return</span> <span class="n">bestBid</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">findNearestBidToKalai</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bidsInWindow</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">infoAKalai</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
+<div class="viewcode-block" id="AgentBuyog.findNearestBidToKalai">
+<a class="viewcode-back" href="../../../api/agents.html#agents.AgentBuyog.AgentBuyog.AgentBuyog.findNearestBidToKalai">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">findNearestBidToKalai</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bidsInWindow</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">BidDetails</span><span class="p">],</span> <span class="n">kalaiPoints</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">BidDetails</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            Find the closest bid to the given utilities of the opponents (the first one in a tie)</span>
+
+<span class="sd">            :param bidsInWindow: The candidate bids</span>
+<span class="sd">            :param kalaiPoints: The target utility of each opponent (1 for each opponent in the original)</span>
+<span class="sd">            :return: The closest bid</span>
+<span class="sd">        """</span>
         <span class="n">nearestBid</span><span class="p">:</span> <span class="n">BidDetails</span> <span class="o">=</span> <span class="n">bidsInWindow</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-        <span class="n">shortestDistance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getDistance</span><span class="p">(</span><span class="n">nearestBid</span><span class="p">,</span> <span class="n">infoAKalai</span><span class="p">)</span>
+        <span class="n">shortestDistance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getDistance</span><span class="p">(</span><span class="n">nearestBid</span><span class="p">,</span> <span class="n">kalaiPoints</span><span class="p">)</span>
 
         <span class="k">for</span> <span class="n">bid</span> <span class="ow">in</span> <span class="n">bidsInWindow</span><span class="p">:</span>
-            <span class="n">bidDistance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getDistance</span><span class="p">(</span><span class="n">bid</span><span class="p">,</span> <span class="n">infoAKalai</span><span class="p">)</span>
+            <span class="n">bidDistance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getDistance</span><span class="p">(</span><span class="n">bid</span><span class="p">,</span> <span class="n">kalaiPoints</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="n">bidDistance</span> <span class="o">&lt;</span> <span class="n">shortestDistance</span><span class="p">:</span>
                 <span class="n">shortestDistance</span> <span class="o">=</span> <span class="n">bidDistance</span>
                 <span class="n">nearestBid</span> <span class="o">=</span> <span class="n">bid</span>
 
-        <span class="k">return</span> <span class="n">nearestBid</span>
+        <span class="k">return</span> <span class="n">nearestBid</span></div>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">getDistance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bid</span><span class="p">:</span> <span class="n">BidDetails</span><span class="p">,</span> <span class="n">infoAKalai</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="mi">1</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">infoA</span><span class="o">.</span><span class="n">agentDifficulty</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">infoA</span><span class="o">.</span><span class="n">pref</span><span class="o">.</span><span class="n">get_utility</span><span class="p">(</span><span class="n">bid</span><span class="o">.</span><span class="n">bid</span><span class="p">)</span> <span class="o">-</span> <span class="n">infoAKalai</span><span class="p">,</span> <span class="mf">2.</span><span class="p">))</span>
+
+<div class="viewcode-block" id="AgentBuyog.getDistance">
+<a class="viewcode-back" href="../../../api/agents.html#agents.AgentBuyog.AgentBuyog.AgentBuyog.getDistance">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getDistance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bid</span><span class="p">:</span> <span class="n">BidDetails</span><span class="p">,</span> <span class="n">kalaiPoints</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            The distance of the estimated utilities of the opponents to their targets, weighted by their easiness</span>
+<span class="sd">            (i.e., one minus the difficulty)</span>
+
+<span class="sd">            :param bid: The bid</span>
+<span class="sd">            :param kalaiPoints: The target utility of each opponent</span>
+<span class="sd">            :return: The distance</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">sum</span><span class="p">((</span><span class="mi">1</span> <span class="o">-</span> <span class="n">info</span><span class="o">.</span><span class="n">agentDifficulty</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">pref</span><span class="o">.</span><span class="n">get_utility</span><span class="p">(</span><span class="n">bid</span><span class="o">.</span><span class="n">bid</span><span class="p">)</span> <span class="o">-</span> <span class="n">kalai</span><span class="p">,</span> <span class="mf">2.</span><span class="p">)</span>
+                             <span class="k">for</span> <span class="n">info</span><span class="p">,</span> <span class="n">kalai</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">opponents</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="n">kalaiPoints</span><span class="p">)))</span></div>
+
 
 <div class="viewcode-block" id="AgentBuyog.receive_offer">
 <a class="viewcode-back" href="../../../api/agents.html#agents.AgentBuyog.AgentBuyog.AgentBuyog.receive_offer">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">receive_offer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bid</span><span class="p">:</span> <span class="n">nenv</span><span class="o">.</span><span class="n">Bid</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">receive_message</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">BILATERAL_SENDER</span><span class="p">,</span> <span class="n">bid</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="AgentBuyog.receive_message">
+<a class="viewcode-back" href="../../../api/agents.html#agents.AgentBuyog.AgentBuyog.AgentBuyog.receive_message">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">receive_message</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sender</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">bid</span><span class="p">:</span> <span class="n">nenv</span><span class="o">.</span><span class="n">Bid</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            Process an offer (or the accepted bid) of an opponent, as *receiveMessage* in the original.</span>
+
+<span class="sd">            :param sender: The ID of the opponent</span>
+<span class="sd">            :param bid: The offered (or accepted) bid</span>
+<span class="sd">            :param t: Negotiation time</span>
+<span class="sd">            :return: Nothing</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">initialized</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">initializeOpponentInfo</span><span class="p">(</span><span class="s2">"OpponentAgent"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">initializeOpponentInfo</span><span class="p">(</span><span class="n">sender</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">totalHistory</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">BidDetails</span><span class="p">(</span><span class="n">bid</span><span class="p">,</span> <span class="n">bid</span><span class="o">.</span><span class="n">utility</span><span class="p">,</span> <span class="n">t</span><span class="p">))</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">updateOpponentBidHistory</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">infoA</span><span class="p">,</span> <span class="n">bid</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">updateOpponentModel</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">infoA</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span></div>
+        <span class="n">senderInfo</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">opponents</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">sender</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">updateOpponentBidHistory</span><span class="p">(</span><span class="n">senderInfo</span><span class="p">,</span> <span class="n">bid</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">updateCommonBids</span><span class="p">(</span><span class="n">sender</span><span class="p">,</span> <span class="n">bid</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">updateOpponentModel</span><span class="p">(</span><span class="n">senderInfo</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span></div>
 
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">updateOpponentModel</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">senderInfo</span><span class="p">:</span> <span class="n">OpponentInfo</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">senderInfo</span><span class="o">.</span><span class="n">agentID</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">kalaiPointUpdate</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">kalaiPointUpdate</span><span class="p">[</span><span class="n">senderInfo</span><span class="o">.</span><span class="n">agentID</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+<div class="viewcode-block" id="AgentBuyog.updateCommonBids">
+<a class="viewcode-back" href="../../../api/agents.html#agents.AgentBuyog.AgentBuyog.AgentBuyog.updateCommonBids">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">updateCommonBids</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sender</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">bid</span><span class="p">:</span> <span class="n">nenv</span><span class="o">.</span><span class="n">Bid</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            Add the bid into the common bids if all other opponents have offered it</span>
 
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">senderInfo</span><span class="o">.</span><span class="n">agentBidHistory</span><span class="o">.</span><span class="n">history</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">minimumHistorySize</span><span class="p">:</span>
-            <span class="n">x_data</span> <span class="o">=</span> <span class="p">[</span><span class="n">bid</span><span class="o">.</span><span class="n">time</span> <span class="k">for</span> <span class="n">bid</span> <span class="ow">in</span> <span class="n">senderInfo</span><span class="o">.</span><span class="n">agentBidHistory</span><span class="o">.</span><span class="n">history</span><span class="p">]</span>
-            <span class="n">y_data</span> <span class="o">=</span> <span class="p">[</span><span class="n">bid</span><span class="o">.</span><span class="n">utility</span> <span class="k">for</span> <span class="n">bid</span> <span class="ow">in</span> <span class="n">senderInfo</span><span class="o">.</span><span class="n">agentBidHistory</span><span class="o">.</span><span class="n">history</span><span class="p">]</span>
-            <span class="n">y_weights_data</span> <span class="o">=</span> <span class="p">[</span><span class="n">w</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">senderInfo</span><span class="o">.</span><span class="n">bidPointWeights</span><span class="p">]</span>
+<span class="sd">            :param sender: The ID of the opponent which offered the bid</span>
+<span class="sd">            :param bid: The offered bid</span>
+<span class="sd">            :return: Nothing</span>
+<span class="sd">        """</span>
+        <span class="n">others</span> <span class="o">=</span> <span class="p">[</span><span class="n">info</span> <span class="k">for</span> <span class="n">agentID</span><span class="p">,</span> <span class="n">info</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">opponents</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">agentID</span> <span class="o">!=</span> <span class="n">sender</span><span class="p">]</span>
 
-            <span class="n">regression</span> <span class="o">=</span> <span class="n">Regression</span><span class="p">(</span><span class="n">senderInfo</span><span class="o">.</span><span class="n">agentBidHistory</span><span class="o">.</span><span class="n">history</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">utility</span><span class="p">)</span>
-            <span class="n">regression</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">x_data</span><span class="p">,</span> <span class="n">y_data</span><span class="p">,</span> <span class="n">y_weights_data</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">others</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span>
 
-            <span class="n">alpha</span> <span class="o">=</span> <span class="n">regression</span><span class="o">.</span><span class="n">w1</span>
-            <span class="n">beta</span> <span class="o">=</span> <span class="n">regression</span><span class="o">.</span><span class="n">w2</span>
+        <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">containsBid</span><span class="p">(</span><span class="n">bid</span><span class="p">)</span> <span class="k">for</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">others</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">AandBscommonBids</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">BidDetails</span><span class="p">(</span><span class="n">bid</span><span class="p">,</span> <span class="n">bid</span><span class="o">.</span><span class="n">utility</span><span class="p">))</span></div>
 
-            <span class="n">slopeStandardScale</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">alpha</span><span class="p">)</span> <span class="o">*</span> <span class="n">beta</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">beta</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
-            <span class="n">slopeFromZeroToOne</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">atan</span><span class="p">(</span><span class="n">slopeStandardScale</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">2.</span><span class="p">)</span>
-            <span class="n">adjustedLeniency</span> <span class="o">=</span> <span class="n">slopeFromZeroToOne</span> <span class="o">+</span> <span class="n">slopeFromZeroToOne</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">leniencyAdjuster</span>
 
-            <span class="k">if</span> <span class="n">adjustedLeniency</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
-                <span class="n">adjustedLeniency</span> <span class="o">=</span> <span class="mf">1.</span>
+<div class="viewcode-block" id="AgentBuyog.updateOpponentModel">
+<a class="viewcode-back" href="../../../api/agents.html#agents.AgentBuyog.AgentBuyog.AgentBuyog.updateOpponentModel">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">updateOpponentModel</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">senderInfo</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">OpponentInfo</span><span class="p">],</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            Update the opponent model, and the domain competitiveness and the difficulty of the opponent</span>
 
-            <span class="n">senderInfo</span><span class="o">.</span><span class="n">leniency</span> <span class="o">=</span> <span class="n">adjustedLeniency</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">senderInfo</span><span class="o">.</span><span class="n">leniency</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.</span>
+<span class="sd">            :param senderInfo: The information about the opponent</span>
+<span class="sd">            :param t: Negotiation time</span>
+<span class="sd">            :return: Nothing</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">senderInfo</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span>
 
-        <span class="c1"># Update the opponent model (Buyog Opponent Model) by the latest received bid</span>
+        <span class="c1"># Update the opponent model (Buyog Opponent Model) by the latest bid</span>
         <span class="n">senderInfo</span><span class="o">.</span><span class="n">opponent_model</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">senderInfo</span><span class="o">.</span><span class="n">agentBidHistory</span><span class="o">.</span><span class="n">history</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">bid</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
-
-        <span class="n">opponentUtilitySpace</span> <span class="o">=</span> <span class="n">senderInfo</span><span class="o">.</span><span class="n">pref</span>
 
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">senderInfo</span><span class="o">.</span><span class="n">agentBidHistory</span><span class="o">.</span><span class="n">history</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
             <span class="k">return</span>
 
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">kalaiPointUpdate</span><span class="p">[</span><span class="n">senderInfo</span><span class="o">.</span><span class="n">agentID</span><span class="p">]</span> <span class="o">%</span> <span class="mi">5</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="n">kalaiPoint</span> <span class="o">=</span> <span class="n">BidSpace</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="p">,</span> <span class="n">opponentUtilitySpace</span><span class="p">)</span><span class="o">.</span><span class="n">kalai_point</span><span class="o">.</span><span class="n">utility_a</span>
+        <span class="c1"># The Kalai point is updated at every KALAI_UPDATE_INTERVAL offers, starting from the second offer</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">senderInfo</span><span class="o">.</span><span class="n">agentBidHistory</span><span class="o">.</span><span class="n">history</span><span class="p">)</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">KALAI_UPDATE_INTERVAL</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span>
 
-            <span class="bp">self</span><span class="o">.</span><span class="n">kalaiPointUpdate</span><span class="p">[</span><span class="n">senderInfo</span><span class="o">.</span><span class="n">agentID</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">senderInfo</span><span class="o">.</span><span class="n">leniency</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">estimateLeniency</span><span class="p">(</span><span class="n">senderInfo</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
 
-            <span class="k">if</span> <span class="n">kalaiPoint</span> <span class="o">&lt;=</span> <span class="mf">0.4</span><span class="p">:</span>
-                <span class="n">kalaiPoint</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kalaiPointCorrection</span>
-            <span class="k">elif</span> <span class="n">kalaiPoint</span> <span class="o">&lt;=</span> <span class="mf">0.7</span><span class="p">:</span>
-                <span class="n">kalaiPoint</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kalaiPointCorrection</span> <span class="o">/</span> <span class="mf">2.</span>
+        <span class="n">kalaiPoint</span> <span class="o">=</span> <span class="n">BidSpace</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="p">,</span> <span class="n">senderInfo</span><span class="o">.</span><span class="n">pref</span><span class="p">)</span><span class="o">.</span><span class="n">kalai_point</span><span class="o">.</span><span class="n">utility_a</span>
 
-            <span class="k">if</span> <span class="n">kalaiPoint</span> <span class="o">&gt;</span> <span class="n">senderInfo</span><span class="o">.</span><span class="n">bestBids</span><span class="o">.</span><span class="n">getBestBidDetails</span><span class="p">()</span><span class="o">.</span><span class="n">utility</span><span class="p">:</span>
-                <span class="n">senderInfo</span><span class="o">.</span><span class="n">domainCompetitiveness</span> <span class="o">=</span> <span class="n">kalaiPoint</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">senderInfo</span><span class="o">.</span><span class="n">domainCompetitiveness</span> <span class="o">=</span> <span class="n">senderInfo</span><span class="o">.</span><span class="n">bestBids</span><span class="o">.</span><span class="n">getBestBidDetails</span><span class="p">()</span><span class="o">.</span><span class="n">utility</span>
+        <span class="k">if</span> <span class="n">kalaiPoint</span> <span class="o">&lt;=</span> <span class="mf">0.4</span><span class="p">:</span>
+            <span class="n">kalaiPoint</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kalaiPointCorrection</span>
+        <span class="k">elif</span> <span class="n">kalaiPoint</span> <span class="o">&lt;=</span> <span class="mf">0.7</span><span class="p">:</span>
+            <span class="n">kalaiPoint</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kalaiPointCorrection</span> <span class="o">/</span> <span class="mf">2.</span>
 
-            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">senderInfo</span><span class="o">.</span><span class="n">agentBidHistory</span><span class="o">.</span><span class="n">history</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">minimumHistorySize</span><span class="p">:</span>
-                <span class="k">try</span><span class="p">:</span>
-                    <span class="n">domainWeight</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="n">senderInfo</span><span class="o">.</span><span class="n">leniency</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">domainWeightController</span><span class="p">))</span>
+        <span class="n">bestUtility</span> <span class="o">=</span> <span class="n">senderInfo</span><span class="o">.</span><span class="n">bestBids</span><span class="o">.</span><span class="n">getBestBidDetails</span><span class="p">()</span><span class="o">.</span><span class="n">utility</span>
 
-                    <span class="n">agentDifficulty</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">domainWeight</span><span class="p">)</span> <span class="o">*</span> <span class="n">senderInfo</span><span class="o">.</span><span class="n">leniency</span> <span class="o">+</span> <span class="n">domainWeight</span> <span class="o">*</span> <span class="n">senderInfo</span><span class="o">.</span><span class="n">domainCompetitiveness</span>
+        <span class="n">senderInfo</span><span class="o">.</span><span class="n">domainCompetitiveness</span> <span class="o">=</span> <span class="n">kalaiPoint</span> <span class="k">if</span> <span class="n">kalaiPoint</span> <span class="o">&gt;</span> <span class="n">bestUtility</span> <span class="k">else</span> <span class="n">bestUtility</span>
 
-                    <span class="n">senderInfo</span><span class="o">.</span><span class="n">agentDifficulty</span> <span class="o">=</span> <span class="n">agentDifficulty</span>
-                <span class="k">except</span><span class="p">:</span>
-                    <span class="n">senderInfo</span><span class="o">.</span><span class="n">agentDifficulty</span> <span class="o">=</span> <span class="n">senderInfo</span><span class="o">.</span><span class="n">domainCompetitiveness</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">agentDifficulty</span> <span class="o">=</span> <span class="n">senderInfo</span><span class="o">.</span><span class="n">domainCompetitiveness</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">senderInfo</span><span class="o">.</span><span class="n">agentBidHistory</span><span class="o">.</span><span class="n">history</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">minimumHistorySize</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">domainWeight</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="n">senderInfo</span><span class="o">.</span><span class="n">leniency</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">domainWeightController</span><span class="p">)</span>
 
-                <span class="n">senderInfo</span><span class="o">.</span><span class="n">agentDifficulty</span> <span class="o">=</span> <span class="n">agentDifficulty</span>
+                <span class="n">senderInfo</span><span class="o">.</span><span class="n">agentDifficulty</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">domainWeight</span><span class="p">)</span> <span class="o">*</span> <span class="n">senderInfo</span><span class="o">.</span><span class="n">leniency</span> <span class="o">+</span> \
+                    <span class="n">domainWeight</span> <span class="o">*</span> <span class="n">senderInfo</span><span class="o">.</span><span class="n">domainCompetitiveness</span>
+            <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>  <span class="c1"># A negative leniency (NaN in the original, which breaks its threshold)</span>
+                <span class="n">senderInfo</span><span class="o">.</span><span class="n">agentDifficulty</span> <span class="o">=</span> <span class="n">senderInfo</span><span class="o">.</span><span class="n">domainCompetitiveness</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">senderInfo</span><span class="o">.</span><span class="n">agentDifficulty</span> <span class="o">=</span> <span class="n">senderInfo</span><span class="o">.</span><span class="n">domainCompetitiveness</span></div>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">initializeOpponentInfo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sender</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">infoA</span> <span class="o">=</span> <span class="n">OpponentInfo</span><span class="p">(</span><span class="n">sender</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">initialized</span> <span class="o">=</span> <span class="kc">True</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">updateOpponentBidHistory</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">opponent</span><span class="p">:</span> <span class="n">OpponentInfo</span><span class="p">,</span> <span class="n">bid</span><span class="p">:</span> <span class="n">nenv</span><span class="o">.</span><span class="n">Bid</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
+<div class="viewcode-block" id="AgentBuyog.estimateLeniency">
+<a class="viewcode-back" href="../../../api/agents.html#agents.AgentBuyog.AgentBuyog.AgentBuyog.estimateLeniency">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">estimateLeniency</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">senderInfo</span><span class="p">:</span> <span class="n">OpponentInfo</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            Estimate the leniency of the opponent from the slope of its concession, which is fitted on its offers.</span>
+<span class="sd">            Before *minimumHistorySize* offers, the leniency is -1.</span>
+
+<span class="sd">            :param senderInfo: The information about the opponent</span>
+<span class="sd">            :param t: Negotiation time</span>
+<span class="sd">            :return: The leniency of the opponent</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">senderInfo</span><span class="o">.</span><span class="n">agentBidHistory</span><span class="o">.</span><span class="n">history</span><span class="p">)</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">minimumHistorySize</span><span class="p">:</span>
+            <span class="k">return</span> <span class="o">-</span><span class="mf">1.</span>
+
+        <span class="n">regression</span> <span class="o">=</span> <span class="n">Regression</span><span class="p">(</span><span class="n">senderInfo</span><span class="o">.</span><span class="n">agentBidHistory</span><span class="o">.</span><span class="n">history</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">utility</span><span class="p">)</span>
+        <span class="n">regression</span><span class="o">.</span><span class="n">fit</span><span class="p">([</span><span class="n">bid</span><span class="o">.</span><span class="n">time</span> <span class="k">for</span> <span class="n">bid</span> <span class="ow">in</span> <span class="n">senderInfo</span><span class="o">.</span><span class="n">agentBidHistory</span><span class="o">.</span><span class="n">history</span><span class="p">],</span>
+                       <span class="p">[</span><span class="n">bid</span><span class="o">.</span><span class="n">utility</span> <span class="k">for</span> <span class="n">bid</span> <span class="ow">in</span> <span class="n">senderInfo</span><span class="o">.</span><span class="n">agentBidHistory</span><span class="o">.</span><span class="n">history</span><span class="p">],</span>
+                       <span class="n">senderInfo</span><span class="o">.</span><span class="n">bidPointWeights</span><span class="p">)</span>
+
+        <span class="n">slopeStandardScale</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">regression</span><span class="o">.</span><span class="n">w1</span><span class="p">)</span> <span class="o">*</span> <span class="n">regression</span><span class="o">.</span><span class="n">w2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">regression</span><span class="o">.</span><span class="n">w2</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">slopeFromZeroToOne</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">atan</span><span class="p">(</span><span class="n">slopeStandardScale</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">2.</span><span class="p">)</span>
+        <span class="n">adjustedLeniency</span> <span class="o">=</span> <span class="n">slopeFromZeroToOne</span> <span class="o">+</span> <span class="n">slopeFromZeroToOne</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">leniencyAdjuster</span>
+
+        <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">adjustedLeniency</span><span class="p">,</span> <span class="mf">1.</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="AgentBuyog.initializeOpponentInfo">
+<a class="viewcode-back" href="../../../api/agents.html#agents.AgentBuyog.AgentBuyog.AgentBuyog.initializeOpponentInfo">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">initializeOpponentInfo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sender</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            Create the information about a new opponent</span>
+
+<span class="sd">            :param sender: The ID of the opponent</span>
+<span class="sd">            :return: Nothing</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">sender</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">opponents</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">opponents</span><span class="p">[</span><span class="n">sender</span><span class="p">]</span> <span class="o">=</span> <span class="n">OpponentInfo</span><span class="p">(</span><span class="n">sender</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">initialized</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">opponents</span><span class="p">)</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">NUMBER_OF_OPPONENTS</span></div>
+
+
+<div class="viewcode-block" id="AgentBuyog.updateOpponentBidHistory">
+<a class="viewcode-back" href="../../../api/agents.html#agents.AgentBuyog.AgentBuyog.AgentBuyog.updateOpponentBidHistory">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">updateOpponentBidHistory</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">opponent</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">OpponentInfo</span><span class="p">],</span> <span class="n">bid</span><span class="p">:</span> <span class="n">nenv</span><span class="o">.</span><span class="n">Bid</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            Add the offer into the offers and the best offers of the opponent</span>
+
+<span class="sd">            :param opponent: The information about the opponent</span>
+<span class="sd">            :param bid: The offered bid</span>
+<span class="sd">            :param t: Negotiation time</span>
+<span class="sd">            :return: Nothing</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">opponent</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">bid</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span>
 
@@ -501,7 +654,7 @@
             <span class="n">opponent</span><span class="o">.</span><span class="n">bestBids</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">BidDetails</span><span class="p">(</span><span class="n">bid</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">get_utility</span><span class="p">(</span><span class="n">bid</span><span class="p">),</span> <span class="n">t</span><span class="p">))</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">opponent</span><span class="o">.</span><span class="n">bestBids</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">BidDetails</span><span class="p">(</span><span class="n">opponent</span><span class="o">.</span><span class="n">bestBid</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">preference</span><span class="o">.</span><span class="n">get_utility</span><span class="p">(</span><span class="n">opponent</span><span class="o">.</span><span class="n">bestBid</span><span class="p">),</span> <span class="n">t</span><span class="p">))</span></div>
-
+</div>
 
 </pre></div>
         </article>
@@ -538,7 +691,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=51b770b3"></script>
+</div><script src="../../../_static/documentation_options.js?v=f5cff4aa"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

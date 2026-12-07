@@ -135,8 +135,8 @@ EXPECTED_HISTORY_WEIGHTS = {
                                 (3 ** .75 - 1) / (4 ** .75 - 1), (2 ** .75 - 1) / (4 ** .75 - 1), 1.],
     GahboninhoOpponentModel: [0.5420947054890279, 0.457905294510972, 1., .4, 2 / 3, 1 / 3, 1.],
     GeniusWebFrequencyOpponentModel: [.5, .5, 4 / 6, 2 / 6, 2 / 6, 1 / 6, 3 / 6],  # Equal issue weights, counts / 6
-    BuyogOpponentModel: [0.5638131719475786, 0.4361868280524214, 0.049049543153873575, 1., 1., 0.04921560105822225,
-                         0.004038444256617244],
+    BuyogOpponentModel: [0.5636066694226585, 0.4363933305773415, 1., 0.6091549295774648, 0.917098445595855,
+                         0.45595854922279794, 1.],
     StepwiseCOMBOpponentModel: [0.4957695966667754, 0.5042304033332247, 0.775387553011617, 0.6018753424391148,
                                 0.5849778298594825, 0.47400259950113105, 0.7433827526339326],
     ExpectationCOMBOpponentModel: [0.5035849888314529, 0.49641501116854725, 0.7395685433520306, 0.6256266842968581,
@@ -259,8 +259,8 @@ def test_gahboninho_first_value_bonus_and_inverse_variance_weights(reference):
                                                                                 for weight in weights])
 
 
-def test_buyog_learns_issue_weights_early_and_values_late(reference):
-    """At t = 0, only the issue weights change; at t = 1, only the evaluations of the offered values change."""
+def test_buyog_learns_at_the_beginning_and_nothing_at_the_deadline(reference):
+    """At t = 0, the issue weights and the evaluations of the second offer change; at t = 1, nothing changes."""
     early, late = BuyogOpponentModel(reference), BuyogOpponentModel(reference)
 
     for model, t in [(early, 0.), (late, 1.)]:
@@ -268,10 +268,18 @@ def test_buyog_learns_issue_weights_early_and_values_late(reference):
         model.update(nenv.Bid({"color": "red", "size": "small"}), t)
 
     golden_value = .3 / 2  # The color is unchanged
+    total = 1 + golden_value
 
-    assert weights_of(early.preference) == pytest.approx([(.5 + golden_value) / (1 + golden_value),
-                                                          .5 / (1 + golden_value), 1., 1., 1., 1., 1.])
-    assert weights_of(late.preference) == pytest.approx([.5, .5, 1., 1 / 101, 1., 1 / 101, 1 / 101])
+    # As in Genius, all weights are renormalized after each issue: w -= (sum - 1) (w + 0.05) / (sum + 0.05 n)
+    color, size = (.5 + golden_value) / total, .5
+    diff, corrected = color + size - 1, color + size + .1
+    color, size = color - diff * (color + .05) / corrected, size - diff * (size + .05) / corrected
+    size /= total
+    diff, corrected = color + size - 1, color + size + .1
+    color, size = color - diff * (color + .05) / corrected, size - diff * (size + .05) / corrected
+
+    assert weights_of(early.preference) == pytest.approx([color, size, 1., 1 / 101, 1., 1 / 101, 1 / 101])
+    assert weights_of(late.preference) == pytest.approx([.5, .5, 1., 1., 1., 1., 1.])
 
 
 # Estimation metrics

@@ -56,8 +56,8 @@ class Yushu(nenv.AbstractAgent):
         self.MINIMUM_BID_UTILITY = 0.95
         self.previousTime = 0.
 
-        # NOTE: Own Random object as in the original implementation, which also fixed its seed. It is not seeded by the
-        # tournament seed; thus, the sessions of this agent are not exactly reproducible.
+        # NOTE: Own Random object as in the original implementation. It is seeded by the global random module, which
+        # the tournament seeds for each session; thus, the sessions of this agent are reproducible.
         self.random100 = random.Random(random.getrandbits(64))
         self.random200 = random.Random(random.getrandbits(64))
 

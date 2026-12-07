@@ -2,6 +2,19 @@
 
 All notable changes of NegoLog are documented in this file.
 
+## [2.0.1] - 2026-12-08
+
+### Fixed
+
+- **BidSpace**: Pareto-Frontier calculation with a floating-point tolerance.
+- Fixes in **AgentBuyog**, **BuyogOpponentModel**, **AgentGG**, **Atlas3**, **HardHeaded**, **IAMhaggler**, **LuckyAgent2022**, **MiCRO**, **NiceTitForTat**, **ParsAgent** and **ParsCat**.
+
+### Changed
+
+- **AgentBuyog**: The multilateral logic of the original (two opponents, the bids offered by both opponents) is kept
+  via `NUMBER_OF_OPPONENTS` (1 in bilateral NegoLog sessions) and `receive_message(sender, bid, t)`. The Kalai point is
+  updated at every `KALAI_UPDATE_INTERVAL` (5) offers of the opponent, instead of every offer, for large domains.
+
 ## [2.0.0] - 2026-12-07
 
 NegoLog 2.0 is a major revision of 1.0.2. The tournament mechanism, the log files, the opponent models and several

@@ -1,4 +1,8 @@
+import random
 from typing import Optional
+
+import numpy as np
+
 import nenv
 from nenv import Action, Bid
 from agents.NiceTitForTat.helpers.BidHistory import BidDetails, BidHistory
@@ -22,6 +26,7 @@ class ParsCatAgent(nenv.AbstractAgent):
     tresh: float
     t1: float
     u2: float
+    bidUtilities: np.ndarray    #: Utilities of all bids (in the order of the bids)
 
     @property
     def name(self) -> str:
@@ -33,6 +38,7 @@ class ParsCatAgent(nenv.AbstractAgent):
         self.tresh = 0
         self.otherAgentsBidHistory = BidHistory()
         self.maxBid = self.preference.max_util_bid
+        self.bidUtilities = np.array([bid.utility for bid in self.preference.bids])
 
     def receive_offer(self, bid: Bid, t: float):
         self.t = t
@@ -94,63 +100,55 @@ class ParsCatAgent(nenv.AbstractAgent):
 
         return offeredUtilFromOtherAgent >= Util
 
-    def getRandomBid(self):
-        xxx = .001
+    def getRandomBid(self) -> nenv.Bid:
+        """
+            This method randomly selects a bid around the time-dependent target utility. If there is no bid in the
+            window, the window is shifted down by 0.01 until a bid is found, as in the original implementation.
+
+            :return: Selected bid
+        """
+        if self.t1 < .5:
+            target, xxx = 1. - self.t1 / 4, .01
+        elif self.t1 < .8:
+            target, xxx = .9 - self.t1 / 5, .02
+        elif self.t1 < .9:
+            target, xxx = .7 + self.t1 / 5, .02
+        elif self.t1 < .95:
+            target, xxx = .8 + self.t1 / 5, .02
+        elif self.t1 < 1:
+            target, xxx = 1. - self.t1 / 4 - .01, .02
+        else:
+            target, xxx = .5, .05
+
         check = 0.
 
-        counter = 0
-
-        if self.t1 < .5:
-            self.tresh = 1. - self.t1 / 4
-            xxx = 0.01
-        if .5 <= self.t1 < .8:
-            self.tresh = .9 - self.t1 / 5
-            xxx = .02
-        if .8 <= self.t1 < .9:
-            self.tresh = .7 + self.t1 / 5
-            xxx = .02
-        if .9 <= self.t1 < .95:
-            self.tresh = .8 + self.t1 / 5
-            xxx = .02
-        if self.t1 >= .95:
-            self.tresh = 1. - self.t / 4 - .01
-            xxx = .02
-        if self.t1 == 1:
-            self.tresh = .5
-            xxx = .05
-
-        self.tresh -= check
-        if self.tresh > 1:
-            self.tresh = 1
-            xxx = 0.01
-        if self.tresh <= 0.5:
-            self.tresh = 0.49
-            xxx = 0.01
-
-        bid = self.preference.get_random_bid(self.tresh - xxx, self.tresh + xxx)
-
-        counter += 1
-
-        while (self.preference.get_utility(bid) < self.tresh - xxx or self.preference.get_utility(
-                bid) > self.tresh + xxx) and counter < 1000:
-            bid = self.preference.get_random_bid()
-
-            self.tresh -= check
+        while True:
+            self.tresh = target - check
+            window = xxx
 
             if self.tresh > 1:
-                self.tresh = 1
-                xxx = 0.01
-            if self.tresh <= 0.5:
-                self.tresh = 0.49
-                xxx = 0.01
+                self.tresh, window = 1., .01
+            if self.tresh <= .5:
+                self.tresh, window = .49, .01
 
-            counter += 1
+            lower_bound = max(self.tresh - window, self.preference.reservation_value)
+
+            candidates = np.flatnonzero((self.bidUtilities >= lower_bound) & (self.bidUtilities <= self.tresh + window))
+
+            if len(candidates) > 0:
+                bid = self.preference.bids[int(random.choice(candidates))]
+                break
+
+            if self.tresh == .49:   # No bid in the lowest window (endless loop in the original)
+                bid = self.preference.get_random_bid()
+                break
 
             check += .01
 
-        if self.preference.get_utility(bid) < self.preference.get_utility(
-                self.otherAgentsBidHistory.getBestBidDetails().bid) and self.getNumberOfParties() == 2:
-            return self.otherAgentsBidHistory.getBestBidDetails().bid
+        best_bid = self.otherAgentsBidHistory.getBestBidDetails().bid
+
+        if bid.utility < self.preference.get_utility(best_bid) and self.getNumberOfParties() == 2:
+            return best_bid
 
         return bid
 

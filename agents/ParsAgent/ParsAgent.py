@@ -74,7 +74,7 @@ class ParsAgent(nenv.AbstractAgent):
         if self.lastBid is None:
             self.Imfirst = True
 
-            return nenv.Offer(self.getMyBestBid(self.preference.bids[0], 0.))
+            return nenv.Offer(self.getMyBestBid(self.preference.bids[0], t))
 
         if self.can_accept() and self.preference.get_utility(self.lastBid) > self.getMyUtility(t):
             return self.accept_action
@@ -82,7 +82,7 @@ class ParsAgent(nenv.AbstractAgent):
         b = self.offerMyNewBid(t)
 
         if self.preference.get_utility(b) < self.getMyUtility(t):
-            return nenv.Offer(self.getMyBestBid(self.preference.bids[0], 0))
+            return nenv.Offer(self.getMyBestBid(self.preference.bids[0], t))
 
         return nenv.Offer(b)
 
@@ -145,7 +145,7 @@ class ParsAgent(nenv.AbstractAgent):
         if self.preference.get_utility(bid) > self.getMyUtility(t):
             return bid
 
-        return self.getMyBestBid(self.preference.bids[0], 0)
+        return self.getMyBestBid(self.preference.bids[0], t)
 
     def getMutualIssues(self):
         mutualList = []

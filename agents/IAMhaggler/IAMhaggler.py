@@ -1,13 +1,12 @@
 import math
-import warnings
+import random
 from typing import List, Optional, Tuple
 
 import numpy as np
 from scipy.special import erf as scipy_erf
-from sklearn.exceptions import ConvergenceWarning
-from sklearn.gaussian_process import GaussianProcessRegressor, kernels
 
 import nenv
+from agents.IAMhaggler.GaussianProcess import GaussianProcess
 from nenv.utils import reservation_floor
 
 
@@ -39,7 +38,8 @@ class IAMhaggler(nenv.AbstractAgent):
     variances: Optional[np.ndarray]                 #: Column vector (n+1, 1)
     matrixTimeSamplesAdjust: Optional[np.ndarray]   #: Column vector (n+1, 1)
 
-    gp: Optional[GaussianProcessRegressor]          #: Gaussian Process state
+    gp: GaussianProcess                             #: Gaussian Process state
+    bidUtilities: np.ndarray                        #: Utilities of all bids (in the order of the bids)
     opponentTimes: List[float]                      #: List of opponent's action times
     opponentUtilities: List[float]                  #: List of opponent's bid's utility
 
@@ -68,8 +68,8 @@ class IAMhaggler(nenv.AbstractAgent):
         self.utility = risk * discounting
 
         # Gaussian Process with Matern covariance function and linear mean function (i.e., matrixTimeSamplesAdjust)
-        kernel = kernels.Matern(nu=1.5) + kernels.WhiteKernel()
-        self.gp = GaussianProcessRegressor(kernel, alpha=1e-6, normalize_y=False)
+        self.gp = GaussianProcess()
+        self.bidUtilities = np.array([bid.utility for bid in self.preference.bids])
 
         self.maxUtility = 0.0
         self.previousTargetUtility = 1.0
@@ -115,7 +115,7 @@ class IAMhaggler(nenv.AbstractAgent):
         if self.preference.reservation_bid is not None and target_utility + 0.025 <= self.preference.reservation_value:
             planned_bid = self.preference.reservation_bid
         else:
-            planned_bid = self.preference.get_random_bid(target_utility - 0.025, target_utility + 0.025)
+            planned_bid = self.getRandomBid(target_utility - 0.025, target_utility + 0.025)
 
         if opponent_utility * self.acceptMultiplier >= self.previousTargetUtility:
             return self.accept_action
@@ -172,14 +172,12 @@ class IAMhaggler(nenv.AbstractAgent):
             x = np.array(self.opponentTimes).reshape(-1, 1)
             y = np.array(self.opponentUtilities) - self.intercept - gradient * x.ravel()
 
-            with warnings.catch_warnings():  # Hyperparameter optimization may hit the bounds
-                warnings.simplefilter("ignore", category=ConvergenceWarning)
-                self.gp.fit(x, y)
+            self.gp.fit(x, y)
 
-            mu, sigma = self.gp.predict(self.timeSamples.T, return_std=True)
+            mean, variance = self.gp.predict(self.timeSamples)
 
-            self.means = mu.reshape(-1, 1) + self.matrixTimeSamplesAdjust
-            self.variances = (sigma ** 2).reshape(-1, 1)
+            self.means = mean.reshape(-1, 1) + self.matrixTimeSamplesAdjust
+            self.variances = variance.reshape(-1, 1)
 
         prob_accept, cum_accept = self.generateProbabilityAccept(self.means, self.variances, time)
 
@@ -197,6 +195,26 @@ class IAMhaggler(nenv.AbstractAgent):
         self.lastRegressionTime = time
 
         return self.limitConcession(target_utility)
+
+    def getRandomBid(self, lower_bound: float, upper_bound: float) -> nenv.Bid:
+        """
+            This method randomly selects a bid in the given utility range. If there is no bid in the range, the range is
+            expanded upwards as in the original implementation.
+
+            :param lower_bound: Minimum utility
+            :param upper_bound: Maximum utility
+            :return: Randomly selected bid
+        """
+        while True:
+            if upper_bound >= 1.:
+                candidates = np.flatnonzero(self.bidUtilities >= lower_bound)
+                lower_bound -= 0.01
+            else:
+                candidates = np.flatnonzero((self.bidUtilities >= lower_bound) & (self.bidUtilities <= upper_bound))
+                upper_bound += 0.01
+
+            if len(candidates) > 0:
+                return self.preference.bids[int(random.choice(candidates))]
 
     def limitConcession(self, target_utility: float) -> float:
         limit = 1.0 - ((self.maxOfferedUtility - self.minOfferedUtility) + 0.1)

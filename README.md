@@ -11,7 +11,7 @@
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Python 3.11 | 3.12 | 3.13](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/downloads/)
-[![Version 2.0.0](https://img.shields.io/badge/version-2.0.0-blue.svg)](CHANGELOG.md)
+[![Version 2.0.1](https://img.shields.io/badge/version-2.0.1-blue.svg)](CHANGELOG.md)
 [![Documentation](https://img.shields.io/badge/docs-online-green.svg)](https://aniltrue.github.io/NegoLog/)
 [![IJCAI 2024](https://img.shields.io/badge/IJCAI-2024-orange.svg)](https://doi.org/10.24963/ijcai.2024/998)
 
